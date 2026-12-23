@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function bc_site_defaults() {
 	return array(
 		'tagline'             => 'Unstitched fabric, chosen by hand.',
-		'about_story'         => "Baig Cloth is a fabric shop in Faisalabad. We sell lawn, cotton, wash & wear, karandi and embroidered unstitched pieces for men and women, and keep ordering simple: message us on WhatsApp.",
+		'about_story'         => "Baig Cloth is a fabric shop in Faisalabad. We sell lawn, wash & wear and embroidered unstitched pieces for men and women, and keep ordering simple: message us on WhatsApp.",
 		'address'             => "Faisalabad, Punjab",
 		'city'                => 'Faisalabad',
 		'phone_display'       => '+92 326 5382969',

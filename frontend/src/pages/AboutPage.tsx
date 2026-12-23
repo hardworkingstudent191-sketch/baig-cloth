@@ -11,7 +11,7 @@ import { ButtonLink } from "../components/ui/Button";
 import Img from "../components/ui/Img";
 
 const VALUES = [
-  { icon: Scissors, title: "Unstitched, for men and women", body: "Lawn, cotton and embroidered pieces for women; wash & wear, cotton and karandi for men's shalwar kameez." },
+  { icon: Scissors, title: "Unstitched, for men and women", body: "Lawn and embroidered suits for women; wash & wear for men's shalwar kameez." },
   { icon: MessageCircle, title: "A conversation, not a checkout", body: "You talk to a person. Ask for close-ups, compare colours, get advice on metres — then order in the same chat." },
   { icon: Truck, title: "Delivery arranged on WhatsApp", body: "Tell us your city in the chat and we'll confirm delivery details and charges before you order." },
   { icon: HandCoins, title: "Prices on every piece", body: "Every piece in the collection is listed with its price in rupees, so you know the cost before you message us." },
@@ -54,7 +54,7 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl md:text-4xl leading-tight text-balance">Good fabric shouldn't be complicated to find.</h2>
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-7 lg:pt-12 space-y-5 text-[16px] md:text-lg leading-relaxed text-charcoal/85">
-          {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="text-pretty">{p}</p>) : <p>Baig Cloth is a fabric shop in Faisalabad. We sell lawn, cotton, wash &amp; wear, karandi and embroidered unstitched pieces for men and women, and keep ordering simple: message us on WhatsApp.</p>}
+          {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="text-pretty">{p}</p>) : <p>Baig Cloth is a fabric shop in Faisalabad. We sell lawn, wash &amp; wear and embroidered unstitched pieces for men and women, and keep ordering simple: message us on WhatsApp.</p>}
         </Reveal>
       </section>
 

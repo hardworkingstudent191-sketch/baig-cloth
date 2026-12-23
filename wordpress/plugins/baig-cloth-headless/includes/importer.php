@@ -38,8 +38,13 @@ function bc_render_import_page() {
 		wp_die( esc_html__( 'Not allowed.', 'baig-cloth-headless' ) );
 	}
 
-	$report = null;
-	$error  = null;
+	$report  = null;
+	$error   = null;
+	$starter = null;
+
+	if ( isset( $_POST['bc_starter_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['bc_starter_nonce'] ), 'bc_starter' ) ) {
+		$starter = bc_seed_demo_content( false, false );
+	}
 
 	if ( isset( $_POST['bc_import_nonce'] ) && wp_verify_nonce( sanitize_key( $_POST['bc_import_nonce'] ), 'bc_import' ) ) {
 		if ( empty( $_FILES['bc_catalog_file']['tmp_name'] ) || ! is_uploaded_file( $_FILES['bc_catalog_file']['tmp_name'] ) ) {
@@ -93,6 +98,17 @@ function bc_render_import_page() {
 			<input type="file" name="bc_catalog_file" accept=".json,application/json" required />
 			<p><label><input type="checkbox" name="bc_overwrite" value="1" /> <?php esc_html_e( 'Overwrite existing products with the values in this file (replaces prices, stock, photos, descriptions and categories you changed in wp-admin)', 'baig-cloth-headless' ); ?></label></p>
 			<?php submit_button( __( 'Import', 'baig-cloth-headless' ) ); ?>
+		</form>
+
+		<hr />
+		<h2><?php esc_html_e( 'Starter content', 'baig-cloth-headless' ); ?></h2>
+		<p><?php esc_html_e( 'Adds three home-page slides and three collections (Lawn, Festive Edit, Wash & Wear Essentials) and files the imported products into them. Run it once, after the import. It does nothing if slides already exist, and it never adds reviews.', 'baig-cloth-headless' ); ?></p>
+		<?php if ( $starter ) : ?>
+			<div class="notice notice-success inline"><p><?php echo esc_html( $starter ); ?></p></div>
+		<?php endif; ?>
+		<form method="post">
+			<?php wp_nonce_field( 'bc_starter', 'bc_starter_nonce' ); ?>
+			<?php submit_button( __( 'Add starter content', 'baig-cloth-headless' ), 'secondary' ); ?>
 		</form>
 	</div>
 	<?php
@@ -353,15 +369,19 @@ function bc_do_catalog_import( $data, $overwrite = false ) {
 }
 
 // ---------------------------------------------------------------------------
-// Demo content for a fresh site: placeholder slides, collections, testimonials
-// and Instagram posts, all pointing at the storefront's /media placeholders.
-// The owner replaces them in wp-admin; nothing here is final copy.
+// Starter content for a fresh site: three home-page slides and three
+// collections, pointing at the storefront's own /media images. Safe on the
+// live site; the owner edits them in wp-admin.
+//
+// With $with_placeholders it also adds INVENTED customer reviews and
+// Instagram posts so every section can be seen while developing. That part is
+// for local development only and must never run on the live site.
 // ---------------------------------------------------------------------------
 
-function bc_seed_demo_content( $force = false ) {
+function bc_seed_demo_content( $force = false, $with_placeholders = true ) {
 	$existing = get_posts( array( 'post_type' => 'bc_slide', 'post_status' => 'any', 'posts_per_page' => 1, 'fields' => 'ids' ) );
 	if ( $existing && ! $force ) {
-		return 'Demo content already present (slides exist) — pass --force to add anyway.';
+		return 'Starter content is already there (slides exist). Nothing was added.';
 	}
 
 	$make = function ( $type, $title, $content, $meta, $order ) {
@@ -376,8 +396,8 @@ function bc_seed_demo_content( $force = false ) {
 	};
 
 	$slides = array(
-		array( 'Cloth worth cutting into something of your own', 'Hand-picked lawn, cotton and embroidered unstitched fabric — ordered over WhatsApp.', 'New in · Summer', 'video', '/media/hero-fabric-1920.webp', '/media/hero-fabric-mobile-1280.webp', '/media/hero-fabric-1080.mp4', 'Shop Women', '/women', 'light' ),
-		array( 'Lawn that breathes', 'Prints for the long Faisalabad summer.', 'Lawn 2026', 'image', '/media/hero-lawn-1920.webp', '/media/hero-lawn-mobile-1280.webp', '', 'Explore Lawn', '/women/lawn', 'light' ),
+		array( 'Cloth worth cutting into something of your own', 'Hand-picked unstitched fabric for men and women, ordered over WhatsApp.', 'Unstitched fabric', 'video', '/media/hero-fabric-1920.webp', '/media/hero-fabric-mobile-1280.webp', '/media/hero-fabric-1080.mp4', 'Shop Women', '/women', 'light' ),
+		array( 'The festive edit', 'Embroidered three-piece suits, each design in several colours.', 'Women', 'image', '/media/hero-lawn-1920.webp', '/media/hero-lawn-mobile-1280.webp', '', 'Shop Women', '/women', 'light' ),
 		array( 'Wash & Wear in 27 colours', 'The everyday suit, crease-resistant and ready for the tailor.', 'Men', 'image', '/media/hero-men-1920.webp', '/media/hero-men-mobile-1280.webp', '', 'Shop Men', '/men/wash-wear', 'light' ),
 	);
 	foreach ( $slides as $i => $s ) {
@@ -416,6 +436,7 @@ function bc_seed_demo_content( $force = false ) {
 		}
 	}
 
+	if ( $with_placeholders ) {
 	$testimonials = array(
 		array( 'Ayesha', 'Faisalabad', 'Ordered two lawn suits over WhatsApp on a Tuesday, had them by Thursday. The print was exactly like the photo.', 5, 'WhatsApp', '/media/lookbook-1-768.webp', '1' ),
 		array( 'Hamza', 'Lahore', 'The wash & wear fabric is genuinely crease-free. I bought navy and charcoal, then went back for olive.', 5, 'WhatsApp', '', '1' ),
@@ -430,16 +451,20 @@ function bc_seed_demo_content( $force = false ) {
 	for ( $i = 1; $i <= 8; $i++ ) {
 		$make( 'bc_instagram', "Placeholder post {$i}", '', array( '_bc_image_url' => "/media/insta-{$i}-768.webp", '_bc_link_url' => 'https://www.instagram.com/' ), $i );
 	}
+	}
 
 	$site = bc_get_site_settings();
 	$site['announcement_active'] = '1';
 	update_option( 'bc_site', bc_sanitize_site_settings( $site ) );
 
-	return 'Seeded 3 slides, 3 collections (products assigned), 5 testimonials, 8 Instagram posts; announcement bar on.';
+	return $with_placeholders
+		? 'Seeded 3 slides, 3 collections (products assigned), 5 placeholder testimonials, 8 placeholder Instagram posts; announcement bar on.'
+		: 'Added 3 home-page slides and 3 collections (products assigned); announcement bar on.';
 }
 
 // ---------------------------------------------------------------------------
-// WP-CLI: wp baig import <file> [--overwrite]  ·  wp baig seed-demo [--force]
+// WP-CLI: wp baig import <file> [--overwrite]  ·  wp baig seed-starter (live-safe)
+//         ·  wp baig seed-demo [--force] (adds invented reviews; local dev only)
 // ---------------------------------------------------------------------------
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
@@ -469,6 +494,12 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					( $report['products_skipped'] && empty( $assoc['overwrite'] ) ) ? ' (pass --overwrite to replace them with the values in the file)' : ''
 				)
 			);
+		}
+	);
+	WP_CLI::add_command(
+		'baig seed-starter',
+		function () {
+			WP_CLI::success( bc_seed_demo_content( false, false ) );
 		}
 	);
 	WP_CLI::add_command(

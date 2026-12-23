@@ -108,8 +108,10 @@ backend/.venv/Scripts/python.exe wordpress/migration/parity_check.py
    via Plugins → Add New → Upload, then activate.
 3. **Permalinks**: Settings → Permalinks → "Post name" (the REST API needs
    pretty permalinks). Save.
-4. **Import**: Products → Import catalog → upload
-   `migration/catalog-export.json`.
+4. **Import**: Products → Import catalog → upload the catalogue file
+   (`migration/catalog-export.v2.json`), then press **Add starter content**
+   on the same page for the home-page slides and collections. Never run
+   `wp baig seed-demo` on the live site: it adds invented reviews.
 5. **Settings**: Products → Storefront settings — set the storefront origin
    (e.g. `https://yourdomain.com`); optionally restrict CORS to it.
 6. **Frontend build**: in `frontend/.env` set

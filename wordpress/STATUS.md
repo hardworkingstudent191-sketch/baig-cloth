@@ -1,4 +1,46 @@
-# WordPress backend — status (updated 2026-10-14)
+# WordPress backend — status (updated 2026-12-23)
+
+## Where things stand (2026-12-23)
+
+- **Free preview is live:** https://hardworkingstudent191-sketch.github.io
+  (repo `hardworkingstudent191-sketch.github.io`, GitHub Pages, `noindex`).
+  It runs with no backend: the catalogue is a JSON snapshot. The owner cannot
+  edit it; that needs the Hostinger launch below.
+- **Catalogue:** 78 products. 27 men's wash & wear, 19 women's shop photos,
+  32 women's styled suits (SKUs BC-W001..032, AI-styled preview images, all
+  filed under Embroidered, Rs 6,000-7,000 with Rs 500-1,000 off).
+- **Waiting on the owner:** Hostinger access (logged in under a Chrome profile
+  the Claude extension cannot see), the domain, real address / hours / social
+  links, real fabric type and metres for the 32 suits, own photos for banners.
+
+### Launch on Hostinger (once there is access)
+
+1. hPanel -> install WordPress on `cms.<domain>`.
+2. Build the release: `py -3.12 wordpress/scripts/package_release.py --api-url
+   https://cms.<domain>/wp-json/baig/v1 --site-url https://<domain>`. It writes
+   the plugin zip, the catalogue and the built storefront to `wordpress/dist/`.
+3. wp-admin -> Plugins -> upload `baig-cloth-headless.zip`, activate.
+   Settings -> Permalinks -> Post name -> Save.
+4. Products -> Import catalog -> upload the catalogue file, then press
+   **Add starter content** on the same page (three slides, three collections;
+   never adds reviews). Do NOT run `wp baig seed-demo` on the live site: it
+   adds invented reviews and Instagram posts for local development.
+5. Products -> Storefront settings: storefront origin = `https://<domain>`.
+6. Upload the contents of `wordpress/dist/storefront/` to the domain's
+   `public_html`.
+7. Check `/wp-json/baig/v1/home`, the home page, a product page and a WhatsApp
+   link on a phone. Strong admin password, auto-updates on.
+
+### Updating the free preview
+
+Boot the launch rehearsal (`wordpress/dev/blueprint.launch.json`, same command
+as local dev), then in `frontend/`: `node scripts/snapshot-api.mjs`,
+`node scripts/build-static.mjs https://hardworkingstudent191-sketch.github.io`,
+and push `dist/` (minus `.htaccess`) to the Pages repo.
+
+---
+
+_Older notes follow._
 
 ## Storefront v2 (branch `storefront-v2`, 2026-10-14)
 

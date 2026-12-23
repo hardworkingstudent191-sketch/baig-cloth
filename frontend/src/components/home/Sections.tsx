@@ -46,7 +46,7 @@ export function ShopBy({ counts, featured }: { counts: HomeData["counts"]; featu
     const placeholder = media[`tile-${gender}`];
     const fallback = featured.find((p) => (gender === "women" ? p.pieces === 3 : p.pieces !== 3));
     const img = placeholder ? { src: placeholder.src, srcSet: placeholder.srcSet, alt: placeholder.alt } : fallback ? primaryImage(fallback.images, fallback.image_urls, 1000, "") : null;
-    return { img, label: gender === "women" ? "Women" : "Men", sub: gender === "women" ? "Lawn · Cotton · Embroidered" : "Wash & Wear · Cotton · Karandi", count: counts[gender] };
+    return { img, label: gender === "women" ? "Women" : "Men", sub: gender === "women" ? "Lawn · Embroidered" : "Wash & Wear", count: counts[gender] };
   };
   const tiles = [tile("women"), tile("men")] as const;
   return (

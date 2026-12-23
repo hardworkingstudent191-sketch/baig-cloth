@@ -6,7 +6,7 @@ import path from "node:path";
 
 const SITE_TITLE = "Baig Cloth — Unstitched Fabric for Men & Women";
 const SITE_DESCRIPTION =
-  "Hand-picked lawn, cotton, wash & wear and embroidered unstitched fabric for men and women in Faisalabad. Browse the collection and order over WhatsApp.";
+  "Hand-picked lawn, wash & wear and embroidered unstitched fabric for men and women in Faisalabad. Browse the collection and order over WhatsApp.";
 
 /** Public routes listed in sitemap.xml; dynamic ones (/product/:id, /collections/:slug) come from the API and are found by crawling. */
 const STATIC_ROUTES = ["/", "/women", "/men", "/sale", "/new", "/collections", "/lookbook", "/about", "/store", "/policies", "/size-guide", "/fabric-care"];

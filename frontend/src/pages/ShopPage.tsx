@@ -13,8 +13,8 @@ import Listing, { SortSelect, parseSort } from "../components/product/Listing";
 import FilterSheet, { type FilterState } from "../components/product/FilterSheet";
 
 const INTRO: Record<Gender, string> = {
-  women: "Lawn, cotton and embroidered unstitched suits — chosen by hand, ordered over WhatsApp.",
-  men: "Wash & wear, cotton and karandi shalwar-kameez fabric for every season.",
+  women: "Lawn and embroidered unstitched suits — chosen by hand, ordered over WhatsApp.",
+  men: "Wash & wear shalwar-kameez fabric, ready for the tailor.",
 };
 
 function parsePrice(v: string | null): number | undefined {

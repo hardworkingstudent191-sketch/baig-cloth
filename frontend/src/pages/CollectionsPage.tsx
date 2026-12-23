@@ -35,7 +35,7 @@ export function CollectionCard({ c, index = 0, priority = false }: { c: Collecti
 
 export default function CollectionsPage() {
   const { data, loading, error, reload } = useFetch((signal) => api.collections(signal), "collections");
-  usePageMeta({ title: "Collections", description: "Baig Cloth's curated collections — lawn for summer, festive embroidery, wash & wear essentials." });
+  usePageMeta({ title: "Collections", description: "Baig Cloth's curated collections: lawn, festive embroidery and wash & wear essentials." });
   return (
     <div className="pb-8">
       <PageHeader crumbs={[{ label: "Collections" }]} eyebrow="Curated" title="Collections" intro="Edits we've put together by season, occasion and fabric." />
