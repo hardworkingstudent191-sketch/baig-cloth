@@ -8,7 +8,7 @@
 // .nojekyll, so nothing is filtered out of the upload.
 
 import { execSync } from "node:child_process";
-import { copyFileSync, existsSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,5 +25,22 @@ if (!existsSync(join(root, "public", "data", "catalog.json"))) {
 
 execSync("npm run build", { cwd: root, stdio: "inherit", env: { ...process.env, VITE_STATIC_DATA: "1", VITE_SITE_URL: siteUrl } });
 copyFileSync(join(root, "dist", "index.html"), join(root, "dist", "404.html"));
+
+// 404.html makes deep links work in a browser, but the server still answers
+// "404", and WhatsApp and other link-preview bots give up on that. Writing a
+// copy of the page at every known address makes those links answer "200".
+const catalog = JSON.parse(readFileSync(join(root, "public", "data", "catalog.json"), "utf8"));
+const slug = (s) => s.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const routes = [
+  ...["women", "men", "sale", "new", "collections", "lookbook", "about", "store", "policies", "size-guide", "fabric-care", "find", "saved", "bag", "search"],
+  ...catalog.categories.map((c) => `${c.gender}/${slug(c.name)}`),
+  ...catalog.collections.map((c) => `collections/${c.slug}`),
+  ...catalog.products.map((p) => `product/${p.id}`),
+];
+for (const route of routes) {
+  mkdirSync(join(root, "dist", route), { recursive: true });
+  copyFileSync(join(root, "dist", "index.html"), join(root, "dist", route, "index.html"));
+}
+console.log(`[static] ${routes.length} addresses written as real pages`);
 writeFileSync(join(root, "dist", ".nojekyll"), "");
 console.log(`[static] dist/ is ready for ${siteUrl}`);
