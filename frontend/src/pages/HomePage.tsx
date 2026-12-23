@@ -1,24 +1,28 @@
 import { api } from "../lib/api";
+import type { Product } from "../lib/types";
 import { useFetch } from "../lib/useFetch";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useJsonLd } from "../lib/useJsonLd";
 import Hero from "../components/home/Hero";
-import { Marquee, ShopBy, CollectionsRail, RailSection, ColourWall, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
-import { Skeleton, ProductGridSkeleton } from "../components/ui/Skeleton";
+import { Marquee, GenderStage, FinderBanner, FabricTiles, CollectionsRail, RailSection, ColourWall, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
+import { Skeleton } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 
 /**
- * Everything on the homepage comes from one request (/home); the colour
- * wall adds one more for the wash & wear family. Sections render as the
- * data arrives — the hero never waits for the rest.
+ * The homepage needs four requests: /home, the wash & wear family for the
+ * colour wall, and the men's and women's rails. The hero never waits for
+ * them; the sections below mount once all four have settled, so nothing is
+ * inserted above content the visitor is already reading.
  */
 export default function HomePage() {
   const { data, loading, error, reload } = useFetch((signal) => api.home(signal), "home");
-  const { data: washWear } = useFetch((signal) => api.products({ fabric: "Wash & Wear", limit: 60, sort: "name" }, signal), "wash-wear");
+  const { data: washWear, loading: washWearLoading } = useFetch((signal) => api.products({ fabric: "Wash & Wear", limit: 60, sort: "name" }, signal), "wash-wear");
+  const { data: menRail, loading: menLoading } = useFetch((signal) => api.products({ gender: "men", limit: 8 }, signal), "home-men");
+  const { data: womenRail, loading: womenLoading } = useFetch((signal) => api.products({ gender: "women", limit: 60 }, signal), "home-women-designs");
 
   usePageMeta({
     title: "",
-    description: "Hand-picked lawn, cotton, wash & wear and embroidered unstitched fabric for men and women in Faisalabad. Browse the collection and order over WhatsApp.",
+    description: "Hand-picked lawn, wash & wear and embroidered unstitched fabric for men and women in Faisalabad. Browse the collection and order over WhatsApp.",
   });
   useJsonLd(
     data
@@ -43,23 +47,53 @@ export default function HomePage() {
     );
   }
 
+  // One piece per design (colours live on the product page), so the rail shows range instead of eight shades of one suit.
+  const onePerDesign = (items: Product[]) => {
+    const seen = new Set<string>();
+    return items.filter((p) => {
+      if (!p.design_group) return true;
+      if (seen.has(p.design_group)) return false;
+      seen.add(p.design_group);
+      return true;
+    });
+  };
+  const womenShown = onePerDesign(womenRail?.items ?? []).slice(0, 8);
+  const shownIds = new Set(womenShown.map((p) => p.id));
+  const fresh = onePerDesign(data?.new_arrivals ?? []).filter((p) => !shownIds.has(p.id));
+
+  const railIsNew = fresh.length > 0 && fresh.every((p) => p.is_new);
+
   return (
     <div>
-      <Hero slides={data?.slides ?? []} />
-      <Marquee items={["Lawn", "Cotton", "Wash & Wear", "Embroidered", "Karandi", "Order on WhatsApp", "Delivery across Pakistan", "Faisalabad"]} />
+      <Hero slides={data?.slides ?? []} loading={!data} />
+      <Marquee items={["Wash & Wear", "Embroidered suits", "Lawn", "Festive edit", "Order on WhatsApp", "Unstitched fabric", "Faisalabad"]} />
 
-      {loading || !data ? (
-        <div className="gutter pt-14 space-y-12" aria-busy="true">
-          <div className="grid grid-cols-2 gap-3 md:gap-6"><Skeleton className="aspect-[3/4]" /><Skeleton className="aspect-[3/4]" /></div>
-          <ProductGridSkeleton count={4} />
+      {loading || !data || washWearLoading || menLoading || womenLoading ? (
+        <div className="pt-14 md:pt-24" aria-busy="true">
+          <Skeleton className="h-[68svh] min-h-[420px] md:h-[78vh] rounded-none" />
+          <div className="gutter pt-10 md:pt-14" aria-hidden="true">
+            <Skeleton className="h-8 w-48 mb-6 md:mb-10" />
+            <div className="flex gap-3 overflow-hidden md:grid md:grid-cols-4 md:gap-6">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="w-[68vw] sm:w-[44vw] md:w-auto shrink-0">
+                  <Skeleton className="aspect-[4/5] w-full" />
+                  <Skeleton className="h-3.5 w-3/4 mt-3" />
+                  <Skeleton className="h-3.5 w-1/3 mt-2" />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       ) : (
         <>
-          <ShopBy counts={data.counts} featured={data.featured.length ? data.featured : data.new_arrivals} />
-          <RailSection eyebrow="Just arrived" title="New in" link="/new" products={data.new_arrivals} />
-          <CollectionsRail collections={data.collections} />
+          <FabricTiles />
+          <GenderStage gender="men" products={menRail?.items ?? []} count={data.counts.men} />
           <ColourWall products={washWear?.items ?? []} />
-          <RailSection eyebrow="Our picks" title="Featured pieces" link="/women" products={data.featured} />
+          <GenderStage gender="women" products={womenShown} count={data.counts.women} />
+          <FinderBanner />
+          <RailSection eyebrow={railIsNew ? "Just arrived" : "Latest"} title={railIsNew ? "New in" : "Latest pieces"} link="/new" products={fresh.length >= 4 ? fresh : []} />
+          <CollectionsRail collections={data.collections} />
+          <RailSection eyebrow="Our picks" title="Featured pieces" products={data.featured} />
           <SaleStrip sale={data.sale} />
           <HowItWorks site={data.site} />
           <Testimonials items={data.testimonials} />

@@ -20,7 +20,7 @@ export default function BottomBar() {
   return (
     <nav
       aria-label="Quick navigation"
-      className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-ivory/95 backdrop-blur-md border-t border-line"
+      className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-ivory border-t border-line"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       <ul className="grid grid-cols-5" style={{ height: "var(--bottom-bar-h)" }}>
@@ -30,7 +30,7 @@ export default function BottomBar() {
               to={to}
               end={end}
               className={({ isActive }) =>
-                `relative flex flex-col items-center justify-center gap-1 text-[10px] tracking-wide transition-colors ${isActive ? "text-navy" : "text-muted"}`
+                `relative flex flex-col items-center justify-center gap-1 text-[11px] tracking-wide transition-colors ${isActive ? "text-navy" : "text-muted"}`
               }
             >
               {({ isActive }) => (

@@ -9,7 +9,7 @@ export default function NewPage() {
   usePageMeta({ title: "New In", description: "The latest unstitched fabric at Baig Cloth — new lawn, wash & wear and embroidered pieces, ordered over WhatsApp." });
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "New In" }]} eyebrow="Just arrived" title="New In" intro={fallback ? "Our most recent pieces." : "Added in the last few weeks."} />
+      <PageHeader crumbs={[{ label: "New In" }]} eyebrow={fallback ? "Latest" : "Just arrived"} title="New In" intro={fallback ? "Our most recent pieces." : "Added in the last few weeks."} />
       <div className="gutter">
         <Listing
           key={fallback ? "latest" : "new"}
@@ -17,8 +17,8 @@ export default function NewPage() {
           onTotal={(total) => {
             if (!fallback && total === 0) setFallback(true);
           }}
-          emptyTitle="Nothing new this week"
-          emptyBody="New fabric lands every few weeks — check back soon."
+          emptyTitle="Nothing new right now"
+          emptyBody="Browse the full range, or message us on WhatsApp to ask what's come in."
         />
       </div>
     </div>

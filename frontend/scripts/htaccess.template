@@ -10,17 +10,22 @@
 # exists. Without the rule below the server tries to find a real /men/lawn
 # directory, fails, and serves its own 404 — so refreshing any inner page or
 # opening a shared /product/12 link from WhatsApp breaks, even though
-# navigating there by clicking works fine. Requests for real files still
-# win, so assets, images and the hero video are unaffected.
+# navigating there by clicking works fine. Requests for real FILES still
+# win (only files, not directories), so assets, images and the hero video
+# are unaffected.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
   # {{SHARE_REDIRECT}}
-  # Anything that exists on disk is served as-is.
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # Real files are served as-is. Directories are NOT: products/, media/,
+  # hero/, placeholders/ and assets/ exist on disk but are not pages, so they
+  # fall through to index.html and React Router renders the 404 page.
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
+
+  # A missing hashed bundle must 404, not come back as index.html.
+  RewriteRule ^assets/ - [R=404,L]
 
   # Everything else is a client-side route — hand it index.html and let
   # React Router resolve it (including rendering the 404 page).
@@ -30,19 +35,22 @@
 # ---------------------------------------------------------------------------
 # Caching
 # ---------------------------------------------------------------------------
-# Vite fingerprints every built asset (index-BwzTwlFi.js), so those filenames
-# change whenever their contents do and can be cached hard. index.html must
-# NOT be cached — it's the file that points at the current fingerprints, and a
-# stale copy would keep serving a deleted bundle after a deploy.
+# Vite fingerprints the JS/CSS it emits under /assets/ (index-BwzTwlFi.js), so
+# those filenames change whenever their contents do and can be cached hard.
+# Files copied from public/ (product photos, /media, /hero, logos, icons) keep
+# STABLE names and are replaced in place, so they get a short lifetime and are
+# revalidated after it (a cheap 304). index.html must NOT be cached — it's the
+# file that points at the current fingerprints, and a stale copy would keep
+# serving a deleted bundle after a deploy.
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresDefault                          "access plus 1 month"
+  ExpiresDefault                          "access plus 1 day"
   ExpiresByType text/html                 "access plus 0 seconds"
-  ExpiresByType image/jpeg                "access plus 1 year"
-  ExpiresByType image/png                 "access plus 1 year"
-  ExpiresByType image/webp                "access plus 1 year"
-  ExpiresByType image/svg+xml             "access plus 1 year"
-  ExpiresByType video/mp4                 "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 day"
+  ExpiresByType image/png                 "access plus 1 day"
+  ExpiresByType image/webp                "access plus 1 day"
+  ExpiresByType image/svg+xml             "access plus 1 day"
+  ExpiresByType video/mp4                 "access plus 1 day"
   ExpiresByType text/css                  "access plus 1 year"
   ExpiresByType application/javascript    "access plus 1 year"
   ExpiresByType application/manifest+json "access plus 1 week"
@@ -82,6 +90,9 @@
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
+  Header set Content-Security-Policy "frame-ancestors 'self'"
+  Header set Cross-Origin-Opener-Policy "same-origin"
+  Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 </IfModule>
 

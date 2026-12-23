@@ -86,7 +86,12 @@ function bc_rest_facets( $request ) {
 		return bc_error( 422, 'gender must be "men" or "women"' );
 	}
 	$category_id = $request->get_param( 'category_id' );
-	$category_id = null !== $category_id ? bc_parse_int( $category_id ) : null;
+	if ( null !== $category_id ) {
+		$category_id = bc_parse_int( $category_id );
+		if ( null === $category_id ) {
+			return bc_error( 422, 'category_id must be an integer' );
+		}
+	}
 
 	$fabrics = array();
 	$colors  = array();
@@ -106,14 +111,21 @@ function bc_rest_facets( $request ) {
 		if ( null !== $category_id && $p['category_id'] !== $category_id ) {
 			continue;
 		}
+		// Keys fold case the way strcasecmp() in /products does, so a chip's
+		// count matches what it returns; the prefix keeps all-digit values strings.
 		if ( '' !== $p['fabric'] ) {
-			$fabrics[ $p['fabric'] ] = ( isset( $fabrics[ $p['fabric'] ] ) ? $fabrics[ $p['fabric'] ] : 0 ) + 1;
+			$fk = 'k:' . strtolower( $p['fabric'] );
+			if ( ! isset( $fabrics[ $fk ] ) ) {
+				$fabrics[ $fk ] = array( 'value' => (string) $p['fabric'], 'count' => 0 );
+			}
+			$fabrics[ $fk ]['count']++;
 		}
 		if ( '' !== $p['color'] ) {
-			if ( ! isset( $colors[ $p['color'] ] ) ) {
-				$colors[ $p['color'] ] = array( 'name' => $p['color'], 'hex' => $p['color_hex'], 'count' => 0 );
+			$ck = 'k:' . strtolower( $p['color'] );
+			if ( ! isset( $colors[ $ck ] ) ) {
+				$colors[ $ck ] = array( 'name' => (string) $p['color'], 'hex' => $p['color_hex'], 'count' => 0 );
 			}
-			$colors[ $p['color'] ]['count']++;
+			$colors[ $ck ]['count']++;
 		}
 		foreach ( $p['collections'] as $slug ) {
 			$colls[ $slug ] = ( isset( $colls[ $slug ] ) ? $colls[ $slug ] : 0 ) + 1;
@@ -122,12 +134,12 @@ function bc_rest_facets( $request ) {
 		$min   = null === $min ? $price : min( $min, $price );
 		$max   = null === $max ? $price : max( $max, $price );
 	}
-	ksort( $fabrics );
-	ksort( $colors );
+	ksort( $fabrics, SORT_STRING );
+	ksort( $colors, SORT_STRING );
 
 	return rest_ensure_response(
 		array(
-			'fabrics'     => array_map( function ( $k, $v ) { return array( 'value' => $k, 'count' => $v ); }, array_keys( $fabrics ), $fabrics ),
+			'fabrics'     => array_values( $fabrics ),
 			'colors'      => array_values( $colors ),
 			'collections' => array_map( function ( $k, $v ) use ( $by_slug ) { return array( 'slug' => $k, 'name' => isset( $by_slug[ $k ] ) ? $by_slug[ $k ] : $k, 'count' => $v ); }, array_keys( $colls ), $colls ),
 			'price'       => array( 'min' => null === $min ? 0 : $min, 'max' => null === $max ? 0 : $max ),

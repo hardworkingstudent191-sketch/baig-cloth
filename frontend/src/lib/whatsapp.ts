@@ -27,13 +27,19 @@ export interface BagLine {
 }
 
 export function bagMessage(lines: BagLine[]): string {
-  const rows = lines.map((l, i) => {
+  const available = lines.filter((l) => l.product.in_stock);
+  const soldOut = lines.filter((l) => !l.product.in_stock);
+  const rows = available.map((l, i) => {
     const colour = l.product.color ? ` (${l.product.color})` : "";
     const qty = l.qty > 1 ? ` × ${l.qty}` : "";
     return `${i + 1}. ${l.product.name}${colour}${qty} — ${formatPrice(effectivePrice(l.product) * l.qty)}\n   ${productUrl(l.product.id)}`;
   });
-  const total = lines.reduce((sum, l) => sum + effectivePrice(l.product) * l.qty, 0);
-  return `Assalam o Alaikum! I'd like to order:\n\n${rows.join("\n")}\n\nTotal: ${formatPrice(total)}\n\nPlease confirm availability and delivery.`;
+  const total = available.reduce((sum, l) => sum + effectivePrice(l.product) * l.qty, 0);
+  const soldNote = soldOut.length
+    ? `\n\nShown as sold out on the site (please tell me if any are back):\n${soldOut.map((l) => `- ${l.product.name}${l.product.color ? ` (${l.product.color})` : ""}`).join("\n")}`
+    : "";
+  if (available.length === 0) return `Assalam o Alaikum! I have a question about these pieces.${soldNote}`;
+  return `Assalam o Alaikum! I'd like to order:\n\n${rows.join("\n")}\n\nTotal: ${formatPrice(total)}${soldNote}\n\nPlease confirm availability and delivery.`;
 }
 
 export function generalEnquiryMessage(): string {

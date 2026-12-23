@@ -5,7 +5,7 @@ export default function Price({ product, size = "sm", className = "" }: { produc
   const onSale = product.on_sale && product.sale_price;
   const cls = size === "lg" ? "text-xl md:text-2xl" : "text-[14px]";
   return (
-    <span className={`inline-flex items-baseline gap-2 ${cls} ${className}`}>
+    <span className={`inline-flex items-baseline gap-2 whitespace-nowrap ${cls} ${className}`}>
       {onSale ? (
         <>
           <span className="font-medium text-sale">{formatPrice(product.sale_price!)}</span>

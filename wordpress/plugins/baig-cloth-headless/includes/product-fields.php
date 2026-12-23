@@ -88,8 +88,9 @@ function bc_render_fabric_metabox( $post ) {
 			<th scope="row"><label for="bc_color"><?php esc_html_e( 'Colour', 'baig-cloth-headless' ); ?></label></th>
 			<td>
 				<input type="text" name="bc_color" id="bc_color" value="<?php echo esc_attr( $color ); ?>" placeholder="Ash Grey" />
-				<input type="color" name="bc_color_hex" id="bc_color_hex" value="<?php echo esc_attr( preg_match( '/^#[0-9a-fA-F]{6}$/', $color_hex ) ? $color_hex : '#888888' ); ?>" />
-				<label><input type="checkbox" name="bc_color_hex_clear" value="1" /> <?php esc_html_e( 'no swatch', 'baig-cloth-headless' ); ?></label>
+				<?php $bc_has_hex = (bool) preg_match( '/^#[0-9a-fA-F]{6}$/', (string) $color_hex ); ?>
+				<input type="color" name="bc_color_hex" id="bc_color_hex" value="<?php echo esc_attr( $bc_has_hex ? $color_hex : '#888888' ); ?>" oninput="document.getElementById('bc_color_hex_clear').checked=false" onchange="document.getElementById('bc_color_hex_clear').checked=false" />
+				<label><input type="checkbox" name="bc_color_hex_clear" id="bc_color_hex_clear" value="1" <?php checked( ! $bc_has_hex ); ?> /> <?php esc_html_e( 'no swatch', 'baig-cloth-headless' ); ?></label>
 				<p class="description"><?php esc_html_e( 'The swatch colour is shown on cards and as a variant dot on the product page.', 'baig-cloth-headless' ); ?></p>
 			</td>
 		</tr>

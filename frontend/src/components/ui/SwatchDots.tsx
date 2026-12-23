@@ -11,7 +11,7 @@ export default function SwatchDots({ self, variants, max = 5, className = "" }: 
       {shown.map((v, i) => (
         <span key={i} className="h-2.5 w-2.5 rounded-full border border-black/10" style={{ background: v.color_hex }} />
       ))}
-      {rest > 0 && <span className="text-[11px] text-muted ml-0.5">+{rest}</span>}
+      {rest > 0 && <span className="text-[12px] text-muted ml-0.5">+{rest}</span>}
     </span>
   );
 }

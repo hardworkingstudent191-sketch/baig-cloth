@@ -5,15 +5,23 @@ import { useFetch } from "../lib/useFetch";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useJsonLd } from "../lib/useJsonLd";
 import { slugify } from "../lib/format";
-import type { Gender, SortOption } from "../lib/types";
+import type { Gender } from "../lib/types";
 import PageHeader from "../components/ui/PageHeader";
-import Listing, { SortSelect } from "../components/product/Listing";
+import { ProductGridSkeleton } from "../components/ui/Skeleton";
+import ErrorState from "../components/ui/ErrorState";
+import Listing, { SortSelect, parseSort } from "../components/product/Listing";
 import FilterSheet, { type FilterState } from "../components/product/FilterSheet";
 
 const INTRO: Record<Gender, string> = {
   women: "Lawn, cotton and embroidered unstitched suits — chosen by hand, ordered over WhatsApp.",
   men: "Wash & wear, cotton and karandi shalwar-kameez fabric for every season.",
 };
+
+function parsePrice(v: string | null): number | undefined {
+  if (!v) return undefined;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : undefined;
+}
 
 /**
  * /women, /men and /women/:category. Category chips drive the URL so a
@@ -24,16 +32,16 @@ export default function ShopPage({ gender }: { gender: Gender }) {
   const { category: slug } = useParams();
   const [params, setParams] = useSearchParams();
 
-  const { data: categories, loading: catsLoading } = useFetch((signal) => api.categories(gender, signal), `cats-${gender}`);
+  const { data: categories, loading: catsLoading, error: catsError, reload: reloadCats } = useFetch((signal) => api.categories(gender, signal), `cats-${gender}`);
   const category = useMemo(() => (slug && categories ? categories.find((c) => slugify(c.name) === slug) : undefined), [slug, categories]);
   const categoryMissing = !!slug && !catsLoading && categories !== null && !category;
 
   const filters: FilterState = {
     fabric: params.get("fabric") ?? undefined,
     color: params.get("color") ?? undefined,
-    min: params.get("min") ? Number(params.get("min")) : undefined,
-    max: params.get("max") ? Number(params.get("max")) : undefined,
-    sort: (params.get("sort") as SortOption) || "newest",
+    min: parsePrice(params.get("min")),
+    max: parsePrice(params.get("max")),
+    sort: parseSort(params.get("sort")),
   };
   function setFilters(f: FilterState) {
     const next = new URLSearchParams();
@@ -50,8 +58,9 @@ export default function ShopPage({ gender }: { gender: Gender }) {
   const genderLabel = gender === "women" ? "Women" : "Men";
   const title = category ? category.name : genderLabel;
   usePageMeta({
-    title: catsLoading && slug ? null : category ? `${genderLabel}'s ${category.name}` : `${genderLabel}'s Unstitched Fabric`,
+    title: catsLoading && slug ? null : categoryMissing ? "Category not found" : category ? `${genderLabel}'s ${category.name}` : `${genderLabel}'s Unstitched Fabric`,
     description: category ? `${genderLabel}'s ${category.name} unstitched fabric at Baig Cloth. Browse the range and order over WhatsApp.` : INTRO[gender],
+    noindex: categoryMissing,
   });
   useJsonLd({
     "@context": "https://schema.org",
@@ -62,8 +71,6 @@ export default function ShopPage({ gender }: { gender: Gender }) {
       ...(category ? [{ "@type": "ListItem", position: 3, name: category.name, item: `${window.location.origin}/${gender}/${slugify(category.name)}` }] : []),
     ],
   });
-
-  const ready = !slug || !!category;
 
   return (
     <div className="pb-8">
@@ -79,13 +86,13 @@ export default function ShopPage({ gender }: { gender: Gender }) {
         <div className="gutter mb-5 md:mb-8">
           <ul className="flex gap-2 overflow-x-auto no-scrollbar -mx-[var(--page-gutter)] px-[var(--page-gutter)] pb-1" aria-label="Categories">
             <li className="shrink-0">
-              <Link to={`/${gender}`} className={`inline-flex h-9 items-center rounded-pill border px-4 text-sm transition-colors ${!slug ? "bg-charcoal text-ivory border-charcoal" : "border-line hover:border-charcoal/50"}`}>All</Link>
+              <Link to={`/${gender}`} className={`inline-flex h-11 items-center rounded-pill border px-4 text-sm transition-colors ${!slug ? "bg-charcoal text-ivory border-charcoal" : "border-line hover:border-charcoal/50"}`}>All</Link>
             </li>
-            {categories.map((c) => {
+            {categories.filter((c) => (c.count ?? 1) > 0 || category?.id === c.id).map((c) => {
               const active = category?.id === c.id;
               return (
                 <li key={c.id} className="shrink-0">
-                  <Link to={`/${gender}/${slugify(c.name)}`} className={`inline-flex h-9 items-center rounded-pill border px-4 text-sm transition-colors ${active ? "bg-charcoal text-ivory border-charcoal" : "border-line hover:border-charcoal/50"}`}>{c.name}</Link>
+                  <Link to={`/${gender}/${slugify(c.name)}`} className={`inline-flex h-11 items-center rounded-pill border px-4 text-sm transition-colors ${active ? "bg-charcoal text-ivory border-charcoal" : "border-line hover:border-charcoal/50"}`}>{c.name}</Link>
                 </li>
               );
             })}
@@ -96,9 +103,12 @@ export default function ShopPage({ gender }: { gender: Gender }) {
       <div className="gutter">
         {categoryMissing ? (
           <p className="text-muted">That category doesn't exist. <Link to={`/${gender}`} className="underline">See all {genderLabel.toLowerCase()}'s fabric</Link>.</p>
+        ) : slug && !category && catsError ? (
+          <ErrorState message={catsError.message} onRetry={reloadCats} />
+        ) : slug && !category ? (
+          <ProductGridSkeleton count={8} />
         ) : (
           <Listing
-            enabled={ready}
             filters={{
               gender,
               category_id: category?.id,

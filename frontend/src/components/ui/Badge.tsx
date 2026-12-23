@@ -7,5 +7,5 @@ export default function Badge({ children, tone = "ink", className = "" }: { chil
     ivory: "bg-ivory/95 text-charcoal",
     navy: "bg-navy text-ivory",
   };
-  return <span className={`inline-block rounded-sm px-2 py-1 text-[10px] font-medium tracking-[0.14em] uppercase ${tones[tone]} ${className}`}>{children}</span>;
+  return <span className={`inline-block rounded-sm px-2 py-1 text-[11px] font-medium tracking-[0.1em] uppercase ${tones[tone]} ${className}`}>{children}</span>;
 }

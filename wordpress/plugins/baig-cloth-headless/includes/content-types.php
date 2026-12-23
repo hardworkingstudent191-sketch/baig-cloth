@@ -81,7 +81,7 @@ function bc_content_fields( $post_type ) {
 		case 'bc_testimonial':
 			return array(
 				'_bc_city'      => array( 'text', __( 'City', 'baig-cloth-headless' ), '' ),
-				'_bc_rating'    => array( 'select:5,4,3', __( 'Rating', 'baig-cloth-headless' ), '' ),
+				'_bc_rating'    => array( 'select:,5,4,3', __( 'Rating', 'baig-cloth-headless' ), __( 'Leave empty unless the customer actually gave a star rating.', 'baig-cloth-headless' ) ),
 				'_bc_source'    => array( 'text', __( 'Source', 'baig-cloth-headless' ), __( 'e.g. WhatsApp, Instagram, In store', 'baig-cloth-headless' ) ),
 				'_bc_photo_url' => array( 'media', __( 'Photo URL (optional)', 'baig-cloth-headless' ), __( 'A photo of the piece they bought, or of them wearing it.', 'baig-cloth-headless' ) ),
 				'_bc_featured'  => array( 'checkbox', __( 'Show on homepage', 'baig-cloth-headless' ), '' ),
@@ -113,7 +113,7 @@ function bc_render_content_metabox( $post ) {
 			$options = explode( ',', substr( $type, 7 ) );
 			echo '<select name="' . esc_attr( $name ) . '" id="' . esc_attr( $name ) . '">';
 			foreach ( $options as $opt ) {
-				printf( '<option value="%s" %s>%s</option>', esc_attr( $opt ), selected( (string) $value, $opt, false ), esc_html( ucfirst( $opt ) ) );
+				printf( '<option value="%s" %s>%s</option>', esc_attr( $opt ), selected( (string) $value, $opt, false ), esc_html( '' === $opt ? '—' : ucfirst( $opt ) ) );
 			}
 			echo '</select>';
 		} elseif ( 'checkbox' === $type ) {
@@ -166,6 +166,8 @@ function bc_save_content_metabox( $post_id, $post ) {
 			$value = bc_sanitize_image_url( $raw );
 		} elseif ( '_bc_link_url' === $key ) {
 			$value = esc_url_raw( $raw, array( 'http', 'https' ) );
+		} elseif ( '_bc_cta_url' === $key ) {
+			$value = bc_sanitize_link( $raw );
 		} else {
 			$value = sanitize_text_field( $raw );
 		}
@@ -216,7 +218,11 @@ function bc_content_column( $column, $post_id ) {
 				echo ' · ' . esc_html( $cta ) . ' → ' . esc_html( get_post_meta( $post_id, '_bc_cta_url', true ) );
 			}
 		} elseif ( 'bc_testimonial' === $type ) {
-			echo esc_html( get_post_meta( $post_id, '_bc_city', true ) ) . ' · ' . esc_html( str_repeat( '★', (int) ( get_post_meta( $post_id, '_bc_rating', true ) ?: 5 ) ) );
+			$rating = max( 0, min( 5, (int) get_post_meta( $post_id, '_bc_rating', true ) ) );
+			echo esc_html( get_post_meta( $post_id, '_bc_city', true ) );
+			if ( $rating > 0 ) {
+				echo ' · ' . esc_html( str_repeat( '★', $rating ) );
+			}
 			if ( '1' === get_post_meta( $post_id, '_bc_featured', true ) ) {
 				echo ' · <strong>' . esc_html__( 'homepage', 'baig-cloth-headless' ) . '</strong>';
 			}
@@ -278,9 +284,9 @@ function bc_get_testimonials( $featured_only = false, $limit = 50 ) {
 		$out[] = array(
 			'id'       => (int) $id,
 			'name'     => wp_specialchars_decode( $post->post_title, ENT_QUOTES ),
-			'quote'    => trim( wp_strip_all_tags( $post->post_content ) ),
+			'quote'    => bc_plain_text( $post->post_content ),
 			'city'     => (string) get_post_meta( $id, '_bc_city', true ),
-			'rating'   => (int) ( get_post_meta( $id, '_bc_rating', true ) ?: 5 ),
+			'rating'   => max( 0, min( 5, (int) get_post_meta( $id, '_bc_rating', true ) ) ),
 			'source'   => (string) get_post_meta( $id, '_bc_source', true ),
 			'photo'    => (string) get_post_meta( $id, '_bc_photo_url', true ),
 			'featured' => $featured,

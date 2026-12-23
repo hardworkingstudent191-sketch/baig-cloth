@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { useShop, selectBagCount } from "../../lib/store";
+import { api } from "../../lib/api";
+import { useFetch } from "../../lib/useFetch";
+import { slugify } from "../../lib/format";
 import Logo from "../ui/Logo";
 
 const NAV = [
@@ -25,6 +28,7 @@ export default function Header({ transparent }: { transparent: boolean }) {
   const bagCount = useShop(selectBagCount);
   const wishlistCount = useShop((s) => s.wishlist.length);
   const [searchOpen, setSearchOpen] = useSearchOpen();
+  const { data: categories } = useFetch((signal) => api.categories(undefined, signal), "nav-categories");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,35 +42,60 @@ export default function Header({ transparent }: { transparent: boolean }) {
   return (
     <header
       className={`sticky top-0 z-40 transition-[background-color,color,box-shadow] duration-500 ${
-        solid ? "bg-ivory/90 backdrop-blur-md text-charcoal shadow-[0_1px_0_0_var(--color-line)]" : "bg-transparent text-ivory"
+        solid ? "bg-ivory text-charcoal shadow-[0_1px_0_0_var(--color-line)]" : "bg-transparent text-ivory"
       }`}
       style={{ height: "var(--header-h)" }}
     >
       <div className="gutter h-full flex items-center justify-between gap-4">
         {/* Left: menu (mobile) / nav (desktop) */}
-        <div className="flex items-center gap-2 md:gap-8 flex-1">
+        <div className="flex items-center gap-2 lg:gap-8 flex-1">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="md:hidden -ml-2 p-2 rounded-full active:scale-95 transition-transform"
+            className="lg:hidden -ml-2.5 grid h-11 w-11 place-items-center rounded-full active:scale-95 transition-transform"
             aria-label="Open menu"
           >
             <Menu size={22} strokeWidth={1.6} />
           </button>
-          <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                className={({ isActive }) =>
-                  `eyebrow whitespace-nowrap relative py-2 transition-opacity hover:opacity-70 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-current after:transition-[width] after:duration-500 after:[transition-timing-function:var(--ease-out-expo)] ${
-                    isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
-                  }`
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+            {NAV.map((n) => {
+              const gender = n.to === "/women" ? "women" : n.to === "/men" ? "men" : null;
+              const cats = gender ? (categories ?? []).filter((c) => c.gender === gender && (c.count ?? 1) > 0).sort((a, b) => a.sort_order - b.sort_order) : [];
+              return (
+                <div
+                  key={n.to}
+                  className="group/nav relative"
+                  onClick={(e) => {
+                    // Pointer clicks only (detail > 0): drop focus so :focus-within stops holding the panel open.
+                    if (e.detail > 0 && (e.target as HTMLElement).closest("a")) (document.activeElement as HTMLElement | null)?.blur();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") (document.activeElement as HTMLElement | null)?.blur();
+                  }}
+                >
+                  <NavLink
+                    to={n.to}
+                    className={({ isActive }) =>
+                      `eyebrow whitespace-nowrap relative block py-2 transition-opacity hover:opacity-70 after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-current after:transition-[width] after:duration-500 after:[transition-timing-function:var(--ease-out-expo)] ${
+                        isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
+                      }`
+                    }
+                  >
+                    {n.label}
+                  </NavLink>
+                  {cats.length > 0 && (
+                    <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-200 group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100">
+                      <ul className="min-w-[200px] border border-line bg-ivory py-3 text-charcoal shadow-soft">
+                        <li><Link to={n.to} className="block px-5 py-2 text-sm font-medium hover:bg-bone">All {n.label.toLowerCase()}</Link></li>
+                        {cats.map((c) => (
+                          <li key={c.id}><Link to={`${n.to}/${slugify(c.name)}`} className="block px-5 py-2 text-sm hover:bg-bone">{c.name}</Link></li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
         </div>
 
@@ -77,15 +106,15 @@ export default function Header({ transparent }: { transparent: boolean }) {
         </Link>
 
         {/* Right: actions */}
-        <div className="flex items-center justify-end gap-1 md:gap-2 flex-1">
-          <button type="button" onClick={() => setSearchOpen(!searchOpen)} className="p-2 rounded-full hover:opacity-70 transition-opacity" aria-label="Search">
+        <div className="flex items-center justify-end gap-0 md:gap-1 flex-1">
+          <button type="button" onClick={() => setSearchOpen(!searchOpen)} className="grid h-11 w-11 place-items-center rounded-full hover:opacity-70 transition-opacity" aria-label="Search">
             <Search size={21} strokeWidth={1.6} />
           </button>
-          <Link to="/saved" className="hidden md:inline-flex relative p-2 rounded-full hover:opacity-70 transition-opacity" aria-label={`Saved pieces (${wishlistCount})`}>
+          <Link to="/saved" className="hidden md:grid relative h-11 w-11 place-items-center rounded-full hover:opacity-70 transition-opacity" aria-label={`Saved pieces (${wishlistCount})`}>
             <Heart size={21} strokeWidth={1.6} />
             {wishlistCount > 0 && <Count n={wishlistCount} />}
           </Link>
-          <button type="button" onClick={() => setBagOpen(true)} className="relative p-2 -mr-2 rounded-full hover:opacity-70 transition-opacity" aria-label={`Bag (${bagCount})`}>
+          <button type="button" onClick={() => setBagOpen(true)} className="relative -mr-2.5 grid h-11 w-11 place-items-center rounded-full hover:opacity-70 transition-opacity" aria-label={`Bag (${bagCount})`}>
             <ShoppingBag size={21} strokeWidth={1.6} />
             {bagCount > 0 && <Count n={bagCount} />}
           </button>
@@ -97,7 +126,7 @@ export default function Header({ transparent }: { transparent: boolean }) {
 
 function Count({ n }: { n: number }) {
   return (
-    <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-navy text-ivory text-[10px] font-medium leading-[18px] text-center">
+    <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-navy text-ivory text-[11px] font-medium leading-[18px] text-center">
       {n > 99 ? "99+" : n}
     </span>
   );

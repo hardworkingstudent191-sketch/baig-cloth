@@ -14,56 +14,19 @@ const STEPS = [
   { n: "06", title: "Trouser / shalwar length", body: "From the waist down to the ankle bone." },
 ];
 
-const WOMEN = [
-  ["Size", "Bust", "Waist", "Hip", "Length"],
-  ["XS", "32", "26", "35", "38"],
-  ["S", "34", "28", "37", "39"],
-  ["M", "36", "30", "39", "40"],
-  ["L", "38", "32", "41", "41"],
-  ["XL", "40", "34", "43", "42"],
-];
-const MEN = [
-  ["Size", "Chest", "Shoulder", "Kameez length", "Shalwar length"],
-  ["S", "38", "17", "40", "40"],
-  ["M", "40", "18", "41", "41"],
-  ["L", "42", "19", "42", "42"],
-  ["XL", "44", "20", "43", "43"],
-];
-
-function Table({ rows, caption }: { rows: string[][]; caption: string }) {
-  const [head, ...body] = rows;
-  return (
-    <div className="overflow-x-auto -mx-[var(--page-gutter)] px-[var(--page-gutter)] md:mx-0 md:px-0">
-      <table className="w-full min-w-[460px] text-sm border-y border-line">
-        <caption className="text-left eyebrow text-muted mb-3">{caption} · inches</caption>
-        <thead>
-          <tr>{head.map((h) => <th key={h} className="text-left font-medium py-2.5 pr-4 border-b border-line">{h}</th>)}</tr>
-        </thead>
-        <tbody>
-          {body.map((r) => (
-            <tr key={r[0]} className="border-b border-line/70 last:border-0">
-              {r.map((c, i) => <td key={i} className={`py-2.5 pr-4 ${i === 0 ? "font-medium" : "text-muted"}`}>{c}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export default function SizeGuidePage() {
   const site = useSite();
-  usePageMeta({ title: "Size & measurement guide", description: "How to measure for unstitched fabric and how much you need — Baig Cloth's guide to kameez, shalwar and trouser lengths." });
+  usePageMeta({ title: "Size & measurement guide", description: "How to measure for unstitched fabric and how much you need for a kameez, shalwar or trouser." });
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Size guide" }]} eyebrow="Unstitched, made to measure" title="Size & measurement guide" intro="Unstitched fabric is cut and stitched to you. Every piece lists how many metres it includes; this is how to know it's enough — and what to tell your tailor." />
+      <PageHeader crumbs={[{ label: "Size guide" }]} eyebrow="Unstitched, made to measure" title="Size & measurement guide" intro="Unstitched fabric is cut and stitched to you. Every piece lists how many metres it includes; here is what each suit includes — and what to measure for your tailor." />
       <div className="gutter space-y-16">
         <section>
           <Reveal><h2 className="font-display text-2xl md:text-3xl mb-6">How much fabric?</h2></Reveal>
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              ["Women's 3-piece", "Shirt 3 m · Trouser 2.5 m · Dupatta 2.5 m", "Standard for a kameez up to 42\" long with full sleeves. Larger sizes or longer lengths: ask for 3.25 m shirt."],
-              ["Men's 2-piece", "Shirt 2.5 m · Shalwar 2.5 m (or 4.25–4.5 m suit length)", "Enough for a kameez up to 44\" long. Sizes above XL or extra-long: look for 4.5 m suit lengths."],
+              ["Women's 3-piece", "Shirt 3 m · Trouser 2.5 m · Dupatta 2.5 m", "What our women's suits include — the exact metres are listed on each piece. If you're tall or want a longer kameez, send us your measurements and we'll tell you if it's enough."],
+              ["Men's suit", "Full suit length 4.25 m", "One length for kameez and shalwar — the exact metres are listed on each piece. Not sure it's enough for your height? Ask us before ordering."],
               ["Ask us", "Not sure?", "Send your chest, length and height on WhatsApp — we'll confirm the metres before you order."],
             ].map(([t, m, b], i) => (
               <Reveal key={t} delay={i * 0.07} className="rounded-card border border-line p-5 md:p-6 bg-bone/40">
@@ -88,11 +51,7 @@ export default function SizeGuidePage() {
               </Reveal>
             ))}
           </ol>
-        </section>
-
-        <section className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-2">
-          <Reveal className="min-w-0"><Table rows={WOMEN} caption="Women — typical stitched sizes" /></Reveal>
-          <Reveal delay={0.08} className="min-w-0"><Table rows={MEN} caption="Men — typical stitched sizes" /></Reveal>
+          <p className="text-sm text-muted mt-8">Unstitched fabric has no fixed sizes — your tailor's measurements are what count.</p>
         </section>
 
         <Reveal className="rounded-card bg-charcoal text-ivory p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">

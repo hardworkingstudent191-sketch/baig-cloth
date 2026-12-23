@@ -5,7 +5,9 @@
  * VITE_API_URL here and needs no code changes.
  *
  *   GET /products            filters: gender, category_id, on_sale, featured,
- *                            search, limit (default 100, max 200), offset
+ *                            search (every word must appear in the name, fabric,
+ *                            colour, SKU or category name), limit (default 100,
+ *                            max 200), offset
  *   GET /products/{id}
  *   GET /categories          filter: gender
  *
@@ -78,7 +80,7 @@ function bc_get_product_image_urls( $post_id ) {
 	return array_values( array_filter( array_map( 'strval', $decoded ), 'strlen' ) );
 }
 
-/** All categories keyed by term_id: ['id','name','gender','sort_order']. */
+/** All categories keyed by term_id: ['id','name','gender','sort_order','count']. */
 function bc_get_categories_map() {
 	$terms = get_terms(
 		array(
@@ -100,9 +102,24 @@ function bc_get_categories_map() {
 			'name'       => wp_specialchars_decode( $term->name, ENT_QUOTES ),
 			'gender'     => in_array( $gender, array( 'men', 'women' ), true ) ? $gender : 'women',
 			'sort_order' => ( '' === $sort ) ? 0 : (int) $sort,
+			'count'      => (int) $term->count,
 		);
 	}
 	return $map;
+}
+
+/** Editor/kses HTML -> plain text with paragraph breaks, entities decoded. */
+function bc_plain_text( $html ) {
+	$text = (string) $html;
+	$text = preg_replace( '#<br\s*/?>#i', "\n", $text );
+	$text = preg_replace( '#</(p|div|li|h[1-6]|blockquote)>#i', "\n\n", $text );
+	$text = wp_strip_all_tags( $text );
+	$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = str_replace( "\xC2\xA0", ' ', $text ); // &nbsp; from the editor
+	$text = preg_replace( "/\r\n?/", "\n", $text );
+	$text = preg_replace( "/[ \t]+\n/", "\n", $text );
+	$text = preg_replace( "/\n{3,}/", "\n\n", $text );
+	return trim( $text );
 }
 
 function bc_format_price( $value ) {
@@ -131,8 +148,8 @@ function bc_serialize_product( $post, $categories_map ) {
 		$on_sale = false;
 	}
 
-	$term_ids    = wp_get_object_terms( $id, 'bc_category', array( 'fields' => 'ids' ) );
-	$category_id = ( ! is_wp_error( $term_ids ) && $term_ids ) ? (int) $term_ids[0] : 0;
+	$terms       = get_the_terms( $post, 'bc_category' );
+	$category_id = ( $terms && ! is_wp_error( $terms ) ) ? (int) $terms[0]->term_id : 0;
 
 	$ends_out = null;
 	if ( '' !== $ends_utc && null !== $ends_utc && false !== $ends_utc ) {
@@ -148,7 +165,7 @@ function bc_serialize_product( $post, $categories_map ) {
 		'id'           => (int) $id,
 		'name'         => wp_specialchars_decode( $post->post_title, ENT_QUOTES ),
 		'category_id'  => $category_id,
-		'description'  => (string) $post->post_content,
+		'description'  => bc_plain_text( $post->post_content ),
 		'price'        => bc_format_price( $price ),
 		'sale_price'   => ( '' !== $sale_price && null !== $sale_price ) ? bc_format_price( $sale_price ) : null,
 		'on_sale'      => $on_sale,
@@ -267,7 +284,18 @@ function bc_rest_list_products( $request ) {
 		}
 	}
 
-	$search = $request->get_param( 'search' );
+	$search_terms = array();
+	$search       = $request->get_param( 'search' );
+	if ( null !== $search && '' !== trim( (string) $search ) ) {
+		$needle       = trim( (string) $search );
+		$needle       = function_exists( 'mb_strtolower' ) ? mb_strtolower( $needle ) : strtolower( $needle );
+		$needle       = str_replace( '&', ' and ', $needle );
+		$search_terms = preg_split( '/\s+/u', $needle, -1, PREG_SPLIT_NO_EMPTY );
+		if ( ! is_array( $search_terms ) ) {
+			// Invalid UTF-8 makes a /u pattern return false.
+			$search_terms = preg_split( '/\s+/', $needle, -1, PREG_SPLIT_NO_EMPTY );
+		}
+	}
 
 	$limit = $request->get_param( 'limit' );
 	if ( null === $limit ) {
@@ -319,11 +347,14 @@ function bc_rest_list_products( $request ) {
 		if ( null !== $category_id && $p['category_id'] !== $category_id ) {
 			continue;
 		}
-		if ( null !== $search && '' !== $search ) {
-			$search   = (string) $search;
-			$haystack = function_exists( 'mb_stripos' ) ? mb_stripos( $p['name'], $search ) : stripos( $p['name'], $search );
-			if ( false === $haystack ) {
-				continue;
+		if ( $search_terms ) {
+			$haystack = implode( ' ', array( $p['name'], $p['fabric'], $p['color'], $p['sku'], $categories_map[ $p['category_id'] ]['name'] ) );
+			$haystack = function_exists( 'mb_strtolower' ) ? mb_strtolower( $haystack ) : strtolower( $haystack );
+			$haystack = str_replace( '&', ' and ', $haystack );
+			foreach ( $search_terms as $term ) {
+				if ( false === strpos( $haystack, $term ) ) {
+					continue 2;
+				}
 			}
 		}
 		if ( null !== $featured && $p['featured'] !== $featured ) {

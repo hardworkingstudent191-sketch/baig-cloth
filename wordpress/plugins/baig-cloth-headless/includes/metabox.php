@@ -139,6 +139,24 @@ function bc_sanitize_image_url( $url ) {
 }
 
 /**
+ * A storefront path or http(s) URL typed into a link field. Unlike
+ * sanitize_text_field() this keeps percent-encoded octets, so a pasted filter
+ * address such as /men?fabric=Wash+%26+Wear survives.
+ */
+function bc_sanitize_link( $url ) {
+	$url = trim( (string) $url );
+	if ( '' === $url ) {
+		return '';
+	}
+	// A bare path typed without the leading slash ("women/lawn") would
+	// otherwise come out of esc_url_raw as "http://women/lawn".
+	if ( ! preg_match( '#^(https?:)?/#i', $url ) ) {
+		$url = '/' . $url;
+	}
+	return bc_sanitize_image_url( $url );
+}
+
+/**
  * Server-side price gate. The browser's required/min attributes are the only
  * other defence, and Quick Edit, autosaved drafts and REST writes bypass
  * them (those paths never post the metabox nonce, so the save handler below

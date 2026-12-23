@@ -11,6 +11,7 @@ import PageSkeleton from "./components/ui/PageSkeleton";
 // homepage, not the whole site.
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ShopPage = lazy(() => import("./pages/ShopPage"));
+const FindPage = lazy(() => import("./pages/FindPage"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const CollectionsPage = lazy(() => import("./pages/CollectionsPage"));
 const CollectionPage = lazy(() => import("./pages/CollectionPage"));
@@ -41,10 +42,15 @@ function Root() {
     setMenuOpen(false);
     setBagOpen(false);
   }, [location.pathname, setMenuOpen, setBagOpen]);
+  const setSearchOpen = useShop((s) => s.setSearchOpen);
+  useEffect(() => {
+    setSearchOpen(false);
+  }, [location.pathname, location.search, setSearchOpen]);
 
   return (
     <SiteProvider>
-      <ScrollRestoration />
+      {/* A freshly loaded document always has the key "default"; keying those by URL stops one page restoring another page's scroll position. */}
+      <ScrollRestoration getKey={(location) => (location.key === "default" ? `${location.pathname}${location.search}` : location.key)} />
       <Layout>
         <Outlet />
       </Layout>
@@ -68,6 +74,7 @@ const router = createBrowserRouter([
       { path: "/lookbook", element: <Deferred><LookbookPage /></Deferred> },
       { path: "/sale", element: <Deferred><SalePage /></Deferred> },
       { path: "/new", element: <Deferred><NewPage /></Deferred> },
+      { path: "/find", element: <Deferred><FindPage /></Deferred> },
       { path: "/search", element: <Deferred><SearchPage /></Deferred> },
       { path: "/saved", element: <Deferred><SavedPage /></Deferred> },
       { path: "/wishlist", element: <Deferred><SavedPage /></Deferred> },

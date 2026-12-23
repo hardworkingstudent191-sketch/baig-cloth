@@ -11,6 +11,8 @@ export interface Category {
   name: string;
   gender: Gender;
   sort_order: number;
+  /** Published products in the category (absent on the old FastAPI backend). */
+  count?: number;
 }
 
 export interface ProductImage {

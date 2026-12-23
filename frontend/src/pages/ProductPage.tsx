@@ -24,6 +24,12 @@ import SectionHeading from "../components/ui/SectionHeading";
 import Reveal from "../components/ui/Reveal";
 import NotFoundPage from "./NotFoundPage";
 
+const QUICK_QUESTIONS = [
+  { label: "More photos or a video?", text: "could you send more photos or a short video of the fabric?" },
+  { label: "Delivery to my city?", text: "do you deliver to my city, and what would delivery cost?" },
+  { label: "Is the colour true?", text: "is the colour the same in real life as in the photo?" },
+];
+
 export default function ProductPage() {
   const { id = "" } = useParams();
   const numericId = Number(id);
@@ -116,7 +122,7 @@ function ProductView({ product }: { product: Product }) {
   );
 
   return (
-    <article className="pb-28 md:pb-8">
+    <article className="md:pb-8">
       <div className="gutter pt-4 md:pt-8 grid gap-8 md:grid-cols-12 md:gap-10 lg:gap-16">
         {/* Gallery */}
         <div className="md:col-span-7 lg:col-span-7 md:sticky md:top-[calc(var(--header-h)+16px)] md:self-start">
@@ -131,7 +137,7 @@ function ProductView({ product }: { product: Product }) {
             {category && gender && (<><span>/</span><Link to={`/${gender}/${slugify(category.name)}`} className="hover:text-charcoal">{category.name}</Link></>)}
           </nav>
           <p className="eyebrow text-muted mb-2">{[product.fabric, product.pieces ? `${product.pieces}-piece` : null, product.sku].filter(Boolean).join(" · ")}</p>
-          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE.outExpo }} className="font-display text-[2rem] md:text-[2.6rem] leading-[1.05] text-balance">{product.name}</motion.h1>
+          <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE.outExpo }} className="font-display text-[2rem] md:text-[2.6rem] leading-[1.12] text-balance">{product.name}</motion.h1>
           <div className="mt-3 flex items-center gap-3">
             <Price product={product} size="lg" />
             {discount && <Badge tone="sale">{discount}</Badge>}
@@ -143,18 +149,18 @@ function ProductView({ product }: { product: Product }) {
           {/* Colour variants */}
           {(product.color || product.variants.length > 0) && (
             <div className="mt-6">
-              <p className="text-sm mb-2.5"><span className="text-muted">Colour:</span> {product.color || "—"}{product.variants.length > 0 && <span className="text-muted"> · {product.variants.length + 1} available</span>}</p>
+              <p className="text-sm mb-2.5"><span className="text-muted">Colour:</span> {product.color || "—"}{product.variants.length > 0 && <span className="text-muted"> · {product.variants.length + 1} colours</span>}</p>
               {product.variants.length > 0 && (
                 <ul className="flex flex-wrap gap-2">
                   <li>
-                    <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-charcoal" title={product.color}>
-                      <span className="h-8 w-8 rounded-full border border-black/10" style={{ background: product.color_hex || "#ccc" }} />
+                    <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-charcoal" title={product.color}>
+                      <span className="h-9 w-9 rounded-full border border-black/10" style={{ background: product.color_hex || "#ccc" }} />
                     </span>
                   </li>
                   {product.variants.map((v) => (
                     <li key={v.id}>
-                      <Link to={`/product/${v.id}`} title={v.color || v.name} aria-label={v.color || v.name} className={`grid h-10 w-10 place-items-center rounded-full border-2 border-transparent hover:border-charcoal/50 transition-colors ${v.in_stock ? "" : "opacity-40"}`}>
-                        <span className="h-8 w-8 rounded-full border border-black/10" style={{ background: v.color_hex || "#ccc" }} />
+                      <Link to={`/product/${v.id}`} title={`${v.color || v.name}${v.in_stock ? "" : " (sold out)"}`} aria-label={`${v.color || v.name}${v.in_stock ? "" : " (sold out)"}`} className={`grid h-11 w-11 place-items-center rounded-full border-2 border-transparent hover:border-charcoal/50 transition-colors ${v.in_stock ? "" : "opacity-40"}`}>
+                        <span className="h-9 w-9 rounded-full border border-black/10" style={{ background: v.color_hex || "#ccc" }} />
                       </Link>
                     </li>
                   ))}
@@ -185,14 +191,29 @@ function ProductView({ product }: { product: Product }) {
                 <Heart size={20} strokeWidth={1.7} className={saved ? "fill-sale text-sale" : ""} />
               </button>
             </div>
-            <ButtonAnchor href={whatsappUrl(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" variant="whatsapp" size="lg" className="w-full" aria-disabled={!product.in_stock}>
+            <ButtonAnchor href={whatsappUrl(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" variant="whatsapp" size="lg" className="w-full">
               <MessageCircle size={18} /> {product.in_stock ? "Order on WhatsApp" : "Ask when it's back"}
             </ButtonAnchor>
           </div>
 
+          {/* One-tap questions: each opens WhatsApp with the question and this product already written. */}
+          <div className="mt-6">
+            <p className="text-sm text-muted mb-2.5">Quick questions on WhatsApp</p>
+            <ul className="flex flex-wrap gap-2">
+              {QUICK_QUESTIONS.map((q) => (
+                <li key={q.label}>
+                  <a href={whatsappUrl(site.whatsapp, `Assalam o Alaikum! About "${product.name}"${product.color ? ` (${product.color})` : ""}: ${q.text}
+${window.location.origin}/product/${product.id}`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-sm hover:border-charcoal/60 transition-colors">
+                    {q.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <ul className="mt-6 space-y-2 text-sm text-muted">
-            <li className="flex gap-2.5"><Truck size={18} strokeWidth={1.5} className="shrink-0 mt-0.5" /><span>{site.delivery_note || "Delivery across Pakistan; charges confirmed on WhatsApp."}</span></li>
-            <li className="flex gap-2.5"><Scissors size={18} strokeWidth={1.5} className="shrink-0 mt-0.5" /><span>Unstitched — cut to length, ready for your tailor.</span></li>
+            <li className="flex gap-2.5"><Truck size={18} strokeWidth={1.5} className="shrink-0 mt-0.5" /><span>{site.delivery_note || "Delivery and charges are confirmed with you on WhatsApp."}</span></li>
+            <li className="flex gap-2.5"><Scissors size={18} strokeWidth={1.5} className="shrink-0 mt-0.5" /><span>Unstitched fabric, ready for your tailor.</span></li>
             <li className="flex gap-2.5"><Ruler size={18} strokeWidth={1.5} className="shrink-0 mt-0.5" /><span>Not sure about metres? <Link to="/size-guide" className="underline hover:text-charcoal">Size & measurement guide</Link></span></li>
           </ul>
 
@@ -211,7 +232,7 @@ function ProductView({ product }: { product: Product }) {
             )}
             {product.care && <Accordion title="Care"><p className="text-pretty">{product.care}</p></Accordion>}
             <Accordion title="Delivery & returns">
-              <p className="text-pretty">{site.delivery_note || "Delivery across Pakistan in 3–5 working days; charges confirmed on WhatsApp."} Unstitched fabric can't be returned once cut; damaged or incorrect pieces are sorted out within 48 hours of delivery. <Link to="/policies" className="underline">Full policy</Link>.</p>
+              <p className="text-pretty">{site.delivery_note || "Delivery timing and charges are confirmed with you on WhatsApp before you order."} Exchanges and returns are discussed with you on WhatsApp before you order. If a piece arrives damaged or isn't what was confirmed, message us on WhatsApp before it is cut. <Link to="/policies" className="underline">Full policy</Link>.</p>
             </Accordion>
           </div>
 
@@ -235,12 +256,12 @@ function ProductView({ product }: { product: Product }) {
       )}
 
       {/* Sticky phone action bar */}
-      <div className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-ivory/95 backdrop-blur-md border-t border-line px-4 pt-3" style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
+      <div className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-ivory border-t border-line px-4 pt-3" style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
         <div className="flex items-center gap-2.5">
           {hero && <img src={hero.src} alt="" className="hidden min-[420px]:block h-11 w-9 object-cover rounded-sm shrink-0" />}
           <div className="min-w-0 flex-1 leading-tight">
             <p className="text-[15px] font-medium whitespace-nowrap">{formatPrice(effectivePrice(product))}</p>
-            {discount && <p className="text-[11px] text-sale whitespace-nowrap">{discount} · was {formatPrice(product.price)}</p>}
+            {discount && <p className="text-[12px] text-sale whitespace-nowrap">{discount} · was {formatPrice(product.price)}</p>}
           </div>
           <button type="button" onClick={() => toggleWishlist(product.id)} aria-pressed={saved} aria-label="Save" className="hidden min-[420px]:grid h-11 w-11 place-items-center rounded-pill border border-line shrink-0"><Heart size={18} strokeWidth={1.7} className={saved ? "fill-sale text-sale" : ""} /></button>
           <Button variant="secondary" onClick={add} disabled={!product.in_stock} className="px-4 shrink-0" aria-label="Add to bag">

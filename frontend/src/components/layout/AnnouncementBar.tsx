@@ -5,7 +5,7 @@ import { useSite } from "../../lib/site";
 export default function AnnouncementBar() {
   const { announcement } = useSite();
   if (!announcement) return null;
-  const inner = <span className="eyebrow block max-w-full truncate text-[10px] md:text-[11px] tracking-[0.14em] md:tracking-[0.16em]">{announcement.text}</span>;
+  const inner = <span className="eyebrow block max-w-full truncate text-[11px] md:text-[12px] tracking-[0.1em] md:tracking-[0.1em]">{announcement.text}</span>;
   return (
     <div className="bg-charcoal text-ivory text-center h-8 md:h-9 flex items-center justify-center gutter overflow-hidden">
       <div className="min-w-0 max-w-full">

@@ -18,6 +18,7 @@ define( 'BC_HEADLESS_VERSION', '2.0.0' );
 define( 'BC_HEADLESS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BC_HEADLESS_URL', plugin_dir_url( __FILE__ ) );
 
+require_once BC_HEADLESS_DIR . 'includes/security.php';
 require_once BC_HEADLESS_DIR . 'includes/post-types.php';
 require_once BC_HEADLESS_DIR . 'includes/metabox.php';
 require_once BC_HEADLESS_DIR . 'includes/rest-api.php';

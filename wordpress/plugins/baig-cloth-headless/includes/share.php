@@ -10,7 +10,8 @@
  *   GET {wordpress}/share/product/{id}
  *
  * returns a tiny HTML page whose Open Graph tags describe THAT product (name,
- * price, first photo), with og:url pointing at the storefront product page.
+ * price, first photo). og:url is this page itself: pointing it at the
+ * storefront URL that redirects crawlers here is a circular path to Facebook.
  * Humans who land on it are sent straight on to the storefront (meta refresh
  * + JS + a visible link). The storefront's .htaccess redirects known
  * link-preview crawlers from /product/{id} to here, so sharing the normal
@@ -18,7 +19,8 @@
  *
  * Needs the storefront origin (Products → Storefront settings) to turn the
  * catalog's relative image paths (/products/...) into absolute URLs and to
- * know where to send people.
+ * know where to send people. Without it the card still carries the name and
+ * price, but no photo and no redirect.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -77,8 +79,9 @@ function bc_share_template_redirect() {
 	}
 
 	$product    = bc_serialize_product( $post, bc_get_categories_map() );
-	$storefront = rtrim( get_option( 'bc_storefront_origin', '' ), '/' );
-	$target     = $storefront ? $storefront . '/product/' . $id : home_url( '/' );
+	$storefront = bc_storefront_origin();
+	$target     = $storefront ? $storefront . '/product/' . $id : '';
+	$self       = home_url( '/share/product/' . $id );
 	$image      = ! empty( $product['image_urls'] ) ? bc_absolute_image_url( $product['image_urls'][0], $storefront ) : '';
 	$title      = $product['name'] . ' — Baig Cloth';
 	$desc       = bc_share_description( $product );
@@ -87,7 +90,8 @@ function bc_share_template_redirect() {
 	// keep it short so a sale starting or ending shows up within the hour.
 	status_header( 200 );
 	header( 'Content-Type: text/html; charset=utf-8' );
-	header( 'Cache-Control: public, max-age=600' );
+	// With no storefront origin the card has no photo: don't let that be cached.
+	header( $target ? 'Cache-Control: public, max-age=600' : 'Cache-Control: no-store' );
 	header( 'X-Robots-Tag: noindex' ); // search engines should index the storefront, never this page.
 	?>
 <!doctype html>
@@ -102,7 +106,7 @@ function bc_share_template_redirect() {
 <meta property="og:site_name" content="Baig Cloth">
 <meta property="og:title" content="<?php echo esc_attr( $title ); ?>">
 <meta property="og:description" content="<?php echo esc_attr( $desc ); ?>">
-<meta property="og:url" content="<?php echo esc_url( $target ); ?>">
+<meta property="og:url" content="<?php echo esc_url( $self ); ?>">
 <?php if ( $image ) : ?>
 <meta property="og:image" content="<?php echo esc_url( $image ); ?>">
 <meta property="og:image:alt" content="<?php echo esc_attr( $product['name'] ); ?>">
@@ -115,13 +119,18 @@ function bc_share_template_redirect() {
 <?php if ( $image ) : ?>
 <meta name="twitter:image" content="<?php echo esc_url( $image ); ?>">
 <?php endif; ?>
-<link rel="canonical" href="<?php echo esc_url( $target ); ?>">
+<?php if ( $target ) : ?>
 <meta http-equiv="refresh" content="0;url=<?php echo esc_attr( $target ); ?>">
 <script>location.replace(<?php echo wp_json_encode( $target ); ?>);</script>
+<?php endif; ?>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f4ef;color:#1b1b1f}a{color:#223c80}</style>
 </head>
 <body>
+<?php if ( $target ) : ?>
 <p>Taking you to <a href="<?php echo esc_url( $target ); ?>"><?php echo esc_html( $product['name'] ); ?></a>…</p>
+<?php else : ?>
+<p><?php echo esc_html( $product['name'] ); ?> · <?php echo esc_html( 'Rs ' . number_format( (float) ( $product['on_sale'] && $product['sale_price'] ? $product['sale_price'] : $product['price'] ) ) ); ?></p>
+<?php endif; ?>
 </body>
 </html>
 	<?php

@@ -11,10 +11,10 @@ import { ButtonLink } from "../components/ui/Button";
 import Img from "../components/ui/Img";
 
 const VALUES = [
-  { icon: Scissors, title: "Chosen by hand", body: "Every bolt is picked in person — for the hand-feel, the weight and how it will stitch, not just how it photographs." },
+  { icon: Scissors, title: "Unstitched, for men and women", body: "Lawn, cotton and embroidered pieces for women; wash & wear, cotton and karandi for men's shalwar kameez." },
   { icon: MessageCircle, title: "A conversation, not a checkout", body: "You talk to a person. Ask for close-ups, compare colours, get advice on metres — then order in the same chat." },
-  { icon: Truck, title: "Delivered across Pakistan", body: "Cut, folded and dispatched from Faisalabad to your door, usually within 3–5 working days." },
-  { icon: HandCoins, title: "Fair, plain prices", body: "Textile-city prices without the bazaar haggle. What you see is what you pay." },
+  { icon: Truck, title: "Delivery arranged on WhatsApp", body: "Tell us your city in the chat and we'll confirm delivery details and charges before you order." },
+  { icon: HandCoins, title: "Prices on every piece", body: "Every piece in the collection is listed with its price in rupees, so you know the cost before you message us." },
 ];
 
 export default function AboutPage() {
@@ -42,7 +42,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-ink/30" />
         <div className="absolute inset-x-0 bottom-0 gutter pb-10 md:pb-16">
           <p className="eyebrow text-ivory/70 mb-3">{site.established ? `Faisalabad · since ${site.established}` : "Faisalabad"}</p>
-          <h1 className="font-display text-[2.8rem] md:text-[4.5rem] leading-[0.98] max-w-3xl text-balance">
+          <h1 className="font-display text-[2.8rem] md:text-[4.5rem] leading-[1.12] max-w-3xl text-balance">
             <RevealLines lines={["Cloth worth cutting", "into something of your own."]} delay={0.2} />
           </h1>
         </div>
@@ -54,15 +54,15 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl md:text-4xl leading-tight text-balance">Good fabric shouldn't be complicated to find.</h2>
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-7 lg:pt-12 space-y-5 text-[16px] md:text-lg leading-relaxed text-charcoal/85">
-          {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="text-pretty">{p}</p>) : <p>Baig Cloth is a family fabric shop in Faisalabad. We hand-pick unstitched pieces for men and women and keep ordering as simple as a WhatsApp message.</p>}
+          {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="text-pretty">{p}</p>) : <p>Baig Cloth is a fabric shop in Faisalabad. We sell lawn, cotton, wash &amp; wear, karandi and embroidered unstitched pieces for men and women, and keep ordering simple: message us on WhatsApp.</p>}
         </Reveal>
       </section>
 
       {still && (
         <section className="gutter">
-          <motion.div initial={{ clipPath: "inset(0 0 100% 0)" }} whileInView={{ clipPath: "inset(0 0 0% 0)" }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1.2, ease: EASE.outExpo }} className="overflow-hidden rounded-card">
+          <div className="reveal overflow-hidden rounded-card">
             <Img src={still.src} srcSet={still.srcSet} sizes="100vw" alt={still.alt} className="w-full aspect-[16/9] md:aspect-[21/9] object-cover" loading="lazy" />
-          </motion.div>
+          </div>
         </section>
       )}
 
@@ -85,7 +85,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap justify-center gap-3">
             <ButtonLink to="/women">Shop women</ButtonLink>
             <ButtonLink to="/men" variant="secondary">Shop men</ButtonLink>
-            <ButtonLink to="/store" variant="ghost">Visit the shop</ButtonLink>
+            <ButtonLink to="/store" variant="ghost">Find us</ButtonLink>
           </div>
         </Reveal>
       </section>

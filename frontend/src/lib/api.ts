@@ -1,3 +1,4 @@
+import { staticApi } from "./staticApi";
 import type { Category, Collection, Facets, Gender, HomeData, InstagramPost, Product, ProductFilters, SiteSettings, Slide, Testimonial } from "./types";
 
 // Trailing slashes stripped: paths below start with "/", so a base of
@@ -22,6 +23,8 @@ export interface ListResult<T> {
 /** 12 s is generous for a shared host yet short enough that a hung request shows an error, not a forever-spinner. */
 const TIMEOUT_MS = 12_000;
 
+const LOAD_ERROR = "We couldn't load this just now. Please try again.";
+
 async function request<T>(path: string, signal?: AbortSignal): Promise<{ data: T; headers: Headers }> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -37,8 +40,23 @@ async function request<T>(path: string, signal?: AbortSignal): Promise<{ data: T
     window.clearTimeout(timer);
     signal?.removeEventListener("abort", onAbort);
   }
-  if (!res.ok) throw new ApiError(res.status, `Request failed: ${path}`);
-  return { data: (await res.json()) as T, headers: res.headers };
+  if (!res.ok) {
+    if (import.meta.env.DEV) console.warn(`API ${res.status}: ${path}`);
+    throw new ApiError(res.status, LOAD_ERROR);
+  }
+  let data: T;
+  try {
+    data = (await res.json()) as T;
+  } catch (err) {
+    if (signal?.aborted) throw err;
+    throw new ApiError(res.status, LOAD_ERROR);
+  }
+  return { data, headers: res.headers };
+}
+
+/** Anything thrown while loading becomes an ApiError with customer-safe wording (never raw exception text). */
+export function toApiError(err: unknown): ApiError {
+  return err instanceof ApiError ? err : new ApiError(0, LOAD_ERROR);
 }
 
 function toQuery(params: Record<string, string | number | boolean | number[] | undefined>): string {
@@ -50,7 +68,7 @@ function toQuery(params: Record<string, string | number | boolean | number[] | u
   return parts.length ? `?${parts.join("&")}` : "";
 }
 
-export const api = {
+const liveApi = {
   async products(filters: ProductFilters = {}, signal?: AbortSignal): Promise<ListResult<Product>> {
     const { data, headers } = await request<Product[]>(`/products${toQuery({ ...filters })}`, signal);
     const total = headers.get("X-Total-Count");
@@ -92,3 +110,6 @@ export const api = {
     return (await request<InstagramPost[]>("/instagram", signal)).data;
   },
 };
+
+/** Built with VITE_STATIC_DATA=1 the catalog comes from a bundled JSON snapshot (no backend); otherwise from WordPress. */
+export const api: typeof liveApi = import.meta.env.VITE_STATIC_DATA === "1" ? staticApi : liveApi;

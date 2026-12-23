@@ -2089,6 +2089,1254 @@
         }
       ],
       "collections": []
+    },
+    {
+      "id": 101,
+      "sku": "BC-W001",
+      "created_at": "2026-11-29T22:02:58.813104+05:00",
+      "name": "Turquoise China Apti Diamond",
+      "category_id": 3,
+      "description": "Unstitched turquoise suit featuring a tonal floral ground, evenly sized diamond motifs, delicate small accents and an ornamental lower border. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/china-apti-turquoise.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Turquoise",
+      "design_group": "china-apti-diamond",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#0169a8",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "China Apti Diamond"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 102,
+      "sku": "BC-W002",
+      "created_at": "2026-11-29T22:01:58.813104+05:00",
+      "name": "Dusty Rose China Apti Diamond",
+      "category_id": 3,
+      "description": "Unstitched dusty rose suit featuring a tonal floral ground, evenly sized diamond motifs, delicate small accents and an ornamental lower border. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/china-apti-dustyrose.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Dusty Rose",
+      "design_group": "china-apti-diamond",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#bf868c",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "China Apti Diamond"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 103,
+      "sku": "BC-W003",
+      "created_at": "2026-11-29T22:00:58.813104+05:00",
+      "name": "Ivory China Apti Diamond",
+      "category_id": 3,
+      "description": "Unstitched ivory suit featuring a tonal floral ground, evenly sized diamond motifs, delicate small accents and an ornamental lower border. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/china-apti-ivory.jpg"
+      ],
+      "featured": true,
+      "fabric": "Embroidered",
+      "color": "Ivory",
+      "design_group": "china-apti-diamond",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#e2dacb",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "China Apti Diamond"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 104,
+      "sku": "BC-W004",
+      "created_at": "2026-11-29T21:59:58.813104+05:00",
+      "name": "Silver Grey China Apti Diamond",
+      "category_id": 3,
+      "description": "Unstitched silver grey suit featuring a tonal floral ground, evenly sized diamond motifs, delicate small accents and an ornamental lower border. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/china-apti-silver-grey.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Silver Grey",
+      "design_group": "china-apti-diamond",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#97969d",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "China Apti Diamond"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 105,
+      "sku": "BC-W005",
+      "created_at": "2026-11-29T21:58:58.813104+05:00",
+      "name": "Lavender China Apti Diamond",
+      "category_id": 3,
+      "description": "Unstitched lavender suit featuring a tonal floral ground, evenly sized diamond motifs, delicate small accents and an ornamental lower border. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/china-apti-lavender.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Lavender",
+      "design_group": "china-apti-diamond",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#a591ac",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "China Apti Diamond"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 106,
+      "sku": "BC-W006",
+      "created_at": "2026-11-29T21:57:58.813104+05:00",
+      "name": "Beige China Apti Diamond",
+      "category_id": 3,
+      "description": "Unstitched beige suit featuring a tonal floral ground, evenly sized diamond motifs, delicate small accents and an ornamental lower border. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/china-apti-beige.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Beige",
+      "design_group": "china-apti-diamond",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#c0a4a1",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "China Apti Diamond"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 107,
+      "sku": "BC-W007",
+      "created_at": "2026-11-29T21:56:58.813104+05:00",
+      "name": "Red Maroon Ornamental Jacquard",
+      "category_id": 3,
+      "description": "Unstitched red maroon suit featuring silver-toned scrolling ornament, a central botanical motif and a distinctive border with turquoise and mustard arch details. The woven appearance gives the design depth and character. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6000.00",
+      "sale_price": "5500.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/red-maroon-three-piece.jpg"
+      ],
+      "featured": true,
+      "fabric": "Embroidered",
+      "color": "Red Maroon",
+      "design_group": "ornamental-jacquard",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#8d4c4d",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Ornamental Jacquard"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 108,
+      "sku": "BC-W008",
+      "created_at": "2026-11-29T21:55:58.813104+05:00",
+      "name": "Mongia Green Ornamental Jacquard",
+      "category_id": 3,
+      "description": "Unstitched mongia green suit featuring silver-toned scrolling ornament, a central botanical motif and a distinctive border with turquoise and mustard arch details. The woven appearance gives the design depth and character. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6000.00",
+      "sale_price": "5500.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/mongia-green-three-piece.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Mongia Green",
+      "design_group": "ornamental-jacquard",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#50574d",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Ornamental Jacquard"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 109,
+      "sku": "BC-W009",
+      "created_at": "2026-11-29T21:54:58.813104+05:00",
+      "name": "Zinc / Petrol Blue Ornamental Jacquard",
+      "category_id": 3,
+      "description": "Unstitched zinc / petrol blue suit featuring silver-toned scrolling ornament, a central botanical motif and a distinctive border with turquoise and mustard arch details. The woven appearance gives the design depth and character. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6000.00",
+      "sale_price": "5500.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/zinc-petrol-three-piece.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Zinc / Petrol Blue",
+      "design_group": "ornamental-jacquard",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#505f66",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Ornamental Jacquard"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 110,
+      "sku": "BC-W010",
+      "created_at": "2026-11-29T21:53:58.813104+05:00",
+      "name": "Slate Blue Ornamental Jacquard",
+      "category_id": 3,
+      "description": "Unstitched slate blue suit featuring silver-toned scrolling ornament, a central botanical motif and a distinctive border with turquoise and mustard arch details. The woven appearance gives the design depth and character. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6000.00",
+      "sale_price": "5500.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/slate-blue-three-piece.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Slate Blue",
+      "design_group": "ornamental-jacquard",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#5e6161",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Ornamental Jacquard"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 111,
+      "sku": "BC-W011",
+      "created_at": "2026-11-29T21:52:58.813104+05:00",
+      "name": "Purple Net Suit with Velvet Flowers",
+      "category_id": 3,
+      "description": "Unstitched purple suit featuring soft velvet flower appliques, delicate sequin vines and small bead accents on a net ground. A scalloped embellished edge completes the floral design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/purple-net-velvet-flowers.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Purple",
+      "design_group": "velvet-flower-net",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#79637d",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Velvet Flower Net"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 112,
+      "sku": "BC-W012",
+      "created_at": "2026-11-29T21:51:58.813104+05:00",
+      "name": "Black Net Suit with Velvet Flowers",
+      "category_id": 3,
+      "description": "Unstitched black suit featuring soft velvet flower appliques, delicate sequin vines and small bead accents on a net ground. A scalloped embellished edge completes the floral design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/black-net-velvet-flowers.jpg"
+      ],
+      "featured": true,
+      "fabric": "Embroidered",
+      "color": "Black",
+      "design_group": "velvet-flower-net",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#2a2528",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Velvet Flower Net"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 113,
+      "sku": "BC-W013",
+      "created_at": "2026-11-29T21:50:58.813104+05:00",
+      "name": "Sky Blue Net Suit with Velvet Flowers",
+      "category_id": 3,
+      "description": "Unstitched sky blue suit featuring soft velvet flower appliques, delicate sequin vines and small bead accents on a net ground. A scalloped embellished edge completes the floral design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/skyblue-net-velvet-flowers.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Sky Blue",
+      "design_group": "velvet-flower-net",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#9ca8b2",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Velvet Flower Net"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 114,
+      "sku": "BC-W014",
+      "created_at": "2026-11-29T21:49:58.813104+05:00",
+      "name": "Grey Net Suit with Velvet Flowers",
+      "category_id": 3,
+      "description": "Unstitched grey suit featuring soft velvet flower appliques, delicate sequin vines and small bead accents on a net ground. A scalloped embellished edge completes the floral design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/grey-net-velvet-flowers.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Grey",
+      "design_group": "velvet-flower-net",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#767679",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Velvet Flower Net"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 115,
+      "sku": "BC-W015",
+      "created_at": "2026-11-29T21:48:58.813104+05:00",
+      "name": "Emerald Green Statement Stone-Border",
+      "category_id": 3,
+      "description": "Unstitched emerald green suit featuring small decorative motifs arranged in fine vertical lines, balanced by a striking tapered stone-effect border. The design pairs detailed edging with a lighter motif pattern across the main fabric. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/stone-border-emerald.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Emerald Green",
+      "design_group": "statement-stone-border",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#214729",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Statement Stone Border"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 116,
+      "sku": "BC-W016",
+      "created_at": "2026-11-29T21:47:58.813104+05:00",
+      "name": "Navy Blue Statement Stone-Border",
+      "category_id": 3,
+      "description": "Unstitched navy blue suit featuring small decorative motifs arranged in fine vertical lines, balanced by a striking tapered stone-effect border. The design pairs detailed edging with a lighter motif pattern across the main fabric. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/stone-border-navy.jpg"
+      ],
+      "featured": true,
+      "fabric": "Embroidered",
+      "color": "Navy Blue",
+      "design_group": "statement-stone-border",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#262f45",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Statement Stone Border"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 117,
+      "sku": "BC-W017",
+      "created_at": "2026-11-29T21:46:58.813104+05:00",
+      "name": "Lilac Statement Stone-Border",
+      "category_id": 3,
+      "description": "Unstitched lilac suit featuring small decorative motifs arranged in fine vertical lines, balanced by a striking tapered stone-effect border. The design pairs detailed edging with a lighter motif pattern across the main fabric. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/stone-border-lilac.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Lilac",
+      "design_group": "statement-stone-border",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#af9ea7",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Statement Stone Border"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 118,
+      "sku": "BC-W018",
+      "created_at": "2026-11-29T21:45:58.813104+05:00",
+      "name": "Magenta Statement Stone-Border",
+      "category_id": 3,
+      "description": "Unstitched magenta suit featuring small decorative motifs arranged in fine vertical lines, balanced by a striking tapered stone-effect border. The design pairs detailed edging with a lighter motif pattern across the main fabric. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/stone-border-magenta.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Magenta",
+      "design_group": "statement-stone-border",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#99264d",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Statement Stone Border"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 119,
+      "sku": "BC-W019",
+      "created_at": "2026-11-29T21:44:58.813104+05:00",
+      "name": "Ivory Statement Stone-Border",
+      "category_id": 3,
+      "description": "Unstitched ivory suit featuring small decorative motifs arranged in fine vertical lines, balanced by a striking tapered stone-effect border. The design pairs detailed edging with a lighter motif pattern across the main fabric. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "7000.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/stone-border-ivory.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Ivory",
+      "design_group": "statement-stone-border",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#d3c2b4",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Statement Stone Border"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 120,
+      "sku": "BC-W020",
+      "created_at": "2026-11-29T21:43:58.813104+05:00",
+      "name": "Black & Gold Raised Floral",
+      "category_id": 3,
+      "description": "Unstitched black and gold suit featuring raised gold and black floral fabric appliques, flowing botanical stems and delicate bead accents. The black ground highlights the dimensional petals and floral edging. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6800.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/large-floral-gold.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Black and Gold",
+      "design_group": "raised-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#201e19",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Raised Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 121,
+      "sku": "BC-W021",
+      "created_at": "2026-11-29T21:42:58.813104+05:00",
+      "name": "Black & Teal Raised Floral",
+      "category_id": 3,
+      "description": "Unstitched black and teal suit featuring raised teal and black floral fabric appliques, flowing botanical stems and delicate bead accents. The black ground highlights the dimensional petals and floral edging. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6800.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/large-floral-teal.jpg"
+      ],
+      "featured": true,
+      "fabric": "Embroidered",
+      "color": "Black and Teal",
+      "design_group": "raised-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#111d1d",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Raised Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 122,
+      "sku": "BC-W022",
+      "created_at": "2026-11-29T21:41:58.813104+05:00",
+      "name": "Black & Lime Raised Floral",
+      "category_id": 3,
+      "description": "Unstitched black and lime suit featuring raised lime and black floral fabric appliques, flowing botanical stems and delicate bead accents. The black ground highlights the dimensional petals and floral edging. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6800.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/large-floral-lime.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Black and Lime",
+      "design_group": "raised-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#25241a",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Raised Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 123,
+      "sku": "BC-W023",
+      "created_at": "2026-11-29T21:40:58.813104+05:00",
+      "name": "Black & Silver Grey Raised Floral",
+      "category_id": 3,
+      "description": "Unstitched black and silver grey suit featuring raised silver grey and black floral fabric appliques, flowing botanical stems and delicate bead accents. The black ground highlights the dimensional petals and floral edging. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6800.00",
+      "sale_price": "6000.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/large-floral-grey.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Black and Silver Grey",
+      "design_group": "raised-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#242223",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Raised Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 124,
+      "sku": "BC-W024",
+      "created_at": "2026-11-29T21:39:58.813104+05:00",
+      "name": "Mustard Metallic Floral",
+      "category_id": 3,
+      "description": "Unstitched mustard suit featuring fine silver-toned curling vines, contrasting floral accents and an intricate ornamental border. The subtly lustrous appearance adds depth to the detailed botanical design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/metallic-floral-mustard.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Mustard",
+      "design_group": "metallic-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#be9e7e",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Metallic Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 125,
+      "sku": "BC-W025",
+      "created_at": "2026-11-29T21:38:58.813104+05:00",
+      "name": "Blush Pink Metallic Floral",
+      "category_id": 3,
+      "description": "Unstitched blush pink suit featuring fine silver-toned curling vines, contrasting floral accents and an intricate ornamental border. The subtly lustrous appearance adds depth to the detailed botanical design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/metallic-floral-blush.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Blush Pink",
+      "design_group": "metallic-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#c6a6a2",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Metallic Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 126,
+      "sku": "BC-W026",
+      "created_at": "2026-11-29T21:37:58.813104+05:00",
+      "name": "Emerald Green Metallic Floral",
+      "category_id": 3,
+      "description": "Unstitched emerald green suit featuring fine silver-toned curling vines, contrasting floral accents and an intricate ornamental border. The subtly lustrous appearance adds depth to the detailed botanical design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/metallic-floral-emerald.jpg"
+      ],
+      "featured": true,
+      "fabric": "Embroidered",
+      "color": "Emerald Green",
+      "design_group": "metallic-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#416557",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Metallic Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 127,
+      "sku": "BC-W027",
+      "created_at": "2026-11-29T21:36:58.813104+05:00",
+      "name": "Blue Metallic Floral",
+      "category_id": 3,
+      "description": "Unstitched blue suit featuring fine silver-toned curling vines, contrasting floral accents and an intricate ornamental border. The subtly lustrous appearance adds depth to the detailed botanical design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/metallic-floral-blue.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Blue",
+      "design_group": "metallic-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#35517e",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Metallic Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 128,
+      "sku": "BC-W028",
+      "created_at": "2026-11-29T21:35:58.813104+05:00",
+      "name": "Ice Blue Metallic Floral",
+      "category_id": 3,
+      "description": "Unstitched ice blue suit featuring fine silver-toned curling vines, contrasting floral accents and an intricate ornamental border. The subtly lustrous appearance adds depth to the detailed botanical design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/metallic-floral-iceblue.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Ice Blue",
+      "design_group": "metallic-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#b0b6b9",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Metallic Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 129,
+      "sku": "BC-W029",
+      "created_at": "2026-11-29T21:34:58.813104+05:00",
+      "name": "Mint Green Metallic Floral",
+      "category_id": 3,
+      "description": "Unstitched mint green suit featuring fine silver-toned curling vines, contrasting floral accents and an intricate ornamental border. The subtly lustrous appearance adds depth to the detailed botanical design. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/metallic-floral-mint.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Mint Green",
+      "design_group": "metallic-floral",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#b3bdb1",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Metallic Floral"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 130,
+      "sku": "BC-W030",
+      "created_at": "2026-11-29T21:33:58.813104+05:00",
+      "name": "Lavender Paisley-Border",
+      "category_id": 3,
+      "description": "Unstitched lavender suit featuring a tonal floral ground, scattered silver-toned botanical motifs and an ornate paisley-style lower border. The soft lavender palette gives the detailed design a graceful finish. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6000.00",
+      "sale_price": "5500.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/lavender-paisley.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Lavender",
+      "design_group": "paisley-border",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#b298be",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Paisley Border"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 131,
+      "sku": "BC-W031",
+      "created_at": "2026-11-29T21:32:58.813104+05:00",
+      "name": "Charcoal Silver-Motif",
+      "category_id": 3,
+      "description": "Unstitched charcoal grey suit featuring spaced silver-toned sprigs and paisley-inspired accents, finished with an ornamental scrolling border. The charcoal palette offers an understated setting for the decorative details. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6000.00",
+      "sale_price": "5500.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/charcoal-small-motifs.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Charcoal Grey",
+      "design_group": "silver-motif",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#53535f",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Silver Motif"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
+    },
+    {
+      "id": 132,
+      "sku": "BC-W032",
+      "created_at": "2026-11-29T21:31:58.813104+05:00",
+      "name": "Purple Radiant Stonework",
+      "category_id": 3,
+      "description": "Unstitched purple suit featuring fine gold-toned stone-effect rows forming a curved radiating front design, with complementary ray details along the lower edge. The rich purple shade highlights the precise decorative lines. A coordinated colour palette creates an elegant look for festive gatherings and special occasions. Stitch and style the fabric to your preferred fit.",
+      "price": "6500.00",
+      "sale_price": "5800.00",
+      "on_sale": true,
+      "sale_ends_at": null,
+      "in_stock": true,
+      "image_urls": [
+        "/products/womens-styled/purple-stonework.jpg"
+      ],
+      "featured": false,
+      "fabric": "Embroidered",
+      "color": "Purple",
+      "design_group": "radiant-stonework",
+      "pieces": 3,
+      "piece_details": [],
+      "color_hex": "#83276e",
+      "care": "Dry clean recommended. If washing by hand, use cold water and mild detergent, turn inside out, never wring. Dry flat in shade. Iron inside out on low, avoiding the embroidery.",
+      "details": [
+        {
+          "label": "Design",
+          "value": "Radiant Stonework"
+        },
+        {
+          "label": "Pieces",
+          "value": "3-piece unstitched"
+        },
+        {
+          "label": "Photo",
+          "value": "Styling preview. The fabric is sold unstitched; ask on WhatsApp for photos of the actual piece."
+        }
+      ],
+      "collections": []
     }
   ]
 }

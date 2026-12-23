@@ -37,7 +37,7 @@ export interface ImageSource {
 /** Build <img> attributes for a product image. `width` picks the single-src fallback size. */
 export function imageSource(image: ProductImage | string, width = 700, alt = ""): ImageSource {
   const img: ProductImage = typeof image === "string" ? { url: image } : image;
-  const url = img.url;
+  const url = img.url ?? "";
   if (isLocalProductImage(url)) {
     const w = LOCAL_WIDTHS.find((c) => c >= width) ?? LOCAL_WIDTHS[LOCAL_WIDTHS.length - 1];
     return {

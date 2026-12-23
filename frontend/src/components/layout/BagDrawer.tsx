@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { X, Minus, Plus, Trash2, MessageCircle } from "lucide-react";
@@ -12,6 +12,9 @@ import { bagMessage, whatsappUrl } from "../../lib/whatsapp";
 import { EASE } from "../../lib/motion";
 import { ButtonAnchor, ButtonLink } from "../ui/Button";
 import Price from "../ui/Price";
+import Badge from "../ui/Badge";
+import ErrorState from "../ui/ErrorState";
+import { useDialogFocus } from "./useDialogFocus";
 
 /**
  * The WhatsApp bag: a bottom sheet on phones, a side panel on desktop. It
@@ -21,6 +24,8 @@ import Price from "../ui/Price";
 export default function BagDrawer() {
   const open = useShop((s) => s.bagOpen);
   const setOpen = useShop((s) => s.setBagOpen);
+  const panelRef = useRef<HTMLElement>(null);
+  useDialogFocus(open, panelRef);
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -50,6 +55,7 @@ export default function BagDrawer() {
           />
           <motion.aside
             key="panel"
+            ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label="Your bag"
@@ -75,25 +81,30 @@ export function BagContents({ onClose, page = false }: { onClose?: () => void; p
   const count = useShop(selectBagCount);
   const site = useSite();
   const ids = useMemo(() => bag.map((b) => b.id), [bag]);
-  const { data: products, loading } = useFetch((signal) => api.productsByIds(ids, signal), ids.join(","), ids.length > 0);
+  const { data: products, loading, error, reload } = useFetch((signal) => api.productsByIds(ids, signal), ids.join(","), ids.length > 0);
 
   // A product deleted from the catalog disappears from the bag quietly.
   useEffect(() => {
-    if (!products || loading) return;
+    if (!products || loading || error) return;
     const have = new Set(products.map((p) => p.id));
     const missing = ids.filter((id) => !have.has(id));
     if (missing.length) prune(missing);
-  }, [products, loading, ids, prune]);
+  }, [products, loading, error, ids, prune]);
 
-  const lines = (products ?? []).map((p) => ({ product: p, qty: bag.find((b) => b.id === p.id)?.qty ?? 1 }));
-  const total = lines.reduce((s, l) => s + effectivePrice(l.product) * l.qty, 0);
+  const byId = new Map((products ?? []).map((p) => [p.id, p]));
+  const lines = bag.flatMap((b) => {
+    const product = byId.get(b.id);
+    return product ? [{ product, qty: b.qty }] : [];
+  });
+  const available = lines.filter((l) => l.product.in_stock);
+  const total = available.reduce((s, l) => s + effectivePrice(l.product) * l.qty, 0);
 
   return (
     <>
       {!page && (
         <div className="flex items-center justify-between gutter md:px-6 h-14 border-b border-line shrink-0">
           <h2 className="font-display text-xl">Your bag <span className="text-muted text-base font-sans">({count})</span></h2>
-          <button type="button" onClick={onClose} className="-mr-2 p-2" aria-label="Close">
+          <button type="button" onClick={onClose} className="-mr-2.5 grid h-11 w-11 place-items-center" aria-label="Close">
             <X size={22} strokeWidth={1.5} />
           </button>
         </div>
@@ -101,7 +112,7 @@ export function BagContents({ onClose, page = false }: { onClose?: () => void; p
 
       <div className={`flex-1 overflow-y-auto ${page ? "" : "gutter md:px-6"} py-4`}>
         {bag.length === 0 ? (
-          <div className="py-14 text-center">
+          <div className="py-14 text-center" onClick={(e) => (e.target as HTMLElement).closest("a") && onClose?.()}>
             <p className="font-display text-2xl mb-2">Your bag is empty</p>
             <p className="text-muted text-[15px] mb-6">Add a few pieces, then send them all to us in one WhatsApp message.</p>
             <ButtonLink to="/women" variant="secondary">Browse women</ButtonLink>
@@ -110,6 +121,8 @@ export function BagContents({ onClose, page = false }: { onClose?: () => void; p
           </div>
         ) : loading && !products ? (
           <ul className="space-y-4">{ids.map((id) => <li key={id} className="h-24 animate-pulse bg-bone rounded-card" />)}</ul>
+        ) : error && lines.length === 0 ? (
+          <ErrorState message="We couldn't load your bag. Check your connection and try again." onRetry={reload} className="my-4" />
         ) : (
           <ul className="divide-y divide-line">
             {lines.map(({ product, qty }) => {
@@ -117,22 +130,26 @@ export function BagContents({ onClose, page = false }: { onClose?: () => void; p
               const src = img ? imageSource(img, 400, product.name) : null;
               return (
                 <li key={product.id} className="flex gap-4 py-4">
-                  <Link to={`/product/${product.id}`} onClick={onClose} className="w-20 shrink-0 aspect-[4/5] overflow-hidden rounded-card bg-bone">
+                  <Link to={`/product/${product.id}`} onClick={onClose} className={`w-20 shrink-0 aspect-[4/5] overflow-hidden rounded-card bg-bone ${product.in_stock ? "" : "opacity-50"}`}>
                     {src && <img src={src.src} srcSet={src.srcSet} sizes="80px" alt={src.alt} className="h-full w-full object-cover" />}
                   </Link>
                   <div className="flex-1 min-w-0">
-                    <Link to={`/product/${product.id}`} onClick={onClose} className="text-[15px] leading-snug line-clamp-2 hover:opacity-70">{product.name}</Link>
+                    <Link to={`/product/${product.id}`} onClick={onClose} className={`text-[15px] leading-snug line-clamp-2 hover:opacity-70 ${product.in_stock ? "" : "opacity-50"}`}>{product.name}</Link>
                     <p className="text-xs text-muted mt-0.5">{[product.fabric, product.color].filter(Boolean).join(" · ")}</p>
-                    <div className="mt-2 flex items-center justify-between gap-3">
-                      <div className="inline-flex items-center border border-line rounded-pill">
-                        <button type="button" onClick={() => setQty(product.id, qty - 1)} className="h-9 w-9 grid place-items-center" aria-label="Decrease quantity"><Minus size={14} /></button>
-                        <span className="w-6 text-center text-sm tabular-nums">{qty}</span>
-                        <button type="button" onClick={() => setQty(product.id, qty + 1)} className="h-9 w-9 grid place-items-center" aria-label="Increase quantity"><Plus size={14} /></button>
+                    {product.in_stock ? (
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                        <div className="inline-flex items-center border border-line rounded-pill">
+                          <button type="button" onClick={() => setQty(product.id, qty - 1)} className="h-11 w-11 grid place-items-center rounded-full active:bg-bone transition-colors" aria-label="Decrease quantity"><Minus size={14} /></button>
+                          <span className="w-6 text-center text-sm tabular-nums">{qty}</span>
+                          <button type="button" onClick={() => setQty(product.id, qty + 1)} className="h-11 w-11 grid place-items-center rounded-full active:bg-bone transition-colors" aria-label="Increase quantity"><Plus size={14} /></button>
+                        </div>
+                        <Price product={product} />
                       </div>
-                      <Price product={product} />
-                    </div>
+                    ) : (
+                      <div className="mt-2"><Badge tone="ink">Sold out</Badge></div>
+                    )}
                   </div>
-                  <button type="button" onClick={() => remove(product.id)} className="self-start p-2 -mr-2 text-muted hover:text-sale" aria-label={`Remove ${product.name}`}>
+                  <button type="button" onClick={() => remove(product.id)} className="self-start grid h-11 w-11 place-items-center -mr-3.5 -ml-2 -mt-1.5 text-muted hover:text-sale active:scale-90 transition" aria-label={`Remove ${product.name}`}>
                     <Trash2 size={16} strokeWidth={1.6} />
                   </button>
                 </li>
@@ -142,22 +159,23 @@ export function BagContents({ onClose, page = false }: { onClose?: () => void; p
         )}
       </div>
 
-      {bag.length > 0 && (
+      {lines.length > 0 && (
         <div className={`shrink-0 border-t border-line ${page ? "" : "gutter md:px-6"} py-4 space-y-3 bg-ivory`} style={{ paddingBottom: page ? undefined : "max(16px, env(safe-area-inset-bottom))" }}>
-          <div className="flex items-center justify-between text-[15px]">
-            <span className="text-muted">Estimated total</span>
-            <span className="font-medium text-lg">{formatPrice(total)}</span>
-          </div>
+          {available.length > 0 && (
+            <div className="flex items-center justify-between text-[15px]">
+              <span className="text-muted">Estimated total</span>
+              <span className="font-medium text-lg">{formatPrice(total)}</span>
+            </div>
+          )}
           <ButtonAnchor
-            href={lines.length ? whatsappUrl(site.whatsapp, bagMessage(lines)) : "#"}
+            href={whatsappUrl(site.whatsapp, bagMessage(lines))}
             target="_blank"
             rel="noopener noreferrer"
             variant="whatsapp"
             size="lg"
             className="w-full"
-            aria-disabled={lines.length === 0}
           >
-            <MessageCircle size={18} /> Send order on WhatsApp
+            <MessageCircle size={18} /> {available.length > 0 ? "Send order on WhatsApp" : "Ask on WhatsApp"}
           </ButtonAnchor>
           <p className="text-xs text-muted text-center text-pretty">Opens WhatsApp with your pieces listed. We confirm stock, delivery and payment in the chat — nothing is charged here.</p>
         </div>

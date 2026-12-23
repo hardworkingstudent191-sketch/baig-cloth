@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Heart, Plus, Check } from "lucide-react";
 import { useShop } from "../../lib/store";
 import { imageSource } from "../../lib/images";
 import { discountLabel } from "../../lib/format";
@@ -7,6 +7,8 @@ import type { Product } from "../../lib/types";
 import Badge from "../ui/Badge";
 import Price from "../ui/Price";
 import SwatchDots from "../ui/SwatchDots";
+
+const CAN_HOVER = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 /**
  * The card every listing is made of. 4:5 image with a slow zoom on hover
@@ -17,9 +19,11 @@ import SwatchDots from "../ui/SwatchDots";
 export default function ProductCard({ product, priority = false, sizes = "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" }: { product: Product; priority?: boolean; sizes?: string }) {
   const toggle = useShop((s) => s.toggleWishlist);
   const saved = useShop((s) => s.wishlist.includes(product.id));
+  const addToBag = useShop((s) => s.addToBag);
+  const inBag = useShop((s) => s.bag.some((b) => b.id === product.id));
   const images = product.images.length ? product.images : product.image_urls.map((url) => ({ url }));
   const first = images[0] ? imageSource(images[0], 700, product.name) : null;
-  const second = images[1] ? imageSource(images[1], 700, product.name) : null;
+  const second = CAN_HOVER && images[1] ? imageSource(images[1], 700, product.name) : null;
   const discount = discountLabel(product);
 
   return (
@@ -73,15 +77,30 @@ export default function ProductCard({ product, priority = false, sizes = "(min-w
         </span>
       </button>
 
+      {product.in_stock && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[4/5]">
+        <button
+          type="button"
+          onClick={() => addToBag(product.id)}
+          aria-label={inBag ? `${product.name} is in your bag, add another` : `Add ${product.name} to bag`}
+          className="pointer-events-auto absolute bottom-1 right-1 grid h-11 w-11 place-items-center active:scale-90 transition-transform"
+        >
+          <span className={`grid h-9 w-9 place-items-center rounded-full shadow-soft ${inBag ? "bg-navy text-ivory" : "bg-ivory text-charcoal"}`}>
+            {inBag ? <Check size={16} strokeWidth={2} /> : <Plus size={18} strokeWidth={1.8} />}
+          </span>
+        </button>
+        </div>
+      )}
+
       <div className="mt-3 space-y-1">
         <h3 className="text-[14px] leading-snug">
           <Link to={`/product/${product.id}`} className="hover:opacity-70 transition-opacity">{product.name}</Link>
         </h3>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <Price product={product} />
           <SwatchDots self={product} variants={product.variants} />
         </div>
-        {product.fabric && <p className="text-[12px] text-muted">{product.fabric}{product.pieces ? ` · ${product.pieces}-piece` : ""}</p>}
+        {product.fabric && <p className="text-[13px] text-muted">{product.fabric}{product.pieces ? ` · ${product.pieces}-piece` : ""}</p>}
       </div>
     </article>
   );

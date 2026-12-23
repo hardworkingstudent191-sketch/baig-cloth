@@ -30,7 +30,9 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[2]
 PLUGIN_DIR = ROOT / "wordpress" / "plugins" / "baig-cloth-headless"
 FRONTEND_DIR = ROOT / "frontend"
-CATALOG = ROOT / "wordpress" / "migration" / "catalog-export.json"
+_MIG = ROOT / "wordpress" / "migration"
+# The enriched export carries fabric, colour, variant and collection data; fall back to v1 only if it is absent.
+CATALOG = _MIG / "catalog-export.v2.json" if (_MIG / "catalog-export.v2.json").exists() else _MIG / "catalog-export.json"
 DIST = ROOT / "wordpress" / "dist"
 
 SKIP_NAMES = {".DS_Store", "Thumbs.db"}

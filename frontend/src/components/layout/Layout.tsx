@@ -17,13 +17,13 @@ import AnnouncementBar from "./AnnouncementBar";
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const isProduct = pathname.startsWith("/product/");
-  const transparentHeader = pathname === "/" || pathname.startsWith("/collections/") || pathname === "/lookbook" || pathname === "/about";
+  const transparentHeader = pathname === "/" || pathname.startsWith("/collections/") || pathname === "/about";
 
   return (
     <div className="min-h-dvh flex flex-col">
       <AnnouncementBar />
       <Header transparent={transparentHeader} />
-      <main id="main" className={`flex-1 ${isProduct ? "" : "md:pb-0 pb-safe"}`}>
+      <main id="main" className="flex-1">
         {children}
       </main>
       <Footer />

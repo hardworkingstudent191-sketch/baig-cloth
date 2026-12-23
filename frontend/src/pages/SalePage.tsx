@@ -1,22 +1,21 @@
 import { useSearchParams } from "react-router-dom";
 import { usePageMeta } from "../lib/usePageMeta";
-import type { SortOption } from "../lib/types";
 import PageHeader from "../components/ui/PageHeader";
-import Listing, { SortSelect } from "../components/product/Listing";
+import Listing, { SortSelect, parseSort } from "../components/product/Listing";
 import { ButtonLink } from "../components/ui/Button";
 
 export default function SalePage() {
   const [params, setParams] = useSearchParams();
-  const sort = (params.get("sort") as SortOption) || "newest";
-  usePageMeta({ title: "Sale", description: "Unstitched fabric on sale at Baig Cloth — reduced prices while they last, ordered over WhatsApp." });
+  const sort = parseSort(params.get("sort"));
+  usePageMeta({ title: "Sale", description: "Unstitched fabric at reduced prices at Baig Cloth, ordered over WhatsApp." });
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Sale" }]} eyebrow="Limited time" title="Sale" intro="Prices come down for a while, then go back up — the price you see on a piece is always the current one." />
+      <PageHeader crumbs={[{ label: "Sale" }]} eyebrow="Reduced prices" title="Sale" intro="The price you see on a piece is always the current one." />
       <div className="gutter">
         <Listing
           filters={{ on_sale: true, sort }}
           emptyTitle="Nothing on sale right now"
-          emptyBody="Follow us on WhatsApp or Instagram — we announce sales there first."
+          emptyBody="Message us on WhatsApp to ask about current prices, or browse the full range."
           emptyAction={<ButtonLink to="/new" variant="secondary">See what's new</ButtonLink>}
           toolbar={(total) => (
             <div className="flex items-center justify-between gap-3">

@@ -15,22 +15,27 @@ const STATIC_ROUTES = ["/", "/women", "/men", "/sale", "/new", "/collections", "
  * Content-Security-Policy as a <meta> tag (static host: no server-side
  * headers). connect-src/img-src/media-src need the API ORIGIN only — a path
  * in a CSP source must match exactly, so a full /wp-json/baig/v1 URL would
- * block every call. Media Library uploads and videos are served from the
- * WordPress host, hence img-src/media-src.
+ * block every call. img-src/media-src allow any https host: wp-admin lets
+ * the owner paste image/video URLs from anywhere, and a per-host list would
+ * silently blank those on the live site only (this tag is production-only).
+ * The API origin is added explicitly only when it is not https (local
+ * preview with VITE_ALLOW_LOCAL_API=1).
  */
 function buildCsp(apiOrigin: string): string {
+  const localApi = apiOrigin.startsWith("https:") ? "" : ` ${apiOrigin}`;
   return [
     `default-src 'self'`,
     `script-src 'self'`,
     `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
     `font-src 'self' https://fonts.gstatic.com`,
-    `img-src 'self' data: blob: https://res.cloudinary.com https://images.pexels.com https://images.unsplash.com ${apiOrigin}`,
-    `media-src 'self' blob: ${apiOrigin}`,
-    `connect-src 'self' ${apiOrigin}`,
+    `img-src 'self' data: blob: https:${localApi}`,
+    `media-src 'self' blob: https:${localApi}`,
+    `connect-src 'self'${apiOrigin === "https:" ? "" : ` ${apiOrigin}`}`,
     `frame-src https://www.google.com https://maps.google.com`,
     `object-src 'none'`,
     `base-uri 'self'`,
     `form-action 'self'`,
+    ...(localApi ? [] : [`upgrade-insecure-requests`]),
   ].join("; ");
 }
 
@@ -41,13 +46,27 @@ function buildCsp(apiOrigin: string): string {
  * {wpRoot}/share/product/{id}; this .htaccess rule sends ONLY those crawlers
  * there (humans and Google keep the SPA). Written at build time because the
  * CMS root comes from VITE_API_URL.
+ *
+ * The UA tokens must be the preview BOTS only: the Snapchat and Pinterest
+ * in-app browsers (real shoppers) also carry the app name. The share page
+ * sends humans straight back to /product/{id}, so the Referer condition stops
+ * any human-operated UA that still matches from bouncing forever.
  */
 function buildHtaccess(template: string, wpRoot: string | null): string {
+  let wpHost = "";
+  if (wpRoot) {
+    try {
+      wpHost = new URL(wpRoot).host.replace(/\./g, "\\.");
+    } catch {
+      wpHost = "";
+    }
+  }
   const rule = wpRoot
     ? [
         "  # Per-product link previews: crawlers that build share cards are sent to",
         "  # the CMS share endpoint for that product (see wordpress/.../share.php).",
-        "  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|facebookcatalog|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Pinterest|Snapchat|redditbot|SkypeUriPreview|Viber) [NC]",
+        "  RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|facebookcatalog|WhatsApp/|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|Pinterestbot|Pinterest/0\\.|Snap\\ URL\\ Preview|redditbot|SkypeUriPreview|Viber) [NC]",
+        ...(wpHost ? [`  RewriteCond %{HTTP_REFERER} !^https?://${wpHost}/ [NC]`] : []),
         `  RewriteRule ^product/([0-9]+)/?$ ${wpRoot}/share/product/$1 [R=302,L]`,
         "",
       ].join("\n")
@@ -55,13 +74,15 @@ function buildHtaccess(template: string, wpRoot: string | null): string {
   return template.replace("  # {{SHARE_REDIRECT}}\n", rule);
 }
 
-function siteMeta(siteUrl: string, apiOrigin: string, wpRoot: string | null, isProd: boolean): Plugin {
+function siteMeta(siteUrl: string, apiOrigin: string, wpRoot: string | null, isProd: boolean, staticData = false): Plugin {
   return {
     name: "baig-cloth-site-meta",
 
     transformIndexHtml() {
       return [
         ...(isProd ? [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: buildCsp(apiOrigin) }, injectTo: "head-prepend" as const }] : []),
+        // The static preview is a stand-in for the real domain; keep it out of search results.
+        ...(staticData ? [{ tag: "meta", attrs: { name: "robots", content: "noindex" }, injectTo: "head" as const }] : []),
         { tag: "link", attrs: { rel: "manifest", href: "/manifest.webmanifest" }, injectTo: "head" as const },
         { tag: "link", attrs: { rel: "apple-touch-icon", href: "/icon-192.png" }, injectTo: "head" as const },
         { tag: "link", attrs: { rel: "canonical", href: `${siteUrl}/` }, injectTo: "head" as const },
@@ -114,14 +135,19 @@ function siteMeta(siteUrl: string, apiOrigin: string, wpRoot: string | null, isP
   };
 }
 
+const isLocalHost = (h: string) => /^(localhost|127\.|\[::1\])/i.test(h);
+const isPlaceholderHost = (h: string) => /(^|\.)(example\.(com|org|net)|yourdomain\.com)$/i.test(h);
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   const siteUrl = (env.VITE_SITE_URL ?? "").replace(/\/$/, "");
-  const rawApiUrl = env.VITE_API_URL ?? "http://localhost:8000";
+  // Static preview: the catalog is a JSON file served with the site, so there is no API host at all.
+  const staticData = env.VITE_STATIC_DATA === "1";
+  const rawApiUrl = staticData ? "" : (env.VITE_API_URL ?? "http://localhost:8000");
 
   let apiOrigin: string;
   try {
-    apiOrigin = new URL(rawApiUrl).origin;
+    apiOrigin = staticData ? "https:" : new URL(rawApiUrl).origin;
   } catch {
     apiOrigin = rawApiUrl.replace(/\/$/, "");
   }
@@ -136,11 +162,11 @@ export default defineConfig(({ mode }) => {
     let local = false;
     try {
       const u = new URL(rawApiUrl);
-      local = u.protocol !== "https:" || /^(localhost|127\.|\[::1\])/i.test(u.hostname);
+      local = u.protocol !== "https:" || isLocalHost(u.hostname) || isPlaceholderHost(u.hostname);
     } catch {
       local = true;
     }
-    if (local) {
+    if (local && !staticData) {
       throw new Error(
         `\n[baig-cloth] Refusing to build for production with VITE_API_URL="${rawApiUrl}".\n` +
           `It must be the real https API URL (e.g. https://cms.yourdomain.com/wp-json/baig/v1).\n` +
@@ -148,18 +174,27 @@ export default defineConfig(({ mode }) => {
           `For a local \`vite preview\` smoke test, set VITE_ALLOW_LOCAL_API=1.\n`,
       );
     }
-  }
 
-  if (!siteUrl && mode === "production") {
-    console.warn(
-      "\n[baig-cloth] VITE_SITE_URL is not set. Open Graph tags, robots.txt and\n" +
-        "sitemap.xml will point at the placeholder domain. Set it in frontend/.env\n" +
-        "(or the host's build env) before deploying to production.\n",
-    );
+    let badSite = false;
+    try {
+      const u = new URL(siteUrl);
+      badSite = u.protocol !== "https:" || isLocalHost(u.hostname) || isPlaceholderHost(u.hostname);
+    } catch {
+      badSite = true;
+    }
+    if (badSite) {
+      throw new Error(
+        `\n[baig-cloth] Refusing to build for production with VITE_SITE_URL="${env.VITE_SITE_URL ?? ""}".\n` +
+          `It must be the real https origin of the storefront (not a placeholder domain): it is\n` +
+          `baked into the canonical link, Open Graph tags, robots.txt and sitemap.xml.\n` +
+          `Check frontend/.env AND frontend/.env.local (Vite reads both in production mode).\n` +
+          `For a local \`vite preview\` smoke test, set VITE_ALLOW_LOCAL_API=1.\n`,
+      );
+    }
   }
 
   return {
-    plugins: [react(), tailwindcss(), siteMeta(siteUrl || "https://example.com", apiOrigin, wpRoot, mode === "production")],
+    plugins: [react(), tailwindcss(), siteMeta(siteUrl || "https://example.com", apiOrigin, wpRoot, mode === "production", staticData)],
     build: {
       target: "es2022",
       cssMinify: "lightningcss",

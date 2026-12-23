@@ -1,26 +1,28 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 /*
  * Design tokens — editorial luxury.
- * Ivory paper, charcoal ink, the brand navy as the single accent. Fraunces
- * (optical-size serif) for display, Inter for everything that has to be read.
+ * Ivory paper, charcoal ink, a deep brand navy, and antique gold for the small details. Marcellus
+ * for display, Jost for everything that has to be read.
  */
 @theme {
-  --color-ivory: #f4f1ea;
-  --color-bone: #ebe5d9;
+  --color-ivory: #f8f5ef;
+  --color-bone: #efe9dd;
   --color-sand: #d8cdb8;
-  --color-line: #e2dccf;
+  --color-line: #e4ddd0;
   --color-charcoal: #1c1c1f;
   --color-ink: #0b0b0c;
   --color-muted: #6b6b70;
-  --color-navy: #223c80;
-  --color-navy-deep: #16295c;
+  --color-navy: #1f3163;
+  --color-navy-deep: #121d3d;
+  --color-gold: #9c7638;
+  --color-gold-soft: #d3b47c;
   --color-whatsapp: #25d366;
-  --color-sale: #9a2f2f;
+  --color-sale: #8a2432;
 
-  --font-display: "Fraunces", "Georgia", serif;
-  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Marcellus", "Georgia", serif;
+  --font-sans: "Jost", "Segoe UI", system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -53,7 +55,6 @@
     color: var(--color-charcoal);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
     scroll-behavior: auto;
   }
 
@@ -84,10 +85,10 @@
     color: inherit;
   }
 
-  /* Fraunces renders its optical size automatically; nudge the big sizes to the display cut. */
   .font-display {
-    font-variation-settings: "opsz" 144, "SOFT" 30;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-synthesis: none;
   }
 }
 
@@ -97,8 +98,8 @@
   }
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 500;
   }
@@ -121,13 +122,38 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  /* Keep content clear of the mobile bottom bar + iOS home indicator. */
-  .pb-safe {
-    padding-bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px));
+}
+
+/* Mount fade-up (.rise, optional --d delay) and scroll-driven reveal (.reveal).
+   .reveal only animates where scroll-driven animations exist; otherwise the
+   element is simply visible, so nothing can stay hidden. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 28%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rise,
+  .reveal {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {

@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { useProducts } from "../../lib/useFetch";
 import type { ProductFilters, SortOption } from "../../lib/types";
@@ -14,6 +14,10 @@ export const SORT_LABELS: Record<SortOption, string> = {
   name: "Name A–Z",
 };
 
+export function parseSort(v: string | null): SortOption {
+  return v !== null && Object.prototype.hasOwnProperty.call(SORT_LABELS, v) ? (v as SortOption) : "newest";
+}
+
 export function SortSelect({ value, onChange }: { value: SortOption; onChange: (v: SortOption) => void }) {
   return (
     <label className="relative inline-flex items-center text-sm">
@@ -21,7 +25,7 @@ export function SortSelect({ value, onChange }: { value: SortOption; onChange: (
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as SortOption)}
-        className="appearance-none bg-transparent border border-line rounded-pill pl-4 pr-9 h-10 text-sm hover:border-charcoal/50 focus:border-charcoal outline-none"
+        className="appearance-none bg-transparent border border-line rounded-pill pl-4 pr-9 h-11 text-sm hover:border-charcoal/50 focus:border-charcoal outline-none"
       >
         {(Object.keys(SORT_LABELS) as SortOption[]).map((k) => (
           <option key={k} value={k}>{SORT_LABELS[k]}</option>
@@ -54,7 +58,11 @@ export default function Listing({
   onTotal?: (total: number | null) => void;
 }) {
   const { products, total, loading, loadingMore, error, hasMore, loadMore, reload } = useProducts(filters, enabled);
-  if (onTotal && !loading) onTotal(total);
+  const onTotalRef = useRef(onTotal);
+  onTotalRef.current = onTotal;
+  useLayoutEffect(() => {
+    if (!loading) onTotalRef.current?.(total);
+  }, [loading, total]);
 
   return (
     <div>

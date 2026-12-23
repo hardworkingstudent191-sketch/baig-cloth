@@ -5,8 +5,8 @@ import Reveal from "../components/ui/Reveal";
 const FABRICS = [
   { name: "Lawn", feel: "Light, breathable, printed — the summer staple.", care: ["Hand wash or gentle machine cycle, cold water, inside out.", "No bleach; dry in shade to keep the print vivid.", "Iron on medium while slightly damp."] },
   { name: "Cotton", feel: "Crisp and cool; softens with every wash.", care: ["Machine wash cold with similar colours.", "Line dry; expect a little shrinkage on the first wash.", "Iron medium-high while damp."] },
-  { name: "Wash & Wear", feel: "Poly-viscose blend that resists creasing — the everyday shalwar-kameez.", care: ["Machine wash cold, gentle cycle.", "Tumble dry low or line dry; it barely creases.", "Warm iron only if needed."] },
-  { name: "Embroidered", feel: "Net, chiffon or lawn with thread, sequin or bead work.", care: ["Dry clean recommended.", "If hand washing: cold water, mild detergent, inside out, never wring; dry flat in shade.", "Iron inside out on low with a cloth, avoiding the embroidery."] },
+  { name: "Wash & Wear", feel: "Resists creasing — the easy everyday shalwar-kameez fabric.", care: ["Machine wash cold, gentle cycle.", "Tumble dry low or line dry; it barely creases.", "Warm iron only if needed."] },
+  { name: "Embroidered", feel: "Fabric with embroidery work — the delicate one, so handle gently.", care: ["Dry clean recommended.", "If hand washing: cold water, mild detergent, inside out, never wring; dry flat in shade.", "Iron inside out on low with a cloth, avoiding the embroidery."] },
   { name: "Karandi", feel: "Warm, textured winter weave.", care: ["Dry clean recommended; hand wash cold if needed, don't wring.", "Dry in shade.", "Iron medium with a pressing cloth."] },
 ];
 

@@ -20,9 +20,9 @@ export default function CollectionPage() {
   const { data, loading, error, notFound, reload } = useFetch((signal) => api.collection(slug, signal), `collection-${slug}`);
   const mediaReady = useDeferredMedia();
   const reduced = usePrefersReducedMotion();
-  usePageMeta({ title: loading ? null : data ? data.name : "Collection", description: data?.tagline || data?.description || undefined });
+  usePageMeta({ title: loading || notFound ? null : data ? data.name : "Collection", description: notFound ? undefined : data?.tagline || data?.description || undefined });
 
-  if (notFound) return <NotFoundPage />;
+  if (notFound) return (<><div aria-hidden className="-mt-[var(--header-h)] h-[var(--header-h)] bg-charcoal" /><NotFoundPage /></>);
 
   return (
     <div className="pb-8">
@@ -39,7 +39,7 @@ export default function CollectionPage() {
           {data && (
             <>
               <p className="eyebrow text-ivory/70 mb-3">{data.count} {data.count === 1 ? "piece" : "pieces"}{data.gender !== "all" ? ` · ${data.gender}` : ""}</p>
-              <h1 className="font-display text-[2.8rem] md:text-[4.5rem] leading-[0.98] text-balance max-w-3xl">
+              <h1 className="font-display text-[2.8rem] md:text-[4.5rem] leading-[1.12] text-balance max-w-3xl">
                 <RevealLines lines={[data.name]} delay={0.2} />
               </h1>
               {data.tagline && (

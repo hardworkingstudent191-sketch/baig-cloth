@@ -20,7 +20,7 @@ const AUTOPLAY_MS = 6500;
  * becomes active; images get a slow Ken Burns push; videos only mount after
  * the page's own assets have loaded (and never on save-data connections).
  */
-export default function Hero({ slides }: { slides: Slide[] }) {
+export default function Hero({ slides, loading = false }: { slides: Slide[]; loading?: boolean }) {
   const reduced = usePrefersReducedMotion();
   const mediaReady = useDeferredMedia();
   const [ref, embla] = useEmblaCarousel({ loop: slides.length > 1, duration: 28 }, slides.length > 1 && !reduced ? [Autoplay({ delay: AUTOPLAY_MS, stopOnInteraction: false, stopOnMouseEnter: true })] : []);
@@ -38,10 +38,19 @@ export default function Hero({ slides }: { slides: Slide[] }) {
   }, [embla]);
   const goTo = useCallback((i: number) => embla?.scrollTo(i), [embla]);
 
+  if (loading && slides.length === 0) {
+    return (
+      <section className="relative -mt-[var(--header-h)] h-[92dvh] min-h-[560px] md:h-[88vh] md:min-h-[640px] bg-charcoal overflow-hidden" aria-busy="true" aria-label="Featured">
+        <div className="absolute inset-0 bg-gradient-to-br from-charcoal via-navy-deep to-charcoal" />
+        <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_30%_20%,white,transparent_55%)]" />
+      </section>
+    );
+  }
   if (slides.length === 0) return <FallbackHero />;
 
   return (
     <section className="relative -mt-[var(--header-h)] h-[92dvh] min-h-[560px] md:h-[88vh] md:min-h-[640px] bg-charcoal text-ivory overflow-hidden" aria-roledescription="carousel" aria-label="Featured">
+      <h1 className="sr-only">Baig Cloth - unstitched fabric for men and women, Faisalabad</h1>
       <div ref={ref} className="h-full overflow-hidden">
         <div className="flex h-full">
           {slides.map((s, i) => (
@@ -53,7 +62,7 @@ export default function Hero({ slides }: { slides: Slide[] }) {
                   {i === index && (
                     <motion.div key={s.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.3 } }} transition={{ duration: 0.4 }}>
                       {s.eyebrow && <p className={`eyebrow mb-4 ${s.tone === "dark" ? "text-charcoal/70" : "text-ivory/75"}`}>{s.eyebrow}</p>}
-                      <h2 className="font-display text-[2.6rem] leading-[0.98] md:text-[4.6rem] lg:text-[5.4rem] max-w-4xl text-balance">
+                      <h2 className="font-display text-[2.6rem] leading-[1.12] md:text-[4.6rem] lg:text-[5.4rem] max-w-4xl text-balance">
                         <RevealLines lines={splitHeadline(s.headline)} delay={0.1} />
                       </h2>
                       {s.subheadline && (
@@ -106,22 +115,24 @@ function splitHeadline(text: string): string[] {
 
 function SlideMedia({ slide, active, canVideo, reduced, priority }: { slide: Slide; active: boolean; canVideo: boolean; reduced: boolean; priority: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const video = slide.media_type === "video" && canVideo ? slide.video : null;
+  const showVideo = !!video;
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
     if (active) v.play().catch(() => {});
     else v.pause();
-  }, [active]);
+  }, [active, showVideo]);
 
   const image = slide.image;
   const mobile = slide.image_mobile || slide.image;
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      {slide.media_type === "video" && slide.video && canVideo ? (
-        <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" poster={image || undefined} muted loop playsInline preload={priority ? "auto" : "metadata"} src={responsiveVideo(slide.video)} />
+      {video ? (
+        <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" poster={image || undefined} muted loop playsInline preload={priority ? "auto" : "metadata"} src={responsiveVideo(video)} />
       ) : image ? (
-        <motion.picture key={`${slide.id}-${active}`} className="absolute inset-0" initial={reduced ? false : { scale: 1.08 }} animate={{ scale: active && !reduced ? 1 : 1.08 }} transition={{ duration: 7, ease: "linear" }}>
+        <motion.picture className="absolute inset-0" initial={reduced ? false : { scale: 1.08 }} animate={{ scale: active && !reduced ? 1 : 1.08 }} transition={active ? { duration: 7, ease: "linear" } : { duration: 0, delay: 0.9 }}>
           <source media="(max-width: 767px)" srcSet={mobile} />
           <Img src={image} alt="" className="h-full w-full object-cover" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />
         </motion.picture>
@@ -143,7 +154,7 @@ function FallbackHero() {
       <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-ink/25" />
       <div className="absolute inset-x-0 bottom-0 gutter pb-[calc(var(--bottom-bar-h)+40px)] md:pb-20">
         <p className="eyebrow text-ivory/75 mb-4">Unstitched fabric</p>
-        <h1 className="font-display text-[2.6rem] leading-[0.98] md:text-[4.6rem] max-w-4xl text-balance"><RevealLines lines={["Cloth worth cutting into", "something of your own."]} delay={0.1} /></h1>
+        <h1 className="font-display text-[2.6rem] leading-[1.12] md:text-[4.6rem] max-w-4xl text-balance"><RevealLines lines={["Cloth worth cutting into", "something of your own."]} delay={0.1} /></h1>
         <div className="mt-8 flex gap-3">
           <Link to="/women" className="inline-flex h-12 items-center rounded-pill bg-ivory text-charcoal px-6 text-sm font-medium">Shop women</Link>
           <Link to="/men" className="inline-flex h-12 items-center rounded-pill border border-ivory/70 px-6 text-sm font-medium">Shop men</Link>

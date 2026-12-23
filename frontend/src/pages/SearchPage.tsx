@@ -2,15 +2,19 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 import { usePageMeta } from "../lib/usePageMeta";
-import type { SortOption } from "../lib/types";
 import PageHeader from "../components/ui/PageHeader";
-import Listing, { SortSelect } from "../components/product/Listing";
+import Listing, { SortSelect, parseSort } from "../components/product/Listing";
 
 export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const q = (params.get("q") ?? "").trim();
-  const sort = (params.get("sort") as SortOption) || "newest";
+  const sort = parseSort(params.get("sort"));
   const [draft, setDraft] = useState(q);
+  const [syncedQ, setSyncedQ] = useState(q);
+  if (q !== syncedQ) {
+    setSyncedQ(q);
+    setDraft(q);
+  }
   usePageMeta({ title: q ? `Search: ${q}` : "Search", description: "Search Baig Cloth's unstitched fabric by name, fabric or colour.", noindex: true });
 
   function submit(e: FormEvent) {
@@ -34,7 +38,7 @@ export default function SearchPage() {
           <Listing
             filters={{ search: q, sort }}
             emptyTitle={`Nothing matches “${q}”`}
-            emptyBody="Try a fabric name (lawn, karandi), a colour, or message us on WhatsApp — we'll find it."
+            emptyBody="Try a fabric name (lawn, wash & wear), a colour, or message us on WhatsApp — we'll find it."
             toolbar={(total) => (
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm text-muted">{total === null ? "" : `${total} ${total === 1 ? "result" : "results"}`}</p>

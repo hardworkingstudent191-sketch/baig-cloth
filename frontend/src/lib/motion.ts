@@ -37,7 +37,13 @@ export function useSmoothScroll(): void {
   useEffect(() => {
     if (reduced) return;
     if (window.matchMedia("(pointer: coarse)").matches) return;
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+      // While a drawer, sheet, search or lightbox is open, leave the wheel to the browser so the
+      // overlay's own list scrolls and Lenis doesn't move the page behind it.
+      virtualScroll: () => document.querySelector('[aria-modal="true"]') === null,
+    });
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);

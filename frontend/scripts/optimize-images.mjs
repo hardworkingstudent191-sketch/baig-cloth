@@ -22,7 +22,7 @@ import sharp from "sharp";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "products");
 // The shop photos are 1000px wide; never advertise a width the source lacks.
 export const WIDTHS = [400, 700, 1000];
-const QUALITY = 78;
+const QUALITY = 86;
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {

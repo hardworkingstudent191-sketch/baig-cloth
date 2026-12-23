@@ -8,8 +8,9 @@ import { useFetch } from "../../lib/useFetch";
 import { imageSource } from "../../lib/images";
 import { EASE } from "../../lib/motion";
 import Price from "../ui/Price";
+import { useDialogFocus } from "./useDialogFocus";
 
-const SUGGESTIONS = ["Lawn", "Wash & Wear", "Embroidered", "Karandi", "Cotton"];
+const SUGGESTIONS = ["Lawn", "Wash & Wear", "Embroidered"];
 
 /** Drops from the header: live results as you type (debounced), Enter for the full results page. */
 export default function SearchOverlay() {
@@ -18,15 +19,18 @@ export default function SearchOverlay() {
   const [q, setQ] = useState("");
   const [debounced, setDebounced] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  useDialogFocus(open, sheetRef, inputRef);
 
   useEffect(() => {
     if (!open) return;
-    const t = window.setTimeout(() => inputRef.current?.focus(), 80);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(t);
+      document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
   }, [open, setOpen]);
@@ -61,6 +65,7 @@ export default function SearchOverlay() {
           />
           <motion.div
             key="sheet"
+            ref={sheetRef}
             role="dialog"
             aria-modal="true"
             aria-label="Search"
@@ -89,7 +94,7 @@ export default function SearchOverlay() {
                 className="flex-1 bg-transparent outline-none text-[17px] md:text-lg placeholder:text-muted/70"
                 aria-label="Search products"
               />
-              <button type="button" onClick={() => setOpen(false)} className="-mr-2 p-2" aria-label="Close search">
+              <button type="button" onClick={() => setOpen(false)} className="-mr-2.5 grid h-11 w-11 place-items-center shrink-0" aria-label="Close search">
                 <X size={22} strokeWidth={1.5} />
               </button>
             </form>

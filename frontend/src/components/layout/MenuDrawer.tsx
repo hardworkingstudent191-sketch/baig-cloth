@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { X, MessageCircle, Instagram, Facebook } from "lucide-react";
@@ -10,6 +10,7 @@ import { slugify } from "../../lib/format";
 import { whatsappUrl, generalEnquiryMessage } from "../../lib/whatsapp";
 import { EASE } from "../../lib/motion";
 import Logo from "../ui/Logo";
+import { useDialogFocus } from "./useDialogFocus";
 
 const PRIMARY = [
   { to: "/women", label: "Women", gender: "women" as const },
@@ -20,8 +21,9 @@ const PRIMARY = [
   { to: "/lookbook", label: "Lookbook" },
 ];
 const SECONDARY = [
+  { to: "/find", label: "Help me choose" },
   { to: "/about", label: "Our story" },
-  { to: "/store", label: "Visit the shop" },
+  { to: "/store", label: "Find us" },
   { to: "/size-guide", label: "Size & measurement guide" },
   { to: "/fabric-care", label: "Fabric care" },
   { to: "/policies", label: "Delivery & returns" },
@@ -37,6 +39,9 @@ export default function MenuDrawer() {
   const setOpen = useShop((s) => s.setMenuOpen);
   const site = useSite();
   const { data: categories } = useFetch((signal) => api.categories(undefined, signal), "menu-categories", open);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useDialogFocus(open, dialogRef, closeRef);
 
   useEffect(() => {
     if (!open) return;
@@ -55,6 +60,7 @@ export default function MenuDrawer() {
       {open && (
         <motion.div
           key="menu"
+          ref={dialogRef}
           className="fixed inset-0 z-50 bg-ivory text-charcoal flex flex-col"
           initial={{ clipPath: "inset(0 0 100% 0)" }}
           animate={{ clipPath: "inset(0 0 0% 0)" }}
@@ -69,7 +75,7 @@ export default function MenuDrawer() {
               <Logo className="h-7 w-auto" />
               <span className="font-display text-[1.35rem] leading-none">Baig Cloth</span>
             </Link>
-            <button type="button" onClick={() => setOpen(false)} className="-mr-2 p-2 rounded-full" aria-label="Close menu">
+            <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="-mr-2.5 grid h-11 w-11 place-items-center rounded-full" aria-label="Close menu">
               <X size={24} strokeWidth={1.5} />
             </button>
           </div>
@@ -77,7 +83,7 @@ export default function MenuDrawer() {
           <nav className="flex-1 overflow-y-auto gutter pt-4 pb-10" aria-label="Menu">
             <ul className="space-y-1">
               {PRIMARY.map((item, i) => {
-                const cats = item.gender && categories ? categories.filter((c) => c.gender === item.gender) : [];
+                const cats = item.gender && categories ? categories.filter((c) => c.gender === item.gender && (c.count ?? 1) > 0) : [];
                 return (
                   <motion.li
                     key={item.to}
@@ -85,7 +91,7 @@ export default function MenuDrawer() {
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.7, ease: EASE.outExpo, delay: 0.15 + i * 0.05 }}
                   >
-                    <Link to={item.to} className="font-display text-[2.4rem] leading-[1.05] block py-1.5 active:opacity-60" onClick={() => setOpen(false)}>
+                    <Link to={item.to} className="font-display text-[2.4rem] leading-[1.12] block py-1.5 active:opacity-60" onClick={() => setOpen(false)}>
                       {item.label}
                     </Link>
                     {cats.length > 0 && (

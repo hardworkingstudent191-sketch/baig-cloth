@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { RevealLines } from "./Reveal";
-import { motion } from "motion/react";
-import { EASE } from "../../lib/motion";
+import type { CSSProperties } from "react";
 
 export interface Crumb {
   to?: string;
@@ -27,14 +26,14 @@ export default function PageHeader({ crumbs, eyebrow, title, intro, meta, classN
         </nav>
       )}
       {eyebrow && <p className="eyebrow text-muted mb-2">{eyebrow}</p>}
-      <h1 className="font-display text-[2.4rem] md:text-[3.6rem] leading-[1.02] text-balance">
+      <h1 className="font-display text-[2.4rem] md:text-[3.6rem] leading-[1.12] text-balance">
         <RevealLines lines={[title]} />
       </h1>
       {(intro || meta) && (
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE.outExpo, delay: 0.25 }} className="mt-3 md:mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <div style={{ "--d": "0.2s" } as CSSProperties} className="rise mt-3 md:mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
           {intro && <p className="text-[15px] md:text-base text-muted max-w-xl text-pretty">{intro}</p>}
           {meta && <p className="text-sm text-muted">{meta}</p>}
-        </motion.div>
+        </div>
       )}
     </header>
   );

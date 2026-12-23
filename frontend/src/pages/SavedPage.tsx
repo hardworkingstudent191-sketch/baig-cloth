@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useShop } from "../lib/store";
 import { api } from "../lib/api";
 import { useFetch } from "../lib/useFetch";
@@ -13,15 +13,20 @@ export default function SavedPage() {
   const wishlist = useShop((s) => s.wishlist);
   const prune = useShop((s) => s.pruneMissing);
   const ids = useMemo(() => [...wishlist].reverse(), [wishlist]);
-  const { data, loading, error, reload } = useFetch((signal) => api.productsByIds(ids, signal), ids.join(","), ids.length > 0);
+  // Refetch only when an id appears that has not been requested; removals just filter the loaded list.
+  const [fetchIds, setFetchIds] = useState(ids);
+  if (ids.some((id) => !fetchIds.includes(id))) setFetchIds(ids);
+  const { data: result, loading, error, reload } = useFetch((signal) => api.productsByIds(fetchIds, signal).then((items) => ({ requested: fetchIds, items })), fetchIds.join(","), fetchIds.length > 0);
+  const data = result ? result.items : null;
+  const visible = useMemo(() => (data ? data.filter((p) => wishlist.includes(p.id)) : null), [data, wishlist]);
   usePageMeta({ title: "Saved", description: "Pieces you've saved at Baig Cloth, kept on this device.", noindex: true });
 
   useEffect(() => {
-    if (!data || loading) return;
-    const have = new Set(data.map((p) => p.id));
-    const missing = ids.filter((id) => !have.has(id));
+    if (!result || loading) return;
+    const have = new Set(result.items.map((p) => p.id));
+    const missing = result.requested.filter((id) => !have.has(id));
     if (missing.length) prune(missing);
-  }, [data, loading, ids, prune]);
+  }, [result, loading, prune]);
 
   return (
     <div className="pb-8">
@@ -33,8 +38,8 @@ export default function SavedPage() {
           <ProductGridSkeleton count={Math.min(8, ids.length)} />
         ) : error ? (
           <ErrorState message={error.message} onRetry={reload} />
-        ) : data && data.length > 0 ? (
-          <ProductGrid products={data} />
+        ) : visible && visible.length > 0 ? (
+          <ProductGrid products={visible} />
         ) : (
           <EmptyState title="Those pieces are gone" body="Everything you'd saved has since left the catalog." />
         )}

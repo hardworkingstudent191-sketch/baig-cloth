@@ -1,7 +1,7 @@
 <?php
 /**
- * Settings page: CORS origins for the API and the storefront origin used to
- * preview relative image paths inside wp-admin. Also surfaces the API base
+ * Settings page: CORS origins for the API and the storefront origin (share
+ * cards and wp-admin image previews depend on it). Also surfaces the API base
  * URL the frontend's VITE_API_URL should point to.
  */
 
@@ -85,6 +85,24 @@ function bc_sanitize_origins( $value ) {
 	return $clean ? implode( "\n", array_unique( $clean ) ) : '*';
 }
 
+/**
+ * Where the storefront lives: the "Storefront origin" setting, else the first
+ * concrete CORS origin, else ''. Share cards need it for photos and redirects.
+ */
+function bc_storefront_origin() {
+	$origin = rtrim( (string) get_option( 'bc_storefront_origin', '' ), '/' );
+	if ( '' !== $origin ) {
+		return $origin;
+	}
+	foreach ( preg_split( '/[\s,]+/', (string) get_option( 'bc_cors_origins', '*' ) ) as $candidate ) {
+		$candidate = trim( $candidate );
+		if ( '' !== $candidate && '*' !== $candidate ) {
+			return rtrim( $candidate, '/' );
+		}
+	}
+	return '';
+}
+
 function bc_render_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'Not allowed.', 'baig-cloth-headless' ) );
@@ -115,6 +133,12 @@ function bc_render_settings_page() {
 			</div>
 		<?php endif; ?>
 
+		<?php if ( '' === bc_storefront_origin() ) : ?>
+			<div class="notice notice-warning">
+				<p><strong><?php esc_html_e( 'Storefront origin is not set.', 'baig-cloth-headless' ); ?></strong> <?php esc_html_e( 'Product links shared on WhatsApp will have no photo until you enter it below.', 'baig-cloth-headless' ); ?></p>
+			</div>
+		<?php endif; ?>
+
 		<p>
 			<?php esc_html_e( 'The React storefront reads the catalog from this API base URL — set it as VITE_API_URL in the frontend build:', 'baig-cloth-headless' ); ?><br />
 			<code><?php echo esc_html( untrailingslashit( $api_base ) ); ?></code>
@@ -127,7 +151,7 @@ function bc_render_settings_page() {
 					<th scope="row"><label for="bc_storefront_origin"><?php esc_html_e( 'Storefront origin', 'baig-cloth-headless' ); ?></label></th>
 					<td>
 						<input type="url" name="bc_storefront_origin" id="bc_storefront_origin" class="regular-text" value="<?php echo esc_attr( get_option( 'bc_storefront_origin', '' ) ); ?>" placeholder="https://baigcloth.com" />
-						<p class="description"><?php esc_html_e( 'Used only to preview relative image paths (/products/…) inside wp-admin.', 'baig-cloth-headless' ); ?></p>
+						<p class="description"><?php esc_html_e( 'The address of the live storefront, e.g. https://baigcloth.com. Required: WhatsApp/Facebook link previews use it for the product photo and to send people to the product page. Also used to preview relative image paths (/products/…) inside wp-admin.', 'baig-cloth-headless' ); ?></p>
 					</td>
 				</tr>
 				<tr>

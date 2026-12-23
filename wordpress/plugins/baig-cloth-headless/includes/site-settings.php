@@ -12,31 +12,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 function bc_site_defaults() {
 	return array(
 		'tagline'             => 'Unstitched fabric, chosen by hand.',
-		'about_story'         => "Baig Cloth is a family fabric shop in Faisalabad — Pakistan's textile city. We hand-pick lawn, cotton, wash & wear and embroidered unstitched pieces for men and women, and keep ordering as simple as sending a WhatsApp message.",
-		'address'             => "Baig Cloth\nMain Bazaar\nFaisalabad, Punjab",
+		'about_story'         => "Baig Cloth is a fabric shop in Faisalabad. We sell lawn, cotton, wash & wear, karandi and embroidered unstitched pieces for men and women, and keep ordering simple: message us on WhatsApp.",
+		'address'             => "Faisalabad, Punjab",
 		'city'                => 'Faisalabad',
 		'phone_display'       => '+92 326 5382969',
 		'whatsapp'            => '923265382969',
 		'email'               => '',
-		'hours'               => "Mon – Sat|11:00 am – 10:00 pm\nSun|2:00 pm – 10:00 pm",
-		'map_url'             => 'https://maps.google.com/?q=Faisalabad',
-		'map_lat'             => '31.4504',
-		'map_lng'             => '73.1350',
+		'hours'               => '',
+		'map_url'             => '',
+		'map_lat'             => '',
+		'map_lng'             => '',
 		'instagram_url'       => '',
 		'facebook_url'        => '',
 		'tiktok_url'          => '',
 		'youtube_url'         => '',
-		'announcement_text'   => 'Free delivery in Faisalabad on orders over Rs 5,000',
+		'announcement_text'   => 'Order any piece on WhatsApp',
 		'announcement_url'    => '/policies',
 		'announcement_active' => '0',
-		'delivery_note'       => 'Delivery across Pakistan in 3–5 working days. Charges confirmed on WhatsApp before dispatch.',
+		'delivery_note'       => '',
 		'established'         => '',
 	);
 }
 
 function bc_get_site_settings() {
 	$saved = get_option( 'bc_site', array() );
-	return array_merge( bc_site_defaults(), is_array( $saved ) ? $saved : array() );
+	$site  = array_merge( bc_site_defaults(), is_array( $saved ) ? $saved : array() );
+	// The old default was a city-wide search, not the shop; sites that saved
+	// it (the seed command stores every default) must not offer it as directions.
+	if ( 'https://maps.google.com/?q=Faisalabad' === $site['map_url'] ) {
+		$site['map_url'] = '';
+	}
+	return $site;
 }
 
 function bc_sanitize_site_settings( $input ) {
@@ -53,7 +59,27 @@ function bc_sanitize_site_settings( $input ) {
 				$out[ $key ] = sanitize_textarea_field( $raw );
 				break;
 			case 'whatsapp':
-				$out[ $key ] = preg_replace( '/\D+/', '', (string) $raw );
+				$digits = preg_replace( '/\D+/', '', (string) $raw );
+				if ( 0 === strpos( $digits, '00' ) ) {
+					$digits = substr( $digits, 2 );
+				} elseif ( 0 === strpos( $digits, '0' ) ) {
+					$digits = '92' . substr( $digits, 1 );
+				} elseif ( 10 === strlen( $digits ) && '3' === $digits[0] ) {
+					$digits = '92' . $digits;
+				}
+				if ( strlen( $digits ) < 11 || strlen( $digits ) > 15 ) {
+					// Blank or implausible: keep the last good number, never save a dead one.
+					$prev   = get_option( 'bc_site', array() );
+					$prev   = is_array( $prev ) && ! empty( $prev['whatsapp'] ) ? preg_replace( '/\D+/', '', (string) $prev['whatsapp'] ) : '';
+					$digits = strlen( $prev ) >= 11 && strlen( $prev ) <= 15 ? $prev : $default;
+					if ( function_exists( 'add_settings_error' ) ) {
+						add_settings_error( 'bc_site', 'bc_whatsapp_invalid', __( 'WhatsApp number was not saved: enter it with the country code, e.g. 923265382969.', 'baig-cloth-headless' ) );
+					}
+				}
+				$out[ $key ] = $digits;
+				break;
+			case 'announcement_url':
+				$out[ $key ] = bc_sanitize_link( $raw );
 				break;
 			case 'email':
 				$out[ $key ] = sanitize_email( $raw );
@@ -123,6 +149,7 @@ function bc_render_site_settings_page() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Store & brand', 'baig-cloth-headless' ); ?></h1>
+		<?php settings_errors( 'bc_site' ); ?>
 		<p><?php esc_html_e( 'Everything the storefront says about the shop — shown in the header, footer, store page and WhatsApp buttons.', 'baig-cloth-headless' ); ?></p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'bc_site_group' ); ?>
@@ -169,7 +196,7 @@ function bc_serialize_site() {
 		'tagline'       => $s['tagline'],
 		'about_story'   => $s['about_story'],
 		'established'   => $s['established'],
-		'whatsapp'      => $s['whatsapp'],
+		'whatsapp'      => '' !== $s['whatsapp'] ? $s['whatsapp'] : bc_site_defaults()['whatsapp'],
 		'phone_display' => $s['phone_display'],
 		'email'         => $s['email'],
 		'address'       => array_values( array_filter( array_map( 'trim', preg_split( '/\r?\n/', (string) $s['address'] ) ) ) ),

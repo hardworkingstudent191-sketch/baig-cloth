@@ -5,12 +5,15 @@
  * wordpress/migration/enrich_catalog.py) into WordPress.
  *
  * Idempotent: every imported category/product records its original database
- * id (bc_legacy_id / _bc_legacy_id). Re-running UPDATES products that already
- * exist (so an enriched export refreshes fabric/colour/variant data) and
- * never duplicates them; categories are matched the same way.
+ * id (bc_legacy_id / _bc_legacy_id). Re-running never duplicates anything and
+ * leaves products that already exist alone — prices, stock and photos edited
+ * in wp-admin survive. Overwriting them with the file's values (e.g. to
+ * refresh fabric/colour/variant data from an enriched export) is opt-in: the
+ * "overwrite" checkbox or `--overwrite`. Products in the Trash are never
+ * touched or re-created.
  *
  * Entry points: Products → Import catalog (file upload, for shared hosting),
- * `wp baig import <file>`, and `wp baig seed-demo` (placeholder slides,
+ * `wp baig import <file> [--overwrite]`, and `wp baig seed-demo` (placeholder slides,
  * collections, testimonials and Instagram posts for a fresh site).
  */
 
@@ -47,14 +50,14 @@ function bc_render_import_page() {
 			if ( ! is_array( $data ) || ! isset( $data['categories'], $data['products'] ) ) {
 				$error = __( 'That file does not look like a catalog export (needs "categories" and "products").', 'baig-cloth-headless' );
 			} else {
-				$report = bc_run_catalog_import( $data );
+				$report = bc_run_catalog_import( $data, ! empty( $_POST['bc_overwrite'] ) );
 			}
 		}
 	}
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Import catalog', 'baig-cloth-headless' ); ?></h1>
-		<p><?php esc_html_e( 'Upload the catalog export produced by the migration scripts. Safe to run more than once — existing products are updated, never duplicated.', 'baig-cloth-headless' ); ?></p>
+		<p><?php esc_html_e( 'Upload the catalog export produced by the migration scripts. Products already on the site are left alone unless you tick the overwrite box below; nothing is ever duplicated.', 'baig-cloth-headless' ); ?></p>
 
 		<?php if ( $error ) : ?>
 			<div class="notice notice-error"><p><?php echo esc_html( $error ); ?></p></div>
@@ -66,11 +69,12 @@ function bc_render_import_page() {
 					<?php
 					printf(
 						/* translators: counts */
-						esc_html__( 'Done. Categories: %1$d created, %2$d existing. Products: %3$d created, %4$d updated.', 'baig-cloth-headless' ),
+						esc_html__( 'Done. Categories: %1$d created, %2$d existing. Products: %3$d created, %4$d updated, %5$d left unchanged.', 'baig-cloth-headless' ),
 						(int) $report['categories_created'],
 						(int) $report['categories_skipped'],
 						(int) $report['products_created'],
-						(int) $report['products_updated']
+						(int) $report['products_updated'],
+						(int) $report['products_skipped']
 					);
 					?>
 				</p>
@@ -87,6 +91,7 @@ function bc_render_import_page() {
 		<form method="post" enctype="multipart/form-data">
 			<?php wp_nonce_field( 'bc_import', 'bc_import_nonce' ); ?>
 			<input type="file" name="bc_catalog_file" accept=".json,application/json" required />
+			<p><label><input type="checkbox" name="bc_overwrite" value="1" /> <?php esc_html_e( 'Overwrite existing products with the values in this file (replaces prices, stock, photos, descriptions and categories you changed in wp-admin)', 'baig-cloth-headless' ); ?></label></p>
 			<?php submit_button( __( 'Import', 'baig-cloth-headless' ) ); ?>
 		</form>
 	</div>
@@ -106,12 +111,12 @@ function bc_find_term_by_legacy_id( $legacy_id ) {
 	return ( ! is_wp_error( $terms ) && $terms ) ? (int) $terms[0]->term_id : 0;
 }
 
-/** Find a product post by its legacy (Postgres) id. Returns post ID or 0. */
+/** Find a product post by its legacy (Postgres) id, trashed ones included. Returns post ID or 0. */
 function bc_find_product_by_legacy_id( $legacy_id ) {
 	$found = get_posts(
 		array(
 			'post_type'      => 'bc_product',
-			'post_status'    => 'any',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
 			'meta_key'       => '_bc_legacy_id', // phpcs:ignore WordPress.DB.SlowDBQuery
@@ -187,10 +192,10 @@ function bc_apply_product_fields( $post_id, $prod, &$warnings ) {
 		update_post_meta( $post_id, '_bc_pieces', $n >= 1 && $n <= 3 ? (string) $n : '' );
 	}
 	if ( array_key_exists( 'piece_details', $prod ) ) {
-		update_post_meta( $post_id, '_bc_piece_details', wp_slash( wp_json_encode( bc_sanitize_rows( wp_json_encode( $prod['piece_details'] ), array( 'name', 'meters' ) ) ) ) );
+		update_post_meta( $post_id, '_bc_piece_details', wp_slash( wp_json_encode( bc_sanitize_rows( wp_slash( wp_json_encode( $prod['piece_details'] ) ), array( 'name', 'meters' ) ) ) ) );
 	}
 	if ( array_key_exists( 'details', $prod ) ) {
-		update_post_meta( $post_id, '_bc_details', wp_slash( wp_json_encode( bc_sanitize_rows( wp_json_encode( $prod['details'] ), array( 'label', 'value' ) ) ) ) );
+		update_post_meta( $post_id, '_bc_details', wp_slash( wp_json_encode( bc_sanitize_rows( wp_slash( wp_json_encode( $prod['details'] ) ), array( 'label', 'value' ) ) ) ) );
 	}
 	if ( array_key_exists( 'collections', $prod ) && is_array( $prod['collections'] ) ) {
 		$ids = array();
@@ -204,24 +209,25 @@ function bc_apply_product_fields( $post_id, $prod, &$warnings ) {
 	}
 }
 
-function bc_run_catalog_import( $data ) {
+function bc_run_catalog_import( $data, $overwrite = false ) {
 	// The import inserts each product as "publish" BEFORE writing its price
 	// meta, which the publish gate would (rightly, for manual edits) downgrade
 	// to draft. Rows are validated below instead, so step the gate aside.
 	remove_filter( 'wp_insert_post_data', 'bc_gate_publish_without_price', 10 );
 	try {
-		return bc_do_catalog_import( $data );
+		return bc_do_catalog_import( $data, $overwrite );
 	} finally {
 		add_filter( 'wp_insert_post_data', 'bc_gate_publish_without_price', 10, 2 );
 	}
 }
 
-function bc_do_catalog_import( $data ) {
+function bc_do_catalog_import( $data, $overwrite = false ) {
 	$report = array(
 		'categories_created' => 0,
 		'categories_skipped' => 0,
 		'products_created'   => 0,
 		'products_updated'   => 0,
+		'products_skipped'   => 0,
 		'warnings'           => array(),
 	);
 
@@ -283,6 +289,15 @@ function bc_do_catalog_import( $data ) {
 
 		$existing_id = bc_find_product_by_legacy_id( $legacy_id );
 		if ( $existing_id ) {
+			if ( 'trash' === get_post_status( $existing_id ) ) {
+				$report['warnings'][] = sprintf( 'Product "%s" is in the Trash — left untouched. Restore it first if you want it back.', $prod['name'] );
+				$report['products_skipped']++;
+				continue;
+			}
+			if ( ! $overwrite ) {
+				$report['products_skipped']++;
+				continue;
+			}
 			wp_update_post(
 				wp_slash(
 					array(
@@ -424,13 +439,13 @@ function bc_seed_demo_content( $force = false ) {
 }
 
 // ---------------------------------------------------------------------------
-// WP-CLI: wp baig import <file>  ·  wp baig seed-demo [--force]
+// WP-CLI: wp baig import <file> [--overwrite]  ·  wp baig seed-demo [--force]
 // ---------------------------------------------------------------------------
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	WP_CLI::add_command(
 		'baig import',
-		function ( $args ) {
+		function ( $args, $assoc ) {
 			list( $file ) = $args;
 			if ( ! file_exists( $file ) ) {
 				WP_CLI::error( "File not found: {$file}" );
@@ -439,17 +454,19 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			if ( ! is_array( $data ) || ! isset( $data['categories'], $data['products'] ) ) {
 				WP_CLI::error( 'Not a catalog export (needs "categories" and "products").' );
 			}
-			$report = bc_run_catalog_import( $data );
+			$report = bc_run_catalog_import( $data, ! empty( $assoc['overwrite'] ) );
 			foreach ( $report['warnings'] as $w ) {
 				WP_CLI::warning( $w );
 			}
 			WP_CLI::success(
 				sprintf(
-					'Categories: %d created, %d existing. Products: %d created, %d updated.',
+					'Categories: %d created, %d existing. Products: %d created, %d updated, %d left unchanged%s.',
 					$report['categories_created'],
 					$report['categories_skipped'],
 					$report['products_created'],
-					$report['products_updated']
+					$report['products_updated'],
+					$report['products_skipped'],
+					( $report['products_skipped'] && empty( $assoc['overwrite'] ) ) ? ' (pass --overwrite to replace them with the values in the file)' : ''
 				)
 			);
 		}

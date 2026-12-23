@@ -13,17 +13,18 @@ const SHOP = [
   { to: "/lookbook", label: "Lookbook" },
 ];
 const HELP = [
+  { to: "/find", label: "Help me choose" },
   { to: "/policies", label: "Ordering, delivery & returns" },
   { to: "/size-guide", label: "Size & measurement guide" },
   { to: "/fabric-care", label: "Fabric care" },
-  { to: "/store", label: "Visit the shop" },
+  { to: "/store", label: "Find us" },
   { to: "/about", label: "Our story" },
 ];
 
 export default function Footer() {
   const site = useSite();
   return (
-    <footer className="bg-charcoal text-ivory mt-24">
+    <footer className="bg-charcoal text-ivory mt-24 pb-[calc(var(--bottom-bar-h)+env(safe-area-inset-bottom,0px))] md:pb-0">
       <div className="gutter py-14 md:py-20 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Link to="/" className="inline-flex items-center gap-3">
@@ -71,8 +72,8 @@ export default function Footer() {
             <div className="mt-3 flex gap-2.5 text-ivory/85">
               <Clock size={18} className="shrink-0 mt-0.5" strokeWidth={1.5} />
               <ul className="space-y-0.5">
-                {site.hours.map((h) => (
-                  <li key={h.days}><span className="text-ivory/60">{h.days}</span> {h.hours}</li>
+                {site.hours.map((h, i) => (
+                  <li key={i}>{h.hours ? <><span className="text-ivory/60">{h.days}</span> {h.hours}</> : h.days}</li>
                 ))}
               </ul>
             </div>

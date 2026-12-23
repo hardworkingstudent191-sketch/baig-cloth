@@ -1,4 +1,4 @@
-import type { Product } from "./types";
+import type { Product, SortOption } from "./types";
 
 /** "3000.00" -> "Rs 3,000". Whole rupees; the catalog never uses paisa. */
 export function formatPrice(value: string | number): string {
@@ -35,4 +35,18 @@ export function slugify(name: string): string {
 
 export function clampText(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+}
+
+const SORTS: SortOption[] = ["newest", "price_asc", "price_desc", "name"];
+
+/** `?sort=` from the URL; anything unknown falls back to newest instead of a 422 from the API. */
+export function parseSort(v: string | null): SortOption {
+  return SORTS.includes(v as SortOption) ? (v as SortOption) : "newest";
+}
+
+/** `?min=` / `?max=` from the URL; non-numeric or negative values are dropped. */
+export function parsePrice(v: string | null): number | undefined {
+  if (!v) return undefined;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : undefined;
 }
