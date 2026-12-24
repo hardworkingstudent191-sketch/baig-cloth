@@ -396,9 +396,9 @@ function bc_seed_demo_content( $force = false, $with_placeholders = true ) {
 	};
 
 	$slides = array(
-		array( 'Cloth worth cutting into something of your own', 'Hand-picked unstitched fabric for men and women, ordered over WhatsApp.', 'Unstitched fabric', 'video', '/media/hero-fabric-1920.webp', '/media/hero-fabric-mobile-1280.webp', '/media/hero-fabric-1080.mp4', 'Shop Women', '/women', 'light' ),
 		array( 'The festive edit', 'Embroidered three-piece suits, each design in several colours.', 'Women', 'image', '/media/hero-lawn-1920.webp', '/media/hero-lawn-mobile-1280.webp', '', 'Shop Women', '/women', 'light' ),
 		array( 'Wash & Wear in 27 colours', 'The everyday suit, crease-resistant and ready for the tailor.', 'Men', 'image', '/media/hero-men-1920.webp', '/media/hero-men-mobile-1280.webp', '', 'Shop Men', '/men/wash-wear', 'light' ),
+		array( 'Cloth worth cutting into something of your own', 'Hand-picked unstitched fabric for men and women, ordered over WhatsApp.', 'Unstitched fabric', 'video', '/media/hero-fabric-1920.webp', '/media/hero-fabric-mobile-1280.webp', '/media/hero-fabric-1080.mp4', 'Shop Women', '/women', 'light' ),
 	);
 	foreach ( $slides as $i => $s ) {
 		$make( 'bc_slide', $s[0], '', array( '_bc_subheadline' => $s[1], '_bc_eyebrow' => $s[2], '_bc_media_type' => $s[3], '_bc_image_url' => $s[4], '_bc_image_mobile_url' => $s[5], '_bc_video_url' => $s[6], '_bc_cta_label' => $s[7], '_bc_cta_url' => $s[8], '_bc_tone' => $s[9] ), $i );

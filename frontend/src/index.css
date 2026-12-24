@@ -166,7 +166,7 @@
   .reveal {
     animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry calc(var(--i, 0) * 7%) entry calc(28% + var(--i, 0) * 7%);
+    animation-range: entry calc(var(--i, 0) * 24px) entry calc(96px + var(--i, 0) * 24px);
   }
   /* A picture that drifts a little slower than the page scrolls past it. */
   .drift {
@@ -248,7 +248,15 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(2rem, 1.3rem + 2.8vw, 3.75rem);
+  padding-block: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+}
+/* Alternate bands sit on a deeper paper so the page reads as distinct rooms, not one long sheet. */
+.band-tint {
+  background: var(--color-bone);
+}
+.band-ink {
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
 }
 .sbg {
   position: absolute;
@@ -275,8 +283,8 @@
 .sbg-weave::before {
   inset: -32px;
   background:
-    repeating-linear-gradient(0deg, rgb(156 118 56 / 0.13) 0 1px, transparent 1px 16px),
-    repeating-linear-gradient(90deg, rgb(28 28 31 / 0.07) 0 1px, transparent 1px 16px);
+    repeating-linear-gradient(0deg, rgb(156 118 56 / 0.2) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgb(28 28 31 / 0.1) 0 1px, transparent 1px 16px);
   animation: sbg-weave 9s linear infinite;
 }
 @keyframes sbg-weave {
@@ -381,7 +389,7 @@
 /* folds: broad soft bands crossing slowly, like cloth folded on a shelf */
 .sbg-folds::before {
   inset: -10% -40%;
-  background: repeating-linear-gradient(112deg, transparent 0, rgb(216 205 184 / 0.42) 210px, transparent 420px);
+  background: repeating-linear-gradient(112deg, transparent 0, rgb(200 184 152 / 0.5) 210px, transparent 420px);
   animation: sbg-folds 26s linear infinite;
 }
 @keyframes sbg-folds {
@@ -397,7 +405,7 @@
   left: -26vmax;
   top: -14vmax;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(211 180 124 / 0.34), transparent);
+  background: radial-gradient(closest-side, rgb(211 180 124 / 0.5), transparent);
   animation: sbg-sweep 18s ease-in-out infinite alternate;
 }
 @keyframes sbg-sweep {

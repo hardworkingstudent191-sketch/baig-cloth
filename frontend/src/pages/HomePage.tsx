@@ -4,7 +4,7 @@ import { useFetch } from "../lib/useFetch";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useJsonLd } from "../lib/useJsonLd";
 import Hero from "../components/home/Hero";
-import { Marquee, GenderStage, FinderBanner, FabricTiles, ThaanRail, KineticLine, CollectionsRail, RailSection, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
+import { Marquee, GenderStage, FinderBanner, FactStrip, FabricTiles, ThaanRail, KineticLine, CollectionsRail, RailSection, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
 import { Skeleton } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 
@@ -85,6 +85,14 @@ export default function HomePage() {
         </div>
       ) : (
         <>
+          <FactStrip
+            facts={[
+              { value: String(data.counts.men + data.counts.women), label: "unstitched pieces in the shop" },
+              { value: String(washWear?.items.length ?? 0), label: "colours of men's wash & wear" },
+              { value: String(new Set((womenRail?.items ?? []).map((p) => p.design_group).filter(Boolean)).size), label: "embroidered designs for women" },
+              { value: "1", label: "tap to order on WhatsApp" },
+            ]}
+          />
           <FabricTiles />
           <GenderStage gender="men" products={[]} count={data.counts.men} />
           <ThaanRail products={washWear?.items ?? []} />

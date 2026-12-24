@@ -110,7 +110,7 @@ function WomenStage({ products, count }: { products: Product[]; count: number })
 export function CollectionsRail({ collections }: { collections: Collection[] }) {
   if (collections.length === 0) return null;
   return (
-    <section className="band gutter">
+    <section className="band band-tint gutter">
       <SectionBg kind="folds" />
       <SectionHeading eyebrow="Curated" title="The" accent="collections" link="/collections" />
       <ul className="flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-[var(--page-gutter)] px-[var(--page-gutter)] scroll-px-[var(--page-gutter)] md:mx-0 md:px-0 md:scroll-px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible *:w-[78vw] sm:*:w-[48vw] md:*:w-auto *:shrink-0 *:snap-start">
@@ -161,7 +161,7 @@ export function FabricTiles() {
   const cats = (data ?? []).filter((c) => (c.count ?? 0) > 0).sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
   if (cats.length < 2) return null;
   return (
-    <section className="band gutter">
+    <section className="band band-tint gutter">
       <SectionBg kind="weave" />
       <SectionHeading eyebrow="Browse" title="Shop by" accent="fabric" />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-6">
@@ -183,19 +183,24 @@ export function ThaanRail({ products }: { products: Product[] }) {
   const shelves = [products.slice(0, half), products.slice(half)];
   const sample = products[0];
   const metres = sample.piece_details[0]?.meters;
+  const vividness = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return Math.max(r, g, b) - Math.min(r, g, b);
+  };
+  const vivid = products.map((p) => p.color_hex).filter((h) => /^#[0-9a-f]{6}$/i.test(h)).sort((a, b) => vividness(b) - vividness(a));
   return (
-    <section className="band">
-      <SectionBg kind="wash" style={{ "--c1": shelves[0][2]?.color_hex, "--c2": shelves[1][3]?.color_hex } as CSSProperties} />
+    <section className="band band-ink">
+      <SectionBg kind="wash" style={{ "--c1": vivid[0], "--c2": vivid[1] } as CSSProperties} />
       <div className="gutter mb-8 grid gap-5 md:mb-12 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-7">
-          <p className="eyebrow text-gold mb-3 flex items-center gap-3"><span className="h-px w-6 bg-gold/60" aria-hidden="true" />Men · Wash &amp; Wear</p>
+          <p className="eyebrow text-gold-soft mb-3 flex items-center gap-3"><span className="h-px w-6 bg-gold-soft/60" aria-hidden="true" />Men · Wash &amp; Wear</p>
           <h2 className="font-display t-display text-balance">One suit, <em>{products.length} colours</em></h2>
         </Reveal>
         <Reveal className="md:col-span-5 md:pb-2">
-          <p className="max-w-md text-[15px] md:text-base text-muted text-pretty">Crease-resistant wash &amp; wear{metres ? `, ${metres} metres to a suit` : ""}. Pick a shade to see it closer.</p>
+          <p className="max-w-md text-[15px] md:text-base text-ivory/70 text-pretty">Crease-resistant wash &amp; wear{metres ? `, ${metres} metres to a suit` : ""}. Pick a shade to see it closer.</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Price product={sample} size="lg" />
-            <Link to="/men/wash-wear" className="group inline-flex items-center gap-1.5 text-sm font-medium underline decoration-gold/60 underline-offset-[6px]">See all {products.length} colours <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+            <Price product={sample} size="lg" className="[&_.text-sale]:text-gold-soft [&_.text-muted]:text-ivory/50" />
+            <Link to="/men/wash-wear" className="group inline-flex items-center gap-1.5 text-sm font-medium underline decoration-gold-soft/70 underline-offset-[6px]">See all {products.length} colours <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
           </div>
         </Reveal>
       </div>
@@ -209,10 +214,10 @@ export function ThaanRail({ products }: { products: Product[] }) {
                 return (
                   <li key={`${p.id}-${i}`} aria-hidden={copy || undefined} className={copy ? "hidden md:block" : undefined}>
                     <Link to={`/product/${p.id}`} tabIndex={copy ? -1 : undefined} className="group block w-[40vw] max-w-[180px] md:w-[200px] md:max-w-none">
-                      <div className="aspect-[4/5] overflow-hidden rounded-card bg-bone">
+                      <div className="aspect-[4/5] overflow-hidden rounded-card bg-ink">
                         {img && <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 768px) 200px, 40vw" alt={copy ? "" : `${p.color || p.name} wash & wear fabric`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]" />}
                       </div>
-                      <p className="mt-2.5 flex items-center gap-2 text-[14px]"><span className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-charcoal/10" style={{ backgroundColor: p.color_hex }} aria-hidden="true" />{p.color || p.name}</p>
+                      <p className="mt-2.5 flex items-center gap-2 text-[14px]"><span className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-ivory/25" style={{ backgroundColor: p.color_hex }} aria-hidden="true" />{p.color || p.name}</p>
                     </Link>
                   </li>
                 );
@@ -256,7 +261,7 @@ export function HowItWorks({ site }: { site: SiteSettings }) {
     { icon: PackageCheck, title: "Confirm", body: site.delivery_note || "We confirm availability, price and delivery with you on WhatsApp before anything is sent." },
   ];
   return (
-    <section className="band gutter">
+    <section className="band band-tint gutter">
       <SectionBg kind="stitch" />
       <SectionHeading eyebrow="No account, no checkout" title="How ordering" accent="works" align="center" />
       <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
@@ -409,5 +414,23 @@ export function KineticLine({ text }: { text: string }) {
     <div aria-hidden="true" className="overflow-hidden py-6 md:py-10">
       <p className="kinetic">{text}</p>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* The shop in four numbers, straight under the banner                   */
+/* ------------------------------------------------------------------ */
+export function FactStrip({ facts }: { facts: { value: string; label: string }[] }) {
+  return (
+    <section className="gutter border-b border-line bg-ivory" aria-label="The shop at a glance">
+      <ul className="grid grid-cols-2 md:grid-cols-4">
+        {facts.map((f, i) => (
+          <li key={f.label} className={`reveal py-6 md:py-9 ${i % 2 ? "pl-5 border-l border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${i === 2 ? "md:pl-5 md:border-l" : ""}`} style={{ "--i": i } as CSSProperties}>
+            <p className="font-display text-[2.4rem] md:text-[3.4rem] leading-none">{f.value}</p>
+            <p className="mt-2 text-[13px] md:text-sm text-muted">{f.label}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
