@@ -7,7 +7,7 @@ export default function ProductGrid({ products, priorityCount = 4, columns = "gr
   return (
     <ul className={`grid ${columns} gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-12`}>
       {products.map((p, i) => (
-        <li key={p.id} className="reveal" style={{ "--i": i % 4 } as CSSProperties}>
+        <li key={p.id} className="reveal card-lift" style={{ "--i": i % 4 } as CSSProperties}>
           <ProductCard product={p} priority={i < priorityCount} />
         </li>
       ))}

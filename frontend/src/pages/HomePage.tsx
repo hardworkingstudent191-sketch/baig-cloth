@@ -4,7 +4,7 @@ import { useFetch } from "../lib/useFetch";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useJsonLd } from "../lib/useJsonLd";
 import Hero from "../components/home/Hero";
-import { Marquee, GenderStage, FinderBanner, FabricTiles, ThaanRail, CollectionsRail, RailSection, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
+import { Marquee, GenderStage, FinderBanner, FabricTiles, ThaanRail, KineticLine, CollectionsRail, RailSection, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
 import { Skeleton } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 
@@ -17,7 +17,6 @@ import ErrorState from "../components/ui/ErrorState";
 export default function HomePage() {
   const { data, loading, error, reload } = useFetch((signal) => api.home(signal), "home");
   const { data: washWear, loading: washWearLoading } = useFetch((signal) => api.products({ fabric: "Wash & Wear", limit: 60, sort: "name" }, signal), "wash-wear");
-  const { data: menRail, loading: menLoading } = useFetch((signal) => api.products({ gender: "men", limit: 8 }, signal), "home-men");
   const { data: womenRail, loading: womenLoading } = useFetch((signal) => api.products({ gender: "women", limit: 60 }, signal), "home-women-designs");
 
   usePageMeta({
@@ -68,7 +67,7 @@ export default function HomePage() {
       <Hero slides={data?.slides ?? []} loading={!data} />
       <Marquee items={["Wash & Wear", "Embroidered suits", "Lawn", "Festive edit", "Order on WhatsApp", "Unstitched fabric", "Faisalabad"]} />
 
-      {loading || !data || washWearLoading || menLoading || womenLoading ? (
+      {loading || !data || washWearLoading || womenLoading ? (
         <div className="pt-14 md:pt-24" aria-busy="true">
           <Skeleton className="h-[68svh] min-h-[420px] md:h-[78vh] rounded-none" />
           <div className="gutter pt-10 md:pt-14" aria-hidden="true">
@@ -91,9 +90,10 @@ export default function HomePage() {
           <ThaanRail products={washWear?.items ?? []} />
           <GenderStage gender="women" products={womenShown} count={data.counts.women} />
           <FinderBanner />
+          <KineticLine text="Cloth, cut to your measure · Wash & wear · Embroidered · Lawn · Cloth, cut to your measure" />
           <RailSection eyebrow={railIsNew ? "Just arrived" : "Latest"} title={railIsNew ? "New" : "Latest"} accent={railIsNew ? "in" : "pieces"} link="/new" products={fresh.length >= 4 ? fresh : []} />
           <CollectionsRail collections={data.collections} />
-          <RailSection eyebrow="Our picks" title="Featured" accent="pieces" products={data.featured} />
+          <RailSection eyebrow="Our picks" title="Featured" accent="pieces" products={data.featured} bg="sweep" />
           <SaleStrip sale={data.sale} />
           <HowItWorks site={data.site} />
           <Testimonials items={data.testimonials} />

@@ -24,7 +24,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <AnnouncementBar />
       <Header transparent={transparentHeader} />
       <main id="main" className="flex-1">
-        {children}
+        <div key={pathname} className="page-in">{children}</div>
       </main>
       <Footer />
       {!isProduct && <BottomBar />}

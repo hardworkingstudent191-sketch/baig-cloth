@@ -22,7 +22,7 @@ export default function SectionHeading({
   className?: string;
 }) {
   return (
-    <Reveal className={`flex items-end justify-between gap-6 mb-6 md:mb-10 ${align === "center" ? "text-center flex-col items-center" : ""} ${className}`}>
+    <Reveal className={`flex gap-6 mb-6 md:mb-10 ${align === "center" ? "flex-col items-center text-center" : "items-end justify-between"} ${className}`}>
       <div>
         {eyebrow && <p className={`eyebrow text-gold mb-2 flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}><span className="h-px w-6 bg-gold/60" aria-hidden="true" />{eyebrow}</p>}
         <h2 className="font-display t-title text-balance">{title}{accent && <> <em>{accent}</em></>}</h2>
