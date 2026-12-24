@@ -6,6 +6,7 @@ import Reveal from "./Reveal";
 export default function SectionHeading({
   eyebrow,
   title,
+  accent,
   link,
   linkLabel = "See all",
   align = "left",
@@ -13,6 +14,8 @@ export default function SectionHeading({
 }: {
   eyebrow?: string;
   title: string;
+  /** Trailing words set in the display italic, e.g. title "Featured" + accent "pieces". */
+  accent?: string;
   link?: string;
   linkLabel?: string;
   align?: "left" | "center";
@@ -22,7 +25,7 @@ export default function SectionHeading({
     <Reveal className={`flex items-end justify-between gap-6 mb-6 md:mb-10 ${align === "center" ? "text-center flex-col items-center" : ""} ${className}`}>
       <div>
         {eyebrow && <p className={`eyebrow text-gold mb-2 flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}><span className="h-px w-6 bg-gold/60" aria-hidden="true" />{eyebrow}</p>}
-        <h2 className="font-display text-[1.9rem] md:text-[2.6rem] leading-[1.12] text-balance">{title}</h2>
+        <h2 className="font-display t-title text-balance">{title}{accent && <> <em>{accent}</em></>}</h2>
       </div>
       {link && (
         <Link to={link} className="group hidden sm:inline-flex items-center gap-1.5 text-sm font-medium shrink-0 pb-1">

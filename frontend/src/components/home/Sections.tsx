@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -83,7 +83,7 @@ export function GenderStage({ gender, products, count }: { gender: "women" | "me
     <section className="pt-14 md:pt-24">
       <Reveal>
         <Link to={`/${gender}`} className="group relative block h-[68svh] min-h-[420px] md:h-[78vh] overflow-hidden bg-bone">
-          {img && <Img src={img.src} srcSet={img.srcSet} sizes="100vw" alt={img.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_30%] transition-transform duration-[1600ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.04]" />}
+          {img && <Img src={img.src} srcSet={img.srcSet} sizes="100vw" alt={img.alt} loading="lazy" decoding="async" className="drift absolute inset-0 h-full w-full object-cover object-[50%_30%]" />}
           <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 pb-10 md:pb-14 text-ivory text-center">
             <h2 className="font-display uppercase tracking-[0.05em] text-[3.2rem] md:text-[6rem] leading-none">{label}</h2>
@@ -115,7 +115,7 @@ function WomenStage({ products, count }: { products: Product[]; count: number })
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_68%_45%,rgb(211_180_124/0.20),transparent_70%)]" />
           <div className="relative gutter pt-12 pb-6 md:col-span-5 md:self-center md:py-20 md:pr-0">
             <p className="eyebrow text-gold-soft mb-4 flex items-center gap-3"><span className="h-px w-6 bg-gold-soft/70" aria-hidden="true" />Women · {count} pieces</p>
-            <h2 className="font-display text-[2.7rem] md:text-[4.2rem] leading-[1.02] text-balance">The festive edit</h2>
+            <h2 className="font-display t-display text-balance">The <em>festive</em> edit</h2>
             <p className="mt-4 max-w-md text-[15px] md:text-base text-ivory/75 text-pretty">Embroidered three-piece suits, each design in several colours. Sold unstitched; the pictures show a suggested stitched look.</p>
             <span className="mt-7 inline-flex h-12 items-center gap-2 rounded-pill bg-ivory px-7 text-sm font-medium text-charcoal transition-transform duration-300 group-hover:-translate-y-0.5">Shop women <ArrowRight size={16} /></span>
           </div>
@@ -127,7 +127,7 @@ function WomenStage({ products, count }: { products: Product[]; count: number })
       </Reveal>
       {products.length > 0 && (
         <div className="gutter pt-10 md:pt-14">
-          <SectionHeading eyebrow="One of each design" title="Women's unstitched" link="/women" linkLabel="View all" />
+          <SectionHeading eyebrow="One of each design" title="Women's" accent="unstitched" link="/women" linkLabel="View all" />
           <ProductRail products={products} />
           <div className="mt-6 sm:hidden"><ButtonLink to="/women" variant="secondary" className="w-full">View all women</ButtonLink></div>
         </div>
@@ -143,7 +143,7 @@ export function CollectionsRail({ collections }: { collections: Collection[] }) 
   if (collections.length === 0) return null;
   return (
     <section className="gutter pt-16 md:pt-28">
-      <SectionHeading eyebrow="Curated" title="Collections" link="/collections" />
+      <SectionHeading eyebrow="Curated" title="The" accent="collections" link="/collections" />
       <ul className="flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-[var(--page-gutter)] px-[var(--page-gutter)] scroll-px-[var(--page-gutter)] md:mx-0 md:px-0 md:scroll-px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible *:w-[78vw] sm:*:w-[48vw] md:*:w-auto *:shrink-0 *:snap-start">
         {collections.map((c, i) => <CollectionCard key={c.id} c={c} index={i} />)}
       </ul>
@@ -155,11 +155,11 @@ export function CollectionsRail({ collections }: { collections: Collection[] }) 
 /* ------------------------------------------------------------------ */
 /* Product rail section wrapper                                          */
 /* ------------------------------------------------------------------ */
-export function RailSection({ eyebrow, title, link, products }: { eyebrow: string; title: string; link?: string; products: Product[] }) {
+export function RailSection({ eyebrow, title, accent, link, products }: { eyebrow: string; title: string; accent?: string; link?: string; products: Product[] }) {
   if (products.length === 0) return null;
   return (
     <section className="gutter pt-16 md:pt-28">
-      <SectionHeading eyebrow={eyebrow} title={title} link={link} />
+      <SectionHeading eyebrow={eyebrow} title={title} accent={accent} link={link} />
       <ProductRail products={products} />
       {link && <div className="mt-6 sm:hidden"><ButtonLink to={link} variant="secondary" className="w-full">See all</ButtonLink></div>}
     </section>
@@ -222,20 +222,21 @@ export function ColourWall({ products }: { products: Product[] }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Shop by fabric: one tile per category that has pieces, pictured with  */
-/* that category's newest product                                        */
+/* Shop by fabric: one picture tile per category that has pieces. The    */
+/* fullest shelf gets the tall tile; the rest stack beside it.           */
 /* ------------------------------------------------------------------ */
-function FabricTile({ category }: { category: Category }) {
+function ShelfTile({ category, big }: { category: Category; big: boolean }) {
   const { data } = useFetch((signal) => api.products({ category_id: category.id, limit: 1 }, signal), `fabric-tile-${category.id}`);
   const p = data?.items[0];
-  const img = p ? primaryImage(p.images, p.image_urls, 700, "") : null;
+  const img = p ? primaryImage(p.images, p.image_urls, 1000, "") : null;
   return (
-    <Link to={`/${category.gender}/${slugify(category.name)}`} className="group block">
-      <div className="aspect-square overflow-hidden rounded-full bg-bone">
-        {img && <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 768px) 180px, 40vw" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />}
+    <Link to={`/${category.gender}/${slugify(category.name)}`} className={`group relative block overflow-hidden rounded-card bg-bone ${big ? "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[520px]" : "aspect-[4/5] md:aspect-[16/10]"}`}>
+      {img && <img src={img.src} srcSet={img.srcSet} sizes={big ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 40vw, 50vw"} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1400ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.05]" />}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-4 md:p-7 text-ivory">
+        <p className="eyebrow text-ivory/75 mb-1.5">{category.gender === "men" ? "Men" : "Women"} · {category.count} {category.count === 1 ? "piece" : "pieces"}</p>
+        <h3 className={`font-display leading-none flex items-end gap-2 ${big ? "text-[2.2rem] md:text-[3.4rem]" : "text-[1.5rem] md:text-[2.2rem]"}`}>{category.name}<ArrowUpRight size={big ? 26 : 20} className="mb-1 shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" /></h3>
       </div>
-      <p className="mt-3 text-center font-display text-lg leading-tight">{category.name}</p>
-      <p className="text-center text-[13px] text-muted">{category.gender === "men" ? "Men" : "Women"} · {category.count} {category.count === 1 ? "piece" : "pieces"}</p>
     </Link>
   );
 }
@@ -246,12 +247,63 @@ export function FabricTiles() {
   if (cats.length < 2) return null;
   return (
     <section className="gutter pt-14 md:pt-24">
-      <SectionHeading eyebrow="Browse" title="Shop by fabric" />
-      <ul className="flex gap-5 overflow-x-auto no-scrollbar -mx-[var(--page-gutter)] px-[var(--page-gutter)] md:mx-0 md:px-0 md:justify-center md:gap-12">
-        {cats.map((c) => (
-          <li key={c.id} className="reveal w-[38vw] max-w-[180px] shrink-0 md:w-[180px]"><FabricTile category={c} /></li>
+      <SectionHeading eyebrow="Browse" title="Shop by" accent="fabric" />
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-6">
+        {cats.map((c, i) => (
+          <li key={c.id} className={`reveal ${i === 0 ? "col-span-2 md:col-span-7 md:row-span-2" : "md:col-span-5"}`} style={{ "--i": i === 0 ? 0 : 1 } as CSSProperties}><ShelfTile category={c} big={i === 0} /></li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* The colour rail: every wash & wear shade as draped cloth, on two      */
+/* shelves that glide in opposite directions                             */
+/* ------------------------------------------------------------------ */
+export function ThaanRail({ products }: { products: Product[] }) {
+  if (products.length < 6) return null;
+  const half = Math.ceil(products.length / 2);
+  const shelves = [products.slice(0, half), products.slice(half)];
+  const sample = products[0];
+  const metres = sample.piece_details[0]?.meters;
+  return (
+    <section className="pt-14 md:pt-24">
+      <div className="gutter mb-8 grid gap-5 md:mb-12 md:grid-cols-12 md:items-end">
+        <Reveal className="md:col-span-7">
+          <p className="eyebrow text-gold mb-3 flex items-center gap-3"><span className="h-px w-6 bg-gold/60" aria-hidden="true" />Men · Wash &amp; Wear</p>
+          <h2 className="font-display t-display text-balance">One suit, <em>{products.length} colours</em></h2>
+        </Reveal>
+        <Reveal className="md:col-span-5 md:pb-2">
+          <p className="max-w-md text-[15px] md:text-base text-muted text-pretty">Crease-resistant wash &amp; wear{metres ? `, ${metres} metres to a suit` : ""}. Pick a shade to see it closer.</p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Price product={sample} size="lg" />
+            <Link to="/men/wash-wear" className="group inline-flex items-center gap-1.5 text-sm font-medium underline decoration-gold/60 underline-offset-[6px]">See all {products.length} colours <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+          </div>
+        </Reveal>
+      </div>
+      <div className="space-y-3 md:space-y-5">
+        {shelves.map((shelf, r) => (
+          <div key={r} className="thaan-row">
+            <ul className={`thaan-track ${r === 1 ? "thaan-reverse" : ""}`}>
+              {[...shelf, ...shelf].map((p, i) => {
+                const copy = i >= shelf.length; // second pass only fills the loop on wide screens
+                const img = primaryImage(p.images, p.image_urls, 400, p.name);
+                return (
+                  <li key={`${p.id}-${i}`} aria-hidden={copy || undefined} className={copy ? "hidden md:block" : undefined}>
+                    <Link to={`/product/${p.id}`} tabIndex={copy ? -1 : undefined} className="group block w-[40vw] max-w-[180px] md:w-[200px] md:max-w-none">
+                      <div className="aspect-[4/5] overflow-hidden rounded-card bg-bone">
+                        {img && <img src={img.src} srcSet={img.srcSet} sizes="(min-width: 768px) 200px, 40vw" alt={copy ? "" : `${p.color || p.name} wash & wear fabric`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.07]" />}
+                      </div>
+                      <p className="mt-2.5 flex items-center gap-2 text-[14px]"><span className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-charcoal/10" style={{ backgroundColor: p.color_hex }} aria-hidden="true" />{p.color || p.name}</p>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -265,7 +317,7 @@ export function FinderBanner() {
       <Reveal className="grid items-center gap-6 rounded-card bg-bone px-6 py-10 md:grid-cols-12 md:px-14 md:py-14">
         <div className="md:col-span-8">
           <p className="eyebrow text-gold mb-3">Not sure what to pick?</p>
-          <h2 className="font-display text-[1.9rem] md:text-[2.6rem] leading-[1.12] text-balance">Find your fabric in three questions.</h2>
+          <h2 className="font-display t-title text-balance">Find your fabric in <em>three questions</em></h2>
           <p className="mt-3 max-w-xl text-[15px] md:text-base text-muted text-pretty">Tell us who it's for, the fabric you like and your budget, and see only the pieces that fit.</p>
         </div>
         <div className="md:col-span-4 md:justify-self-end">
@@ -287,7 +339,7 @@ export function HowItWorks({ site }: { site: SiteSettings }) {
   ];
   return (
     <section className="gutter pt-16 md:pt-28">
-      <SectionHeading eyebrow="No account, no checkout" title="How ordering works" align="center" />
+      <SectionHeading eyebrow="No account, no checkout" title="How ordering" accent="works" align="center" />
       <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
         {steps.map((s, i) => (
           <Reveal key={s.title} as="li" delay={i * 0.1} className="relative rounded-card border border-line p-6 md:p-8 bg-white/50">

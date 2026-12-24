@@ -120,6 +120,7 @@ export default function Header({ transparent }: { transparent: boolean }) {
           </button>
         </div>
       </div>
+      <span aria-hidden="true" className="scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gold" />
     </header>
   );
 }

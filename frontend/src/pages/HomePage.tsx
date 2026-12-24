@@ -4,7 +4,7 @@ import { useFetch } from "../lib/useFetch";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useJsonLd } from "../lib/useJsonLd";
 import Hero from "../components/home/Hero";
-import { Marquee, GenderStage, FinderBanner, FabricTiles, CollectionsRail, RailSection, ColourWall, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
+import { Marquee, GenderStage, FinderBanner, FabricTiles, ThaanRail, CollectionsRail, RailSection, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
 import { Skeleton } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 
@@ -87,13 +87,13 @@ export default function HomePage() {
       ) : (
         <>
           <FabricTiles />
-          <GenderStage gender="men" products={menRail?.items ?? []} count={data.counts.men} />
-          <ColourWall products={washWear?.items ?? []} />
+          <GenderStage gender="men" products={[]} count={data.counts.men} />
+          <ThaanRail products={washWear?.items ?? []} />
           <GenderStage gender="women" products={womenShown} count={data.counts.women} />
           <FinderBanner />
-          <RailSection eyebrow={railIsNew ? "Just arrived" : "Latest"} title={railIsNew ? "New in" : "Latest pieces"} link="/new" products={fresh.length >= 4 ? fresh : []} />
+          <RailSection eyebrow={railIsNew ? "Just arrived" : "Latest"} title={railIsNew ? "New" : "Latest"} accent={railIsNew ? "in" : "pieces"} link="/new" products={fresh.length >= 4 ? fresh : []} />
           <CollectionsRail collections={data.collections} />
-          <RailSection eyebrow="Our picks" title="Featured pieces" products={data.featured} />
+          <RailSection eyebrow="Our picks" title="Featured" accent="pieces" products={data.featured} />
           <SaleStrip sale={data.sale} />
           <HowItWorks site={data.site} />
           <Testimonials items={data.testimonials} />

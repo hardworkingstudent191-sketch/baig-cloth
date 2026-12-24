@@ -62,7 +62,7 @@ export default function Hero({ slides, loading = false }: { slides: Slide[]; loa
                   {i === index && (
                     <motion.div key={s.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.3 } }} transition={{ duration: 0.4 }}>
                       {s.eyebrow && <p className={`eyebrow mb-4 ${s.tone === "dark" ? "text-charcoal/70" : "text-ivory/75"}`}>{s.eyebrow}</p>}
-                      <h2 className="font-display text-[2.6rem] leading-[1.12] md:text-[4.6rem] lg:text-[5.4rem] max-w-4xl text-balance">
+                      <h2 className="font-display t-hero max-w-4xl text-balance">
                         <RevealLines lines={splitHeadline(s.headline)} delay={0.1} />
                       </h2>
                       {s.subheadline && (
@@ -154,7 +154,7 @@ function FallbackHero() {
       <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-ink/25" />
       <div className="absolute inset-x-0 bottom-0 gutter pb-[calc(var(--bottom-bar-h)+40px)] md:pb-20">
         <p className="eyebrow text-ivory/75 mb-4">Unstitched fabric</p>
-        <h1 className="font-display text-[2.6rem] leading-[1.12] md:text-[4.6rem] max-w-4xl text-balance"><RevealLines lines={["Cloth worth cutting into", "something of your own."]} delay={0.1} /></h1>
+        <h1 className="font-display t-hero max-w-4xl text-balance"><RevealLines lines={["Cloth worth cutting into", "something of your own."]} delay={0.1} /></h1>
         <div className="mt-8 flex gap-3">
           <Link to="/women" className="inline-flex h-12 items-center rounded-pill bg-ivory text-charcoal px-6 text-sm font-medium">Shop women</Link>
           <Link to="/men" className="inline-flex h-12 items-center rounded-pill border border-ivory/70 px-6 text-sm font-medium">Shop men</Link>

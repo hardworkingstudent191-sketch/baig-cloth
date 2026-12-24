@@ -1,10 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Figtree:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 /*
  * Design tokens — editorial luxury.
- * Ivory paper, charcoal ink, a deep brand navy, and antique gold for the small details. Marcellus
- * for display, Jost for everything that has to be read.
+ * Ivory paper, charcoal ink, a deep brand navy, and antique gold for the small details. Fraunces
+ * for display (its italic carries the accents), Figtree for everything that
+ * has to be read.
  */
 @theme {
   --color-ivory: #f8f5ef;
@@ -21,8 +22,8 @@
   --color-whatsapp: #25d366;
   --color-sale: #8a2432;
 
-  --font-display: "Marcellus", "Georgia", serif;
-  --font-sans: "Jost", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Figtree", "Segoe UI", system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -86,9 +87,16 @@
   }
 
   .font-display {
-    letter-spacing: 0;
+    letter-spacing: -0.015em;
     font-weight: 400;
+    font-optical-sizing: auto;
     font-synthesis: none;
+  }
+  /* The accent word in a heading: the display face's own italic, a touch lighter. */
+  .font-display em {
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -102,6 +110,19 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 500;
+  }
+  /* Fluid type scale: one size per role, growing with the screen. */
+  .t-hero {
+    font-size: clamp(2.6rem, 1.3rem + 5.6vw, 5.6rem);
+    line-height: 1.02;
+  }
+  .t-display {
+    font-size: clamp(2.2rem, 1.35rem + 3.6vw, 4.2rem);
+    line-height: 1.04;
+  }
+  .t-title {
+    font-size: clamp(1.85rem, 1.35rem + 2.1vw, 3rem);
+    line-height: 1.08;
   }
   .text-balance {
     text-wrap: balance;
@@ -142,16 +163,90 @@
   animation-delay: var(--d, 0s);
 }
 @supports (animation-timeline: view()) {
+  /* --i staggers items that share a row, so a grid fills in left to right. */
   .reveal {
     animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 28%;
+    animation-range: entry calc(var(--i, 0) * 7%) entry calc(28% + var(--i, 0) * 7%);
+  }
+  /* A picture that drifts a little slower than the page scrolls past it. */
+  .drift {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+  /* Reading progress: a hairline under the header that fills as the page scrolls. */
+  .scroll-progress {
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@supports not (animation-timeline: view()) {
+  .scroll-progress {
+    display: none;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-5%) scale(1.12);
+  }
+  to {
+    transform: translateY(5%) scale(1.12);
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The colour rail: two shelves of cloth. Phones swipe them; on a pointer
+   device they glide in opposite directions and stop under the cursor. */
+.thaan-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.thaan-row::-webkit-scrollbar {
+  display: none;
+}
+.thaan-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  padding-inline: var(--page-gutter);
+}
+@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .thaan-row {
+    overflow: hidden;
+  }
+  .thaan-track {
+    gap: 1.25rem;
+    padding-inline: 0;
+    animation: thaan 80s linear infinite;
+  }
+  .thaan-track.thaan-reverse {
+    animation-direction: reverse;
+  }
+  .thaan-row:hover .thaan-track,
+  .thaan-row:focus-within .thaan-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes thaan {
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rise,
-  .reveal {
+  .reveal,
+  .drift,
+  .scroll-progress {
     animation: none !important;
   }
   *,
