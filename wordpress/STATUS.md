@@ -13,6 +13,20 @@
   the Claude extension cannot see), the domain, real address / hours / social
   links, real fabric type and metres for the 32 suits, own photos for banners.
 
+### Owner's control panel (Google Sheet, live since 2026-12-25)
+
+The owner has no hosting account, so the free GitHub Pages site is the live
+site and a Google Sheet is the admin: "Baig Cloth — Website Control Panel",
+id `1C_D3PLCo8UnVkMbUk_XX_iSBAcofzVpWesufNqwyIVU` (shared: anyone with the link
+can view). Tabs `Products` (one row per SKU: price, sale price, stock, show,
+featured, colour, photo link, description; a new SKU adds a product) and
+`Settings` (announcement, WhatsApp, address, hours, socials). The site reads
+both as CSV at load (`frontend/src/lib/sheet.ts`), caches them for 3 minutes
+and falls back to the built-in catalogue if the sheet cannot be read. The id
+and site URL live in `frontend/preview.config.json`; rebuild with
+`node scripts/build-static.mjs`. Banners and collections are still changed in
+code. The WordPress route below remains available if hosting is bought later.
+
 ### Launch on Hostinger (once there is access)
 
 1. hPanel -> install WordPress on `cms.<domain>`.

@@ -21,7 +21,7 @@ const STATIC_ROUTES = ["/", "/women", "/men", "/sale", "/new", "/collections", "
  * The API origin is added explicitly only when it is not https (local
  * preview with VITE_ALLOW_LOCAL_API=1).
  */
-function buildCsp(apiOrigin: string): string {
+function buildCsp(apiOrigin: string, sheet = false): string {
   const localApi = apiOrigin.startsWith("https:") ? "" : ` ${apiOrigin}`;
   return [
     `default-src 'self'`,
@@ -30,7 +30,7 @@ function buildCsp(apiOrigin: string): string {
     `font-src 'self' https://fonts.gstatic.com`,
     `img-src 'self' data: blob: https:${localApi}`,
     `media-src 'self' blob: https:${localApi}`,
-    `connect-src 'self'${apiOrigin === "https:" ? "" : ` ${apiOrigin}`}`,
+    `connect-src 'self'${apiOrigin === "https:" ? "" : ` ${apiOrigin}`}${sheet ? " https://docs.google.com" : ""}`,
     `frame-src https://www.google.com https://maps.google.com`,
     `object-src 'none'`,
     `base-uri 'self'`,
@@ -80,7 +80,7 @@ function siteMeta(siteUrl: string, apiOrigin: string, wpRoot: string | null, isP
 
     transformIndexHtml() {
       return [
-        ...(isProd ? [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: buildCsp(apiOrigin) }, injectTo: "head-prepend" as const }] : []),
+        ...(isProd ? [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: buildCsp(apiOrigin, staticData && !!process.env.VITE_SHEET_ID) }, injectTo: "head-prepend" as const }] : []),
         // The static preview is a stand-in for the real domain; keep it out of search results.
         ...(staticData ? [{ tag: "meta", attrs: { name: "robots", content: "noindex" }, injectTo: "head" as const }] : []),
         { tag: "link", attrs: { rel: "manifest", href: "/manifest.webmanifest" }, injectTo: "head" as const },

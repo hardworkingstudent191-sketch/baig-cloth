@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowRight, ArrowUpRight, MessageCircle, Search as SearchIcon, PackageCheck, Star, Instagram, MapPin, Clock } from "lucide-react";
@@ -7,7 +7,8 @@ import { api } from "../../lib/api";
 import { useFetch } from "../../lib/useFetch";
 import { slugify } from "../../lib/format";
 import { primaryImage } from "../../lib/images";
-import { images as media } from "../../generated/media";
+import { images as media, videos } from "../../generated/media";
+import { Faq, FAQS } from "../../pages/PoliciesPage";
 import { whatsappUrl, generalEnquiryMessage } from "../../lib/whatsapp";
 import Reveal from "../ui/Reveal";
 import SectionBg, { type BgKind } from "../ui/SectionBg";
@@ -431,6 +432,88 @@ export function FactStrip({ facts }: { facts: { value: string; label: string }[]
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Film band: cloth moving, full width. The film is only fetched once    */
+/* the band is about to scroll into view.                                */
+/* ------------------------------------------------------------------ */
+export function FilmBand({ site }: { site: SiteSettings }) {
+  const ref = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  const film = videos["story-fabric"] ?? videos["hero-fabric"];
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "300px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  if (!film) return null;
+  return (
+    <section ref={ref} className="relative isolate mt-6 flex min-h-[70svh] items-end overflow-hidden bg-ink text-ivory md:mt-10 md:min-h-[78vh]">
+      {near ? (
+        <video className="absolute inset-0 -z-10 h-full w-full object-cover motion-reduce:hidden" poster={film.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src={film.src720} media="(max-width: 767px)" type="video/mp4" />
+          <source src={film.src1080} type="video/mp4" />
+        </video>
+      ) : null}
+      <img src={film.poster} alt="" loading="lazy" decoding="async" className={`absolute inset-0 -z-20 h-full w-full object-cover ${near ? "motion-safe:hidden" : ""}`} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10" />
+      <Reveal className="gutter w-full pb-12 pt-32 md:pb-20">
+        <p className="eyebrow text-gold-soft mb-4 flex items-center gap-3"><span className="h-px w-6 bg-gold-soft/70" aria-hidden="true" />Before you decide</p>
+        <h2 className="font-display t-hero max-w-4xl text-balance">See the cloth <em>up close</em></h2>
+        <p className="mt-5 max-w-xl text-[15px] md:text-lg text-ivory/80 text-pretty">Ask on WhatsApp for close-ups or a short video of any piece. A real person answers, and nothing is ordered until you say so.</p>
+        <ButtonAnchor href={whatsappUrl(site.whatsapp, generalEnquiryMessage())} target="_blank" rel="noopener noreferrer" size="lg" className="mt-8 !bg-ivory !text-charcoal hover:!bg-bone"><MessageCircle size={18} /> Ask for a close-up</ButtonAnchor>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Lookbook mosaic: six styling pictures in an uneven grid               */
+/* ------------------------------------------------------------------ */
+export function LookMosaic() {
+  const looks = [1, 2, 3, 4, 5, 6].map((n) => media[`lookbook-${n}`]).filter(Boolean);
+  if (looks.length < 4) return null;
+  const shape = ["md:col-span-5 md:row-span-2", "md:col-span-4", "md:col-span-3", "md:col-span-3", "md:col-span-4", "hidden md:block md:col-span-12 md:aspect-[21/7]"];
+  return (
+    <section className="band gutter">
+      <SectionBg kind="sweep" />
+      <SectionHeading eyebrow="Styling ideas" title="The" accent="lookbook" link="/lookbook" linkLabel="Open the lookbook" />
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-12 md:auto-rows-[220px] md:gap-5">
+        {looks.map((m, i) => (
+          <li key={m.src} className={`reveal ${shape[i] ?? "md:col-span-4"} ${i === 0 ? "col-span-2" : ""}`} style={{ "--i": i % 3 } as CSSProperties}>
+            <Link to="/lookbook" className="group block h-full overflow-hidden rounded-card bg-bone aspect-[4/5] md:aspect-auto">
+              <Img src={m.src} srcSet={m.srcSet} sizes="(min-width: 768px) 40vw, 50vw" alt={m.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1400ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.06]" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 sm:hidden"><ButtonLink to="/lookbook" variant="secondary" className="w-full">Open the lookbook</ButtonLink></div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* The questions people ask before ordering                              */
+/* ------------------------------------------------------------------ */
+export function HomeFaq() {
+  return (
+    <section className="band gutter">
+      <div className="grid gap-8 md:grid-cols-12 md:gap-12">
+        <Reveal className="md:col-span-4">
+          <p className="eyebrow text-gold mb-3 flex items-center gap-3"><span className="h-px w-6 bg-gold/60" aria-hidden="true" />Good to know</p>
+          <h2 className="font-display t-title text-balance">Before you <em>order</em></h2>
+          <p className="mt-4 max-w-sm text-[15px] text-muted text-pretty">The short answers. Anything else, ask us on WhatsApp.</p>
+          <Link to="/policies" className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium underline decoration-gold/60 underline-offset-[6px]">Ordering, delivery &amp; returns <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+        </Reveal>
+        <Reveal className="md:col-span-8"><Faq items={FAQS.slice(0, 5)} /></Reveal>
+      </div>
     </section>
   );
 }

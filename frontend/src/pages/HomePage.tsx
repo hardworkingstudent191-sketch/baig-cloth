@@ -4,7 +4,7 @@ import { useFetch } from "../lib/useFetch";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useJsonLd } from "../lib/useJsonLd";
 import Hero from "../components/home/Hero";
-import { Marquee, GenderStage, FinderBanner, FactStrip, FabricTiles, ThaanRail, KineticLine, CollectionsRail, RailSection, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
+import { Marquee, GenderStage, FinderBanner, FactStrip, FilmBand, LookMosaic, HomeFaq, FabricTiles, ThaanRail, KineticLine, CollectionsRail, RailSection, HowItWorks, SaleStrip, Testimonials, InstagramGrid, StoreBlock } from "../components/home/Sections";
 import { Skeleton } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 
@@ -102,10 +102,13 @@ export default function HomePage() {
           <RailSection eyebrow={railIsNew ? "Just arrived" : "Latest"} title={railIsNew ? "New" : "Latest"} accent={railIsNew ? "in" : "pieces"} link="/new" products={fresh.length >= 4 ? fresh : []} />
           <CollectionsRail collections={data.collections} />
           <RailSection eyebrow="Our picks" title="Featured" accent="pieces" products={data.featured} bg="sweep" />
+          <FilmBand site={data.site} />
           <SaleStrip sale={data.sale} />
           <HowItWorks site={data.site} />
           <Testimonials items={data.testimonials} />
           <InstagramGrid posts={data.instagram} handle={data.site.social.instagram} />
+          <LookMosaic />
+          <HomeFaq />
           <StoreBlock site={data.site} />
         </>
       )}

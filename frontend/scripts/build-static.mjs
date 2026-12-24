@@ -1,6 +1,9 @@
 // Builds the backend-free preview for a files-only host (GitHub Pages).
 //
-//   node scripts/build-static.mjs https://<account>.github.io
+//   node scripts/build-static.mjs [site-url] [google-sheet-id]
+//
+// Both default to preview.config.json. The sheet is the owner's control panel
+// (src/lib/sheet.ts); leave it empty to ship the built-in catalog only.
 //
 // Needs public/data/catalog.json (node scripts/snapshot-api.mjs). After the
 // normal build it adds the two files GitHub Pages needs: 404.html, so deep
@@ -13,7 +16,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const siteUrl = (process.argv[2] ?? "").replace(/\/+$/, "");
+// Defaults live in preview.config.json so the usual rebuild needs no arguments.
+const config = JSON.parse(readFileSync(join(root, "preview.config.json"), "utf8"));
+const siteUrl = (process.argv[2] ?? config.siteUrl ?? "").replace(/\/+$/, "");
+const sheetId = process.argv[3] ?? config.sheetId ?? "";
 if (!/^https:\/\//.test(siteUrl)) {
   console.error("Usage: node scripts/build-static.mjs https://<account>.github.io");
   process.exit(1);
@@ -23,7 +29,7 @@ if (!existsSync(join(root, "public", "data", "catalog.json"))) {
   process.exit(1);
 }
 
-execSync("npm run build", { cwd: root, stdio: "inherit", env: { ...process.env, VITE_STATIC_DATA: "1", VITE_SITE_URL: siteUrl } });
+execSync("npm run build", { cwd: root, stdio: "inherit", env: { ...process.env, VITE_STATIC_DATA: "1", VITE_SITE_URL: siteUrl, VITE_SHEET_ID: sheetId } });
 copyFileSync(join(root, "dist", "index.html"), join(root, "dist", "404.html"));
 
 // 404.html makes deep links work in a browser, but the server still answers

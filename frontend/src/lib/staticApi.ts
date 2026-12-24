@@ -1,5 +1,6 @@
 import type { Category, Collection, Facets, Gender, HomeData, InstagramPost, Product, ProductFilters, SiteSettings, Slide, Testimonial } from "./types";
 import { ApiError, type ListResult } from "./api";
+import { applyProducts, applySettings, loadSheet } from "./sheet";
 
 /**
  * The catalog API answered from one JSON file (public/data/catalog.json,
@@ -19,12 +20,39 @@ interface Snapshot {
 
 let loading: Promise<Snapshot> | null = null;
 
+/** The owner's sheet laid over the built-in catalog; everything derived from the products is recounted. */
+function withSheet(db: Snapshot, sheet: Awaited<ReturnType<typeof loadSheet>>): Snapshot {
+  if (!sheet) return db;
+  const products = applyProducts(db.products, db.categories, sheet.products);
+  const ids = new Set(products.map((p) => p.id));
+  const first = (list: Product[], n: number) => list.slice(0, n).map((p) => p.id);
+  return {
+    ...db,
+    site: applySettings(db.site, sheet.settings),
+    products,
+    categories: db.categories.map((c) => ({ ...c, count: products.filter((p) => p.category_id === c.id).length })),
+    collections: db.collections.map((c) => {
+      const product_ids = c.product_ids.filter((id) => ids.has(id));
+      return { ...c, product_ids, count: product_ids.length };
+    }),
+    home: {
+      collections: db.home.collections,
+      featured: first(products.filter((p) => p.featured), 8),
+      new_arrivals: first(products, 8),
+      sale_preview: first(products.filter((p) => p.on_sale), 4),
+    },
+  };
+}
+
 function load(): Promise<Snapshot> {
-  loading ??= fetch("/data/catalog.json", { headers: { Accept: "application/json" } })
-    .then((res) => {
+  loading ??= Promise.all([
+    fetch("/data/catalog.json", { headers: { Accept: "application/json" } }).then((res) => {
       if (!res.ok) throw new ApiError(res.status, "We couldn't load this just now. Please try again.");
       return res.json() as Promise<Snapshot>;
-    })
+    }),
+    loadSheet(),
+  ])
+    .then(([db, sheet]) => withSheet(db, sheet))
     .catch((err) => {
       loading = null; // let a retry fetch again
       throw err instanceof ApiError ? err : new ApiError(0, "Couldn't reach the shop. Check your connection and try again.");
