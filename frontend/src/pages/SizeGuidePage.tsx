@@ -19,7 +19,7 @@ export default function SizeGuidePage() {
   usePageMeta({ title: "Size & measurement guide", description: "How to measure for unstitched fabric and how much you need for a kameez, shalwar or trouser." });
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Size guide" }]} eyebrow="Unstitched, made to measure" title="Size & measurement guide" intro="Unstitched fabric is cut and stitched to you. Every piece lists how many metres it includes; here is what each suit includes — and what to measure for your tailor." />
+      <PageHeader bg="tape" crumbs={[{ label: "Size guide" }]} eyebrow="Unstitched, made to measure" title="Size & measurement guide" intro="Unstitched fabric is cut and stitched to you. Every piece lists how many metres it includes; here is what each suit includes — and what to measure for your tailor." />
       <div className="gutter space-y-16">
         <section>
           <Reveal><h2 className="font-display text-2xl md:text-3xl mb-6">How much fabric?</h2></Reveal>

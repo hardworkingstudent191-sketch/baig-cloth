@@ -78,7 +78,7 @@ export default function Gallery({ images, name, badges }: { images: ProductImage
           const src = imageSource(img, 1000, `${name} — photo ${i + 1}`);
           const single = images.length === 1;
           return (
-            <button key={i} type="button" onClick={() => setLightbox(i)} className={`group relative aspect-[4/5] overflow-hidden rounded-card bg-bone ${single || (i === 0 && images.length % 2 === 1) ? "col-span-2 aspect-[4/5] max-h-[80vh]" : ""}`} aria-label="Open photo">
+            <button key={i} type="button" onClick={() => setLightbox(i)} className={`group relative aspect-[4/5] overflow-hidden rounded-card bg-bone ${single ? "col-span-2 justify-self-center h-[min(80vh,860px)]" : i === 0 && images.length % 2 === 1 ? "col-span-2 max-h-[80vh]" : ""}`} aria-label="Open photo">
               <img src={src.src} srcSet={src.srcSet} sizes="(min-width: 1280px) 45vw, 50vw" width={src.width} height={src.height} alt={src.alt} loading={isDesktop && i < 2 ? "eager" : "lazy"} fetchPriority={isDesktop && i === 0 ? "high" : "auto"} decoding="async" className="h-full w-full object-cover transition-transform duration-[1200ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-[1.03]" />
               {i === 0 && <div className="absolute left-4 top-4 flex flex-col gap-1">{badges}</div>}
               <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-charcoal opacity-0 group-hover:opacity-100 transition-opacity"><Maximize2 size={16} /></span>

@@ -14,7 +14,7 @@ export default function FabricCarePage() {
   usePageMeta({ title: "Fabric care", description: "How to wash, dry and iron lawn, cotton, wash & wear, embroidered and karandi fabric so it lasts." });
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Fabric care" }]} eyebrow="Make it last" title="Fabric care" intro="Good fabric lasts years with a little care. Here's what each of ours likes." />
+      <PageHeader bg="stitch" crumbs={[{ label: "Fabric care" }]} eyebrow="Make it last" title="Fabric care" intro="Good fabric lasts years with a little care. Here's what each of ours likes." />
       <div className="gutter">
         <ul className="divide-y divide-line border-y border-line">
           {FABRICS.map((f, i) => (

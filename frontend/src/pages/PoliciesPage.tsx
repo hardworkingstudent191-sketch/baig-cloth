@@ -58,7 +58,7 @@ export default function PoliciesPage() {
 
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Policies" }]} eyebrow="The basics" title="Ordering, delivery & returns" intro="Everything to know before you order — in plain words." />
+      <PageHeader bg="stitch" crumbs={[{ label: "Policies" }]} eyebrow="The basics" title="Ordering, delivery & returns" intro="Everything to know before you order — in plain words." />
       <div className="gutter grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-10">
           {sections.map((s, i) => (

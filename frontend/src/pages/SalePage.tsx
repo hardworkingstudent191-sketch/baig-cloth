@@ -10,7 +10,7 @@ export default function SalePage() {
   usePageMeta({ title: "Sale", description: "Unstitched fabric at reduced prices at Baig Cloth, ordered over WhatsApp." });
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Sale" }]} eyebrow="Reduced prices" title="Sale" intro="The price you see on a piece is always the current one." />
+      <PageHeader bg="sweep" crumbs={[{ label: "Sale" }]} eyebrow="Reduced prices" title="Sale" intro="The price you see on a piece is always the current one." />
       <div className="gutter">
         <Listing
           filters={{ on_sale: true, sort }}

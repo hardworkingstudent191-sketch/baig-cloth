@@ -2,16 +2,22 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { RevealLines } from "./Reveal";
 import type { CSSProperties } from "react";
+import SectionBg, { type BgKind } from "./SectionBg";
 
 export interface Crumb {
   to?: string;
   label: string;
 }
 
-/** Title block for inner pages: breadcrumbs, eyebrow, serif H1 with a line reveal, optional intro. */
-export default function PageHeader({ crumbs, eyebrow, title, intro, meta, className = "" }: { crumbs?: Crumb[]; eyebrow?: string; title: string; intro?: string; meta?: string; className?: string }) {
+/**
+ * Title band for inner pages: breadcrumbs, eyebrow, serif H1 with a line reveal, optional intro,
+ * over a moving backdrop chosen to suit the page (see SectionBg).
+ */
+export default function PageHeader({ crumbs, eyebrow, title, intro, meta, bg = "weave", className = "" }: { crumbs?: Crumb[]; eyebrow?: string; title: string; intro?: string; meta?: string; bg?: BgKind; className?: string }) {
   return (
-    <header className={`gutter pt-6 md:pt-10 pb-6 md:pb-8 ${className}`}>
+    <header className={`relative isolate mb-6 overflow-hidden border-b border-line bg-bone/50 md:mb-10 ${className}`}>
+      <SectionBg kind={bg} />
+      <div className="gutter pt-6 pb-8 md:pt-10 md:pb-12">
       {crumbs && crumbs.length > 0 && (
         <nav aria-label="Breadcrumb" className="mb-4">
           <ol className="flex flex-wrap items-center gap-1 text-xs text-muted">
@@ -25,8 +31,8 @@ export default function PageHeader({ crumbs, eyebrow, title, intro, meta, classN
           </ol>
         </nav>
       )}
-      {eyebrow && <p className="eyebrow text-muted mb-2">{eyebrow}</p>}
-      <h1 className="font-display text-[2.4rem] md:text-[3.6rem] leading-[1.12] text-balance">
+      {eyebrow && <p className="eyebrow text-gold mb-2.5 flex items-center gap-3"><span className="h-px w-6 bg-gold/60" aria-hidden="true" />{eyebrow}</p>}
+      <h1 className="font-display t-display text-balance">
         <RevealLines lines={[title]} />
       </h1>
       {(intro || meta) && (
@@ -35,6 +41,7 @@ export default function PageHeader({ crumbs, eyebrow, title, intro, meta, classN
           {meta && <p className="text-sm text-muted">{meta}</p>}
         </div>
       )}
+      </div>
     </header>
   );
 }

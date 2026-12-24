@@ -38,7 +38,7 @@ export default function CollectionsPage() {
   usePageMeta({ title: "Collections", description: "Baig Cloth's curated collections: lawn, festive embroidery and wash & wear essentials." });
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Collections" }]} eyebrow="Curated" title="Collections" intro="Edits we've put together by season, occasion and fabric." />
+      <PageHeader bg="folds" crumbs={[{ label: "Collections" }]} eyebrow="Curated" title="Collections" intro="Edits we've put together by season, occasion and fabric." />
       <div className="gutter">
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">{[0, 1, 2].map((i) => <Skeleton key={i} className="aspect-[4/5]" />)}</div>

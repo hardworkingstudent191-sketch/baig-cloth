@@ -24,7 +24,7 @@ export default function LookbookPage() {
 
   return (
     <div className="pb-8">
-      <PageHeader crumbs={[{ label: "Lookbook" }]} eyebrow="Inspiration" title="Lookbook" intro="Styling ideas for unstitched fabric. These photos are for inspiration only — tap a collection below to see the pieces we actually stock." />
+      <PageHeader bg="folds" crumbs={[{ label: "Lookbook" }]} eyebrow="Inspiration" title="Lookbook" intro="Styling ideas for unstitched fabric. These photos are for inspiration only — tap a collection below to see the pieces we actually stock." />
       <div className="gutter">
         {shots.length === 0 && (
           <p className="text-sm text-muted mb-8">The collections below show every piece.</p>

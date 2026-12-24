@@ -55,7 +55,7 @@ export default function FindPage() {
 
   return (
     <div className="pb-12">
-      <PageHeader crumbs={[{ label: "Help me choose" }]} eyebrow="Three quick questions" title="Find your fabric" intro="Tell us who it's for, the fabric you like and your budget. We'll show the pieces that fit." />
+      <PageHeader bg="tape" crumbs={[{ label: "Help me choose" }]} eyebrow="Three quick questions" title="Find your fabric" intro="Tell us who it's for, the fabric you like and your budget. We'll show the pieces that fit." />
 
       <div className="gutter">
         {/* Progress + answers so far */}

@@ -68,7 +68,7 @@ export default function StorePage() {
 
   return (
     <div className="pb-8">
-      <PageHeader
+      <PageHeader bg="rings"
         crumbs={[{ label: "Store" }]}
         eyebrow={site.city}
         title={title}

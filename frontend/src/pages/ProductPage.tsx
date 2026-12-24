@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, MessageCircle, Plus, Share2, Check, ChevronDown, Truck, Scissors, Ruler } from "lucide-react";
@@ -21,6 +21,7 @@ import { Button, ButtonAnchor } from "../components/ui/Button";
 import { Skeleton } from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 import SectionHeading from "../components/ui/SectionHeading";
+import SectionBg from "../components/ui/SectionBg";
 import Reveal from "../components/ui/Reveal";
 import NotFoundPage from "./NotFoundPage";
 
@@ -123,7 +124,9 @@ function ProductView({ product }: { product: Product }) {
 
   return (
     <article className="md:pb-8">
-      <div className="gutter pt-4 md:pt-8 grid gap-8 md:grid-cols-12 md:gap-10 lg:gap-16">
+      <div className="relative isolate gutter pt-4 pb-10 md:pt-8 md:pb-16 grid gap-8 md:grid-cols-12 md:gap-10 lg:gap-16">
+        {/* the page takes a faint tint of the cloth itself */}
+        {product.color_hex && <SectionBg kind="wash" style={{ "--c1": product.color_hex, "--c2": product.color_hex } as CSSProperties} />}
         {/* Gallery */}
         <div className="md:col-span-7 lg:col-span-7 md:sticky md:top-[calc(var(--header-h)+16px)] md:self-start">
           <Gallery images={images} name={product.name} badges={badges} />
@@ -244,13 +247,13 @@ ${window.location.origin}/product/${product.id}`)} target="_blank" rel="noopener
 
       {relatedProducts.length > 0 && (
         <section className="gutter mt-20 md:mt-28">
-          <SectionHeading eyebrow={category ? category.name : "Related"} title="You might also like" link={gender && category ? `/${gender}/${slugify(category.name)}` : undefined} />
+          <SectionHeading eyebrow={category ? category.name : "Related"} title="You might" accent="also like" link={gender && category ? `/${gender}/${slugify(category.name)}` : undefined} />
           <ProductRail products={relatedProducts} />
         </section>
       )}
       {recent && recent.length > 0 && (
         <section className="gutter mt-20 md:mt-28">
-          <SectionHeading eyebrow="On this device" title="Recently viewed" />
+          <SectionHeading eyebrow="On this device" title="Recently" accent="viewed" />
           <ProductRail products={recent} />
         </section>
       )}
