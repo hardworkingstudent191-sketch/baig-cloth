@@ -201,7 +201,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks: {
-            motion: ["motion", "gsap", "gsap/ScrollTrigger", "lenis"],
+            motion: ["motion", "lenis"],
             carousel: ["embla-carousel-react", "embla-carousel-autoplay"],
           },
         },

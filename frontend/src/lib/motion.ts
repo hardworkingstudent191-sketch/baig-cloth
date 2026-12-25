@@ -1,10 +1,6 @@
 import { useEffect } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * One motion vocabulary for the whole site, so every reveal, hover and page
@@ -28,8 +24,7 @@ export const transitions = {
 };
 
 /**
- * Smooth scrolling (Lenis) wired to GSAP's ticker so ScrollTrigger stays in
- * sync. Disabled when the visitor prefers reduced motion or on coarse-pointer
+ * Smooth scrolling (Lenis) on its own animation-frame loop. Disabled when the visitor prefers reduced motion or on coarse-pointer
  * devices (native momentum scrolling on phones is better than any library).
  */
 export function useSmoothScroll(): void {
@@ -44,12 +39,12 @@ export function useSmoothScroll(): void {
       // overlay's own list scrolls and Lenis doesn't move the page behind it.
       virtualScroll: () => document.querySelector('[aria-modal="true"]') === null,
     });
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-    lenis.on("scroll", ScrollTrigger.update);
+    let frame = requestAnimationFrame(function tick(time) {
+      lenis.raf(time);
+      frame = requestAnimationFrame(tick);
+    });
     return () => {
-      gsap.ticker.remove(raf);
+      cancelAnimationFrame(frame);
       lenis.destroy();
     };
   }, [reduced]);
@@ -60,4 +55,3 @@ export function scrollToTop(): void {
   window.scrollTo({ top: 0, behavior: "auto" });
 }
 
-export { gsap, ScrollTrigger };
